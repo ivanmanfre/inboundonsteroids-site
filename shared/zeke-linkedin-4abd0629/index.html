@@ -1,101 +1,92 @@
-<!doctype html>
-<html lang="en-GB">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#010D68">
-<title>Zeke · LinkedIn setup</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zeke Daldy · LinkedIn profile, changes ready to paste</title>
 <style>
-@font-face{font-family:Brico;src:url('/assets/fonts/Brico.woff2') format('woff2');font-weight:200 800;font-display:swap}
 @font-face{font-family:Geist;src:url('/assets/fonts/GeistV.woff2') format('woff2');font-weight:100 900;font-display:swap}
-:root{color-scheme:dark;--bg:#010D68;--cream:#FFFFFF;--muted:#AFC4FA;--red:#FC5B06;--deep:#CE4700;--paper:#FBFAF7;--ink:#16181A;--soft:#605B53;--line:#16181A1c;--ok:#2F7D4F;--okbg:#EAF4ED}
-*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:radial-gradient(ellipse 800px 650px at 15% 0%,#0A2BB8 0,transparent 70%),radial-gradient(ellipse 700px 650px at 100% 55%,#06199A 0,transparent 75%),var(--bg);color:var(--cream);font:17px/1.55 Geist,Arial,sans-serif;min-height:100vh}
-a{color:inherit;text-underline-offset:4px;overflow-wrap:anywhere}
-button,.button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 16px;border:1px solid #BDB7AC;border-radius:10px;font:600 14.5px/1.3 Geist,Arial,sans-serif;cursor:pointer;text-decoration:none;background:#fff;color:var(--ink);transition:background .15s,color .15s,transform .1s,border-color .15s}
-button:active,.button:active{transform:scale(.97)}button:disabled{opacity:.55;cursor:wait}
-.primary{background:var(--red);border-color:var(--red);color:#fff}.primary:hover{background:var(--deep);border-color:var(--deep)}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.wrap{max-width:980px;margin:auto;padding:0 24px}
-header{padding:20px 0 6px}.head{display:flex;justify-content:space-between;gap:16px;align-items:center}.mark{font:800 21px/1 Brico,Arial,sans-serif;letter-spacing:-.04em;text-decoration:none}.mark b{color:var(--red)}.for{font-size:14px;color:var(--muted)}
-h1,h2{font-family:Brico,Arial,sans-serif;font-weight:800;letter-spacing:-.035em;margin:0}
-/* top progress */
-.top{position:sticky;top:0;z-index:6;background:#010D68ee;backdrop-filter:blur(8px);padding:12px 0 12px;border-bottom:1px solid #ffffff14}
-.segs{display:flex;gap:4px}.seg{flex:1;min-height:0;height:8px;padding:0;border:0;border-radius:9px;background:#ffffff22}.seg.done{background:var(--ok)}.seg.cur{background:var(--red);box-shadow:0 0 0 2px #FC5B0655}
-.where{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:14px;color:var(--muted)}.where b{color:var(--cream)}
-.where button{min-height:30px;padding:3px 10px;background:transparent;color:var(--muted);border-color:#ffffff30;font-size:13px}
-/* card */
-.card{color-scheme:light;background:var(--paper);color:var(--ink);border-radius:18px;padding:28px 30px 22px;box-shadow:0 2px 4px #0004,0 22px 55px #0004;margin:18px 0 22px}
-.kick{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--deep);margin:0 0 6px}
-.card h2{font-size:clamp(28px,4vw,40px);line-height:1.04;margin-bottom:6px}.sub{color:var(--soft);margin:0 0 18px;font-size:16px}
-.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start}.grid.solo{grid-template-columns:1fr}
-.rows{list-style:none;margin:0;padding:0;counter-reset:r}
-.row{display:flex;gap:12px;padding:12px 12px 12px 10px;border:1px solid #E2DED5;border-radius:12px;margin-bottom:8px;background:#fff;transition:background .2s,border-color .2s}
-.row.ok{background:var(--okbg);border-color:#BFD8C7}
-.tick{flex:none;width:30px;height:30px;min-height:0;padding:0;border-radius:50%;border:2px solid #C9C3B8;background:#fff;font-size:15px;color:#fff;margin-top:1px}
-.tick::after{counter-increment:r;content:counter(r);color:var(--soft);font:700 13px Geist,Arial,sans-serif}
-.row.ok .tick{background:var(--ok);border-color:var(--ok)}.row.ok .tick::after{content:"✓";color:#fff;font-size:15px}
-.rt{flex:1;min-width:0}.rt p{margin:3px 0 0;font-size:16px}.rt>.button,.rt>.copy,.rt>.chips,.rt>.connect{margin-top:9px}
-.copy{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#F3F0E9;border-radius:9px;padding:9px 9px 9px 13px}.copy code{font:500 14.5px/1.45 Geist,Arial,sans-serif;overflow-wrap:anywhere;white-space:pre-wrap}.copy.long code{max-height:6.2em;overflow:hidden;-webkit-mask:linear-gradient(#000 60%,transparent)}.copy button{flex:none;min-height:40px;padding:7px 14px;font-size:13.5px}
-.act:hover{background:var(--ink);color:#fff;border-color:var(--ink)}.primary.act:hover{background:var(--deep);border-color:var(--deep)}
-.act.used{border-color:var(--ok);color:var(--ok)}.act.used:hover{color:#fff}
-.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{min-height:38px;padding:6px 12px;font-size:13.5px;border-radius:99px;font-weight:500}.chip.got{background:var(--okbg);border-color:#9CC7AA;color:var(--ok)}.chip.got::before{content:"✓"}
-.side{position:sticky;top:96px}
-.mine{border:1px dashed #CFC9BD;border-radius:12px;padding:12px;background:#F7F5F0}.tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
-.pcover{display:block;width:100%;border-radius:7px}.pname{font-weight:700;margin:0;font-size:17px}.phl{margin:3px 0;font-size:14.5px;line-height:1.4}.ploc{margin:0;color:#666;font-size:13.5px}.pind{margin:8px 0 0;font-size:13px;color:var(--soft)}.ptxt{margin:0;font-size:14px;line-height:1.5}
-.shield{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:5px;background:#666;color:#fff;font-size:11px;vertical-align:2px}
-.fc{background:#fff;border:1px solid #E2DED5;border-radius:9px;overflow:hidden}.fc img{display:block;width:100%;aspect-ratio:1.91/1;object-fit:cover}.fb{padding:9px 11px 11px;font-size:13px;line-height:1.4}.fb b{display:block;font-size:14px;margin:2px 0}.kind{font-size:11.5px;color:#666}.fs{display:block;color:#666;overflow-wrap:anywhere}.fb p{margin:6px 0 0;color:#333}
-.order{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.fc.sm .fb{padding:5px 6px}.fc.sm b{font-size:11px;line-height:1.25}.fc.sm .fs,.fc.sm .kind{display:none}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
-.nav .back{background:transparent;border-color:transparent;color:var(--soft)}.nav .next{min-height:50px;padding:10px 22px;font-size:16px}
-.next.ready{background:var(--ok);border-color:var(--ok);animation:pulse 1.4s ease-in-out 2}
-@keyframes pulse{50%{transform:scale(1.04);box-shadow:0 0 0 8px #2F7D4F22}}
-/* start + end */
-.start h1{font-size:clamp(38px,6vw,64px);line-height:.98;margin-bottom:12px}.start h1 span{background:linear-gradient(transparent 59%,var(--deep) 59%,var(--deep) 91%,transparent 91%);color:var(--ink)}
-.li{border:1px solid #D9D5CC;border-radius:14px;overflow:hidden;background:#fff;margin:16px 0}.li .cover{display:block;width:100%;height:auto;aspect-ratio:4/1;object-fit:cover}.li .body{padding:0 20px 16px}.li .avatar{position:relative;width:92px;height:92px;border-radius:50%;border:4px solid #fff;background:#E9E5DC;margin-top:-50px;display:grid;place-items:center;font-size:12px;color:var(--soft)}.li .name{font:700 21px/1.2 Geist,Arial,sans-serif;margin:8px 0 3px}.li .hl{margin:0 0 5px;font-size:15px;line-height:1.45}.li .loc{font-size:13px;color:#666;margin:0}.li .company{font-size:14px;font-weight:600;margin:6px 0 0}
-.li section{border-top:1px solid #ECE9E2;padding:12px 20px}.li h3{font:700 15px/1.2 Geist,Arial,sans-serif;margin:0 0 8px}.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.feat figure{margin:0;border:1px solid #E4E0D7;border-radius:8px;overflow:hidden}.feat img{display:block;width:100%;aspect-ratio:1.91/1;object-fit:cover}.feat figcaption{font-size:12px;font-weight:600;padding:6px 8px;line-height:1.3}
-.slug{display:flex;gap:8px;margin:8px 0 4px}.slug input{flex:1;min-width:0;min-height:48px;border:1px solid #BDB7AC;border-radius:10px;padding:0 13px;font:16px Geist,Arial,sans-serif;color:var(--ink);background:#fff}.slug-ok{font-size:14px;color:var(--soft);min-height:1.4em;margin:0}.slug-ok.good{color:var(--ok);font-weight:600}.slug-ok.err{color:#A3261A}
-.end{text-align:center;padding:10px 0}.end .big{font:800 clamp(34px,6vw,56px)/1 Brico,Arial,sans-serif;letter-spacing:-.035em;margin:6px 0 10px}.end p{color:var(--soft);margin:0 0 18px}
-.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}.confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall 2.6s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;z-index:30;font-size:14.5px;box-shadow:0 10px 40px #0008;max-width:90%}#toast:empty{display:none}
-.status{font-size:14px;color:var(--soft);margin-left:8px}.status.err{color:#A3261A}
-footer{padding:0 0 36px;color:var(--muted);font-size:13px}
-@media(max-width:760px){.wrap{padding:0 12px}.card{padding:20px 15px 16px;border-radius:15px}.grid{grid-template-columns:1fr}.side{position:static;order:-1}.copy{flex-direction:column;align-items:stretch}.row{padding:11px 10px}.li .body{padding:0 14px 14px}.li section{padding:10px 14px}.feat figcaption{font-size:10.5px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-.audit{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.au{display:flex;gap:10px;align-items:flex-start;border:1px solid #E2DED5;border-radius:12px;padding:10px 12px;background:#fff}
-.au b{font-size:15px}.au p{margin:2px 0 0;font-size:14px;line-height:1.4;color:#333}.au p.fix{color:var(--soft);font-size:13.5px}
-.pill{flex:none;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:99px;padding:3px 9px;margin-top:2px}
-.au.ok .pill{background:var(--okbg);color:var(--ok)}.au.mid .pill{background:#FFF1E0;color:#A24A00}.au.bad .pill{background:#FDE7DE;color:#B3361B}
-.score{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 0}.score span{font-size:14px;background:#F3F0E9;border-radius:99px;padding:5px 12px}
-.li .avatar.has{background:#fff center/cover no-repeat}
-.big2{font:800 34px/1 Brico,Arial,sans-serif;letter-spacing:-.03em;margin:2px 0 6px}
-h3.sec{font:700 13px/1.2 Geist,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--deep);margin:26px 0 0}
-.kitbtns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
-details.kit{border:1px solid #E2DED5;border-radius:12px;background:#fff;margin:8px 0;padding:0 14px}
-details.kit summary{cursor:pointer;font-weight:700;padding:13px 0;font-size:15.5px}
-.kfiles,.kfields{list-style:none;margin:0 0 12px;padding:0}
-.kfiles li{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid #ECE9E2}.kfiles img{width:150px;aspect-ratio:1.91/1;object-fit:cover;border-radius:6px;border:1px solid #E2DED5}.kfiles b{display:block;font-size:14.5px;margin-bottom:6px}
-.kfields li{padding:10px 0;border-top:1px solid #ECE9E2}.kfields b{display:block;font-size:14px;margin-bottom:6px}
-@media(max-width:760px){.audit{grid-template-columns:1fr}.kfiles img{width:110px}}
+:root{--navy:#010D68;--orange:#FC5B06;--orange-d:#CE4700;--blue:#0668FC;--white:#fff;--lg:#EEEBE9;--gray:#524C49;--line:#D2C7C2}
+html{overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--navy);font-family:Geist,Arial,sans-serif;font-size:18px;line-height:1.55;overflow-wrap:break-word}
+b,strong{font-weight:600}
+.shell{max-width:960px;margin:0 auto;padding-left:32px;padding-right:32px}
+.band{background:var(--navy);color:var(--white)}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:24px;padding-bottom:24px;flex-wrap:wrap}
+.logo{height:30px;width:auto;display:block}
+.who{display:flex;align-items:center;gap:12px}
+.who img{width:40px;height:40px;border-radius:50%;display:block;border:2px solid var(--orange)}
+.who .nm{font-weight:600;font-size:14px;line-height:1.25}
+.who .sub{font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:#AFC4FA;font-weight:600}
+.lead{padding-top:36px;padding-bottom:28px}
+.eyebrow{margin:0 0 18px;font-weight:600;font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--gray);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.eyebrow .chip{background:var(--orange);color:#fff;border-radius:99px;padding:5px 13px}
+h1{margin:0;font-weight:700;font-size:clamp(27px,4.4vw,42px);line-height:1.04;letter-spacing:-.03em;max-width:24ch}
+h1 .hot{background:var(--orange);color:#fff;padding:0 .14em;border-radius:4px}
+.lead .note{margin:14px 0 0;color:var(--gray);font-size:16px;max-width:66ch}
+.colhead{display:flex;justify-content:space-between;align-items:end;padding-bottom:9px;border-bottom:1px solid var(--navy)}
+.colhead span{font-weight:600;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}.colhead .r{color:var(--navy)}
+.row{padding:30px 0 28px;border-bottom:1px solid var(--lg)}.row:last-child{border-bottom:0}
+.rlabel{display:flex;align-items:center;gap:12px;margin:0 0 14px;flex-wrap:wrap}
+.rlabel .n{font-weight:600;font-size:11px;letter-spacing:.1em;color:#fff;background:var(--navy);border-radius:99px;padding:5px 12px;font-variant-numeric:tabular-nums}
+.rlabel .t{font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+.rlabel .loc{font-size:14px;color:var(--gray)}
+.pair{display:grid;grid-template-columns:1fr 66px 1.45fr;align-items:start}
+.cell{padding:16px 18px;border-radius:14px;border:1px solid var(--navy);min-width:0}
+.cell.now{background:var(--lg);color:var(--gray)}.cell.next{background:#fff}
+.cell p{margin:0}.cell .q{font-size:16px;line-height:1.45}.cell .lbl{display:none}
+.paste{background:#fff;border:1px solid var(--navy);border-radius:14px;margin:0 0 12px;overflow:hidden}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;border-bottom:1px solid var(--navy);background:var(--lg)}
+.plabel{font-weight:600;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+.copy,.chip,.cta,.dl,.go{font-family:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.copy{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--orange);border:0;border-radius:99px;padding:8px 16px;flex:0 0 auto}
+.copy:hover{background:var(--orange-d)}.copy.done,.chip.done{background:var(--blue);color:#fff;border-color:var(--blue)}
+.ptext{margin:0;padding:14px 16px;font-family:inherit;font-size:16px;line-height:1.5;white-space:pre-wrap;overflow-wrap:break-word;word-break:break-word;color:var(--navy);max-height:320px;overflow:auto}
+.pnote{margin:0;padding:9px 16px 12px;font-size:13.5px;color:var(--gray);border-top:1px solid var(--lg)}
+.fhow{margin:0 0 12px;font-size:15px;color:var(--gray)}.fhow b{color:var(--navy)}
+.fcard{margin:0 0 22px;padding-bottom:18px;border-bottom:1px dashed var(--line)}
+.fkick{margin:0 0 10px;font-weight:600;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--navy);display:inline-block;border-radius:99px;padding:5px 12px}
+.thumb{margin:0 0 12px}.thumb img{display:block;width:100%;height:auto;aspect-ratio:1.91/1;object-fit:cover;border-radius:12px;border:1px solid var(--navy)}
+.thumb .bar{display:flex;justify-content:flex-end;margin-top:10px}
+.dl{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--blue);border-radius:99px;padding:9px 18px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+.chip{font-size:14px;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:99px;padding:7px 13px}
+.go{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--navy);border:1px solid var(--navy);border-radius:99px;padding:8px 15px;margin:4px 8px 0 0;background:#fff}
+.go:hover{background:var(--navy);color:#fff}
+.connect{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
+.cta{font-size:16px;color:#fff;background:var(--orange);border:0;border-radius:12px;padding:14px 22px}.cta:hover{background:var(--orange-d)}.cta:disabled{opacity:.6;cursor:wait}
+.status{font-size:14px;color:var(--gray)}.status.err{color:#B3361B}
+.why{margin:18px 0 0;font-size:17px;line-height:1.5;max-width:72ch;border-left:4px solid var(--orange);padding:2px 0 2px 16px}
+.why .wk{font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-right:10px}
+.arrow{display:flex;align-items:flex-start;justify-content:center;padding-top:18px}.arrow.v{display:none}
+.closeband{background:var(--navy);color:#fff;margin-top:14px}.close{padding:30px 0;font-size:17px}.close b{color:var(--orange)}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 18px;border-radius:10px;font-size:14.5px;z-index:9}#toast:empty{display:none}
+@media (max-width:820px){.shell{padding-left:16px;padding-right:16px}body{font-size:17px}.colhead{display:none}.pair{grid-template-columns:1fr}.arrow{display:none}.arrow.v{display:flex;padding:9px 0}
+.cell .lbl{display:block;font-weight:600;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);margin-bottom:7px}.cell.next .lbl{color:var(--navy)}.row{padding:24px 0 22px}.why{font-size:16px}.cell{padding:14px}}
 </style>
 </head>
 <body>
-<header><div class="wrap head"><a class="mark" href="https://swishdm.com" target="_blank" rel="noopener">Swish<b>DM</b></a><span class="for">For Zeke · from Ivan</span></div></header>
-<div class="top" id="top" hidden><div class="wrap"><div class="segs"><button type="button" class="seg" data-go="intro" title="1. Headline" aria-label="Step 1: Headline"></button><button type="button" class="seg" data-go="about" title="2. About" aria-label="Step 2: About"></button><button type="button" class="seg" data-go="job" title="3. Experience" aria-label="Step 3: Experience"></button><button type="button" class="seg" data-go="f-report" title="4. Featured 1 of 3" aria-label="Step 4: Featured 1 of 3"></button><button type="button" class="seg" data-go="f-site" title="5. Featured 2 of 3" aria-label="Step 5: Featured 2 of 3"></button><button type="button" class="seg" data-go="f-blog" title="6. Featured 3 of 3" aria-label="Step 6: Featured 3 of 3"></button><button type="button" class="seg" data-go="skills" title="7. Skills" aria-label="Step 7: Skills"></button><button type="button" class="seg" data-go="web" title="8. Website" aria-label="Step 8: Website"></button><button type="button" class="seg" data-go="verify" title="9. Verified" aria-label="Step 9: Verified"></button><button type="button" class="seg" data-go="network" title="10. Network" aria-label="Step 10: Network"></button><button type="button" class="seg" data-go="connect" title="11. Last step" aria-label="Step 11: Last step"></button></div><div class="where"><span id="where"></span><button type="button" id="reset">Start over</button></div></div></div>
-<main class="wrap">
-<div class="card">
-<section class="step start" data-step="start" hidden>
-<h1>Your LinkedIn,<br><span>ready for outreach.</span></h1>
-<p class="sub">Zeke, your account becomes SwishDM's second outreach account. When a store owner gets your invite, they click your name first. Right now the profile doesn't tell them what SwishDM does, so most won't accept. There are 11 steps, one per screen: copy, paste, click Next. About 25 minutes, best on a computer.</p>
-<h3 class="sec">What a store owner sees today</h3>
-<div class="score"><span><b>8</b> to fix</span><span><b>2</b> already good</span></div>
-<ol class="audit"><li class="au ok"><span class="pill">Good</span><div><b>Photo</b><p>Clear, friendly headshot.</p><p class="fix">Keep it.</p></div></li><li class="au ok"><span class="pill">Good</span><div><b>Banner</b><p>Same SwishDM banner as Jonathan, with your name and role.</p><p class="fix">Keep it.</p></div></li><li class="au bad"><span class="pill">Missing</span><div><b>Headline</b><p>&quot;Director of Operations at SwishDM&quot;. A store owner can&#x27;t tell what SwishDM does for them.</p><p class="fix">Say what we do and who for (step 1).</p></div></li><li class="au bad"><span class="pill">Missing</span><div><b>About</b><p>Empty.</p><p class="fix">Add a short About with our results (step 2).</p></div></li><li class="au bad"><span class="pill">Missing</span><div><b>Featured</b><p>Empty. Jonathan has 3 cards, led by the free AI search report.</p><p class="fix">Add the same 3 cards (steps 4 to 6).</p></div></li><li class="au mid"><span class="pill">Fix</span><div><b>Experience</b><p>The SwishDM job isn&#x27;t linked to the SwishDM company page, so it shows no logo, and it has no description.</p><p class="fix">Link it and add a description (step 3).</p></div></li><li class="au bad"><span class="pill">Missing</span><div><b>Skills</b><p>0 skills.</p><p class="fix">Add 8 (step 7).</p></div></li><li class="au bad"><span class="pill">Missing</span><div><b>Website</b><p>No website or booking link.</p><p class="fix">Add swishdm.com and the booking page (step 8).</p></div></li><li class="au mid"><span class="pill">Fix</span><div><b>Verified</b><p>No verification badge. Jonathan has one.</p><p class="fix">Free, about 2 minutes (step 9).</p></div></li><li class="au bad"><span class="pill">Missing</span><div><b>Network</b><p>15 connections, 19 followers.</p><p class="fix">Get to 100+ before we start sending (step 10).</p></div></li></ol>
-<h3 class="sec">Everything in one place</h3>
-<p class="sub" style="margin:6px 0 10px">Every image to upload and every line to paste. Grab the whole kit as one ZIP, or click Start below to go one screen at a time.</p>
-<div class="kitbtns"><a class="button primary" href="zeke-linkedin-kit.zip" download>Download the full kit (ZIP) ↓</a><a class="button" href="zeke-linkedin-copy.txt" download>All text as one file ↓</a></div>
-<details class="kit"><summary>Images (4)</summary><ul class="kfiles"><li><img src="img/f-report.png" alt=""><div><b>Featured 1 image</b><a class="button act" href="img/f-report.png" download="swishdm-featured-1-ai-search-report.png">Download ↓</a></div></li><li><img src="img/f-site.jpg" alt=""><div><b>Featured 2 image</b><a class="button act" href="img/f-site.jpg" download="swishdm-featured-2-website.jpg">Download ↓</a></div></li><li><img src="img/f-blog.jpg" alt=""><div><b>Featured 3 image</b><a class="button act" href="img/f-blog.jpg" download="swishdm-featured-3-100m-story.jpg">Download ↓</a></div></li><li><img src="img/cover-prev.jpg" alt=""><div><b>Your current banner (already on your profile, keep it)</b><a class="button act" href="img/cover-prev.jpg" download="zeke-banner-current.jpg">Download ↓</a></div></li></ul></details>
-<details class="kit"><summary>All the text, with copy buttons (20)</summary><ul class="kfields"><li><b>Headline</b><div class="copy"><code>Director of Operations at SwishDM | eComm SEO/GEO | Getting online stores ranked by Google and recommended by AI | 10+ years running client delivery</code><button type="button" class="act" data-copy>Copy</button></div></li><li><b>About</b><div class="copy long"><code>TL;DR
+<div class="band"><header class="shell masthead">
+<img class="logo" src="img/swishdm-logo.png" alt="SwishDM" width="478" height="116">
+<div class="who"><img src="img/photo.jpg" alt="Zeke Daldy" width="40" height="40"><div><div class="nm">Zeke Daldy</div><div class="sub">Profile changes &middot; 30 Nov</div></div></div>
+</header></div>
+<section class="shell lead">
+<p class="eyebrow"><span class="chip">Profile audit</span> Zeke Daldy &middot; LinkedIn</p>
+<h1>Zeke, 9 changes to your profile. Everything on the right is finished, <span class="hot">you copy and paste it.</span></h1>
+<p class="note">Your account is becoming SwishDM's second outreach account. When a store owner gets your invite, they click your name first. Your photo and banner are already good, so leave those. About 25 minutes, best on a computer, top to bottom.</p>
+</section>
+<main class="shell">
+<div class="colhead"><span>What you have now</span><span class="r">Paste this instead</span></div>
+<div class="rows">
+<div class="row">
+<div class="rlabel"><span class="n">01</span><span class="t">Headline</span><span class="loc">top card, the line under your name</span></div>
+<div class="pair"><div class="cell now"><div class="lbl">Now</div><p class="q">Director of Operations at SwishDM</p></div><div class="arrow"><svg width="46" height="20" viewBox="0 0 46 20" aria-hidden="true" fill="none"><path d="M2 10.4C13 8.6 24 8.2 38.4 9.6" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round"/><path d="M32.6 5.4C35.4 7.4 38 8.9 40.6 9.7 38.2 11 35.9 13 33.8 15.4" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="arrow v"><svg width="20" height="34" viewBox="0 0 20 34" aria-hidden="true" fill="none"><path d="M9.6 2C8.2 11 8 18 9.2 27.4" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round"/><path d="M4.6 22.4C6.6 25 8.1 27.4 8.9 29.8 10.2 27.6 12 25.4 14.4 23.4" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="cell next"><div class="lbl">Change to</div><div class="paste"><div class="phead"><span class="plabel">Your new headline</span><button class="copy" type="button" data-target="p1">Copy</button></div><pre class="ptext" id="p1">Director of Operations at SwishDM | eComm SEO/GEO | Getting online stores ranked by Google and recommended by AI | 10+ years running client delivery</pre><p class="pnote">148 characters. LinkedIn allows 220. Click the pencil on your top card, paste it over the old line, and under <b>Current position</b> pick SwishDM.</p></div><a class="go" href="https://www.linkedin.com/in/zeke-daldy-5b9221205/edit/intro/" target="_blank" rel="noopener">Open my top card editor ↗</a></div></div>
+<p class="why"><span class="wk">Why</span> This line travels with your name into every invite, comment and DM. A store owner should know in one read what SwishDM does for them. Right now it only says a job title.</p>
+</div><div class="row">
+<div class="rlabel"><span class="n">02</span><span class="t">About</span><span class="loc">the section right under your top card</span></div>
+<div class="pair"><div class="cell now"><div class="lbl">Now</div><p class="q">No About section.</p></div><div class="arrow"><svg width="46" height="20" viewBox="0 0 46 20" aria-hidden="true" fill="none"><path d="M2 10.4C13 8.6 24 8.2 38.4 9.6" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round"/><path d="M32.6 5.4C35.4 7.4 38 8.9 40.6 9.7 38.2 11 35.9 13 33.8 15.4" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="arrow v"><svg width="20" height="34" viewBox="0 0 20 34" aria-hidden="true" fill="none"><path d="M9.6 2C8.2 11 8 18 9.2 27.4" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round"/><path d="M4.6 22.4C6.6 25 8.1 27.4 8.9 29.8 10.2 27.6 12 25.4 14.4 23.4" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="cell next"><div class="lbl">Change to</div><div class="paste"><div class="phead"><span class="plabel">Your new About, paste as is</span><button class="copy" type="button" data-target="p2">Copy</button></div><pre class="ptext" id="p2">TL;DR
 I run operations at SwishDM, the SEO and GEO agency for eCommerce and SaaS brands. I make sure the work we agree on ships on time, and that you can see every step of it.
 
 🔍 SEO for eComm and SaaS
@@ -116,9 +107,38 @@ A few results:
 • ScoutLogic: from not mentioned at all to ChatGPT&#x27;s top recommendation in its category
 • Casely: outranked Apple and Amazon, organic traffic up 6,685%
 
-Curious what AI tells shoppers about your store? The free AI search report is in my Featured section, or message me here.</code><button type="button" class="act" data-copy>Copy</button></div></li><li><b>About: top skills (in this order)</b><div class="copy"><code>Search Engine Optimization (SEO)
-E-commerce SEO
-Operations Management</code><button type="button" class="act" data-copy>Copy</button></div></li><li><b>Job: company</b><div class="copy"><code>SwishDM</code><button type="button" class="act" data-copy>Copy</button></div></li><li><b>Job: title</b><div class="copy"><code>Director of Operations</code><button type="button" class="act" data-copy>Copy</button></div></li><li><b>Job: description</b><div class="copy long"><code>I run operations at SwishDM, a specialist SEO and GEO agency for eCommerce and SaaS brands. I look after delivery: scoping, timelines, access, and the shared ClickUp workspace where every client sees each task, priority and result.
+Curious what AI tells shoppers about your store? The free AI search report is in my Featured section, or message me here.</pre><p class="pnote">1,293 characters. Change any line about your role that is not right before you save.</p></div><p class="fhow">Underneath, in <b>Top skills</b>, add these 3 in this order. Click one to copy it.</p><div class="chips"><button type="button" class="chip" data-chip>Search Engine Optimization (SEO)</button><button type="button" class="chip" data-chip>E-commerce SEO</button><button type="button" class="chip" data-chip>Operations Management</button></div><a class="go" href="https://www.linkedin.com/in/zeke-daldy-5b9221205/edit/forms/summary/new/" target="_blank" rel="noopener">Open the About editor ↗</a></div></div>
+<p class="why"><span class="wk">Why</span> An empty About tells a visitor nothing. This one says who SwishDM helps, shows three client results, and points to the free report.</p>
+</div><div class="row">
+<div class="rlabel"><span class="n">03</span><span class="t">Featured</span><span class="loc">the pinned strip under your About</span></div>
+<div class="pair"><div class="cell now"><div class="lbl">Now</div><p class="q">Empty, nothing pinned. Jonathan has 3 cards, led by the free AI search report.</p></div><div class="arrow"><svg width="46" height="20" viewBox="0 0 46 20" aria-hidden="true" fill="none"><path d="M2 10.4C13 8.6 24 8.2 38.4 9.6" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round"/><path d="M32.6 5.4C35.4 7.4 38 8.9 40.6 9.7 38.2 11 35.9 13 33.8 15.4" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="arrow v"><svg width="20" height="34" viewBox="0 0 20 34" aria-hidden="true" fill="none"><path d="M9.6 2C8.2 11 8 18 9.2 27.4" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round"/><path d="M4.6 22.4C6.6 25 8.1 27.4 8.9 29.8 10.2 27.6 12 25.4 14.4 23.4" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="cell next"><div class="lbl">Change to</div><p class="fhow">The same 3 cards Jonathan has, in the same order. If you have no Featured section yet: profile &gt; <b>Add profile section</b> &gt; <b>Recommended</b> &gt; <b>Add featured</b>.</p><div class="fcard">
+<p class="fkick">Card 1 of 3 &middot; Free AI search report</p>
+<figure class="thumb"><img src="img/f-report.png" alt=""><span class="bar"><a class="dl" href="img/f-report.png" download="swishdm-featured-1-ai-search-report.png">Download image</a></span></figure>
+<p class="fhow">Featured &gt; <b>+</b> &gt; <b>Add a link</b>, paste the link. Then click the pencil on the preview picture and upload this image. If LinkedIn gives you no pencil, use <b>Add media</b> instead: upload the image and paste the link at the end of the description.</p>
+<div class="paste"><div class="phead"><span class="plabel">Link</span><button class="copy" type="button" data-target="p3">Copy</button></div><pre class="ptext" id="p3">https://madebyswishdm.com/ai-search-report/</pre></div>
+<div class="paste"><div class="phead"><span class="plabel">Title</span><button class="copy" type="button" data-target="p4">Copy</button></div><pre class="ptext" id="p4">Free AI search report for your store</pre></div>
+<div class="paste"><div class="phead"><span class="plabel">Description</span><button class="copy" type="button" data-target="p5">Copy</button></div><pre class="ptext" id="p5">What ChatGPT and Gemini tell shoppers about your brand, the gaps on your product pages, and one fix shown on your own page. Free.</pre></div>
+</div><div class="fcard">
+<p class="fkick">Card 2 of 3 &middot; SwishDM website</p>
+<figure class="thumb"><img src="img/f-site.jpg" alt=""><span class="bar"><a class="dl" href="img/f-site.jpg" download="swishdm-featured-2-website.jpg">Download image</a></span></figure>
+<p class="fhow">Featured &gt; <b>+</b> &gt; <b>Add a link</b>, paste the link. LinkedIn pulls this picture in by itself. If it shows a different one, click the pencil on the preview and upload this image.</p>
+<div class="paste"><div class="phead"><span class="plabel">Link</span><button class="copy" type="button" data-target="p6">Copy</button></div><pre class="ptext" id="p6">https://swishdm.com/</pre></div>
+<div class="paste"><div class="phead"><span class="plabel">Title</span><button class="copy" type="button" data-target="p7">Copy</button></div><pre class="ptext" id="p7">Swish DM - SEO Nerds Who Get Big Money Results.</pre></div>
+<div class="paste"><div class="phead"><span class="plabel">Description</span><button class="copy" type="button" data-target="p8">Copy</button></div><pre class="ptext" id="p8">The SEO and GEO agency for eCommerce and SaaS brands. Case studies, services and how we work.</pre></div>
+</div><div class="fcard">
+<p class="fkick">Card 3 of 3 &middot; The $100M story</p>
+<figure class="thumb"><img src="img/f-blog.jpg" alt=""><span class="bar"><a class="dl" href="img/f-blog.jpg" download="swishdm-featured-3-100m-story.jpg">Download image</a></span></figure>
+<p class="fhow">Featured &gt; <b>+</b> &gt; <b>Add a link</b>, paste the link. LinkedIn pulls this picture in by itself. If it shows a different one, click the pencil on the preview and upload this image.</p>
+<div class="paste"><div class="phead"><span class="plabel">Link</span><button class="copy" type="button" data-target="p9">Copy</button></div><pre class="ptext" id="p9">https://swishdm.com/blog/how-we-rebranded/</pre></div>
+<div class="paste"><div class="phead"><span class="plabel">Title</span><button class="copy" type="button" data-target="p10">Copy</button></div><pre class="ptext" id="p10">How We Drove Over $100M in Revenue for Our Clients Without a Brand (and What We Did to Build One)</pre></div>
+<div class="paste"><div class="phead"><span class="plabel">Description</span><button class="copy" type="button" data-target="p11">Copy</button></div><pre class="ptext" id="p11">How SwishDM drove over $100M in revenue for clients before it had a real brand, and what we changed to build one.</pre></div>
+</div><p class="fhow">Order when done: AI search report first, then the website, then the $100M story. Drag them by the handles on the reorder screen.</p><a class="go" href="https://www.linkedin.com/in/zeke-daldy-5b9221205/details/featured/" target="_blank" rel="noopener">Open my Featured ↗</a></div></div>
+<p class="why"><span class="wk">Why</span> Featured is the first thing people see under your name. Card 1 is the free report, so anyone who clicks through from your invite can ask for it without a call.</p>
+</div><div class="row">
+<div class="rlabel"><span class="n">04</span><span class="t">Experience</span><span class="loc">your SwishDM job</span></div>
+<div class="pair"><div class="cell now"><div class="lbl">Now</div><p class="q">Director of Operations at SwishDM, not linked to the SwishDM company page (no logo) and no description. The SwishPR and i2W jobs are not linked either.</p></div><div class="arrow"><svg width="46" height="20" viewBox="0 0 46 20" aria-hidden="true" fill="none"><path d="M2 10.4C13 8.6 24 8.2 38.4 9.6" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round"/><path d="M32.6 5.4C35.4 7.4 38 8.9 40.6 9.7 38.2 11 35.9 13 33.8 15.4" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="arrow v"><svg width="20" height="34" viewBox="0 0 20 34" aria-hidden="true" fill="none"><path d="M9.6 2C8.2 11 8 18 9.2 27.4" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round"/><path d="M4.6 22.4C6.6 25 8.1 27.4 8.9 29.8 10.2 27.6 12 25.4 14.4 23.4" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="cell next"><div class="lbl">Change to</div><p class="fhow">Click the pencil on the SwishDM job. In <b>Company</b>, clear the box, type SwishDM and pick the one with the logo.</p><div class="paste"><div class="phead"><span class="plabel">Company</span><button class="copy" type="button" data-target="p12">Copy</button></div><pre class="ptext" id="p12">SwishDM</pre></div><div class="paste"><div class="phead"><span class="plabel">Description</span><button class="copy" type="button" data-target="p13">Copy</button></div><pre class="ptext" id="p13">I run operations at SwishDM, a specialist SEO and GEO agency for eCommerce and SaaS brands. I look after delivery: scoping, timelines, access, and the shared ClickUp workspace where every client sees each task, priority and result.
 
 What we do:
 • GEO and AI visibility: prompt audits, entity optimisation, citations and branded mentions
@@ -126,160 +146,56 @@ What we do:
 • Technical SEO, content strategy and link building
 • Site migrations and mergers that keep your rankings intact
 
-Book a call: https://swishdm.com/book-consult/</code><button type="button" class="act" data-copy>Copy</button></div></li><li><b>Job: skills</b><div class="copy"><code>Search Engine Optimization (SEO)
-E-commerce SEO
-Technical SEO
-Operations Management
-Project Management</code><button type="button" class="act" data-copy>Copy</button></div></li><li><b>Featured 1: link</b><div class="copy"><code>https://madebyswishdm.com/ai-search-report/</code><button type="button" class="act" data-copy>Copy</button></div></li><li><b>Featured 1: title</b><div class="copy"><code>Free AI search report for your store</code><button type="button" class="act" data-copy>Copy</button></div></li><li><b>Featured 1: description</b><div class="copy"><code>What ChatGPT and Gemini tell shoppers about your brand, the gaps on your product pages, and one fix shown on your own page. Free.</code><button type="button" class="act" data-copy>Copy</button></div></li><li><b>Featured 2: link</b><div class="copy"><code>https://swishdm.com/</code><button type="button" class="act" data-copy>Copy</button></div></li><li><b>Featured 2: title</b><div class="copy"><code>Swish DM - SEO Nerds Who Get Big Money Results.</code><button type="button" class="act" data-copy>Copy</button></div></li><li><b>Featured 2: description</b><div class="copy"><code>The SEO and GEO agency for eCommerce and SaaS brands. Case studies, services and how we work.</code><button type="button" class="act" data-copy>Copy</button></div></li><li><b>Featured 3: link</b><div class="copy"><code>https://swishdm.com/blog/how-we-rebranded/</code><button type="button" class="act" data-copy>Copy</button></div></li><li><b>Featured 3: title</b><div class="copy"><code>How We Drove Over $100M in Revenue for Our Clients Without a Brand (and What We Did to Build One)</code><button type="button" class="act" data-copy>Copy</button></div></li><li><b>Featured 3: description</b><div class="copy"><code>How SwishDM drove over $100M in revenue for clients before it had a real brand, and what we changed to build one.</code><button type="button" class="act" data-copy>Copy</button></div></li><li><b>Featured order</b><div class="copy"><code>AI search report, then website, then the $100M story</code><button type="button" class="act" data-copy>Copy</button></div></li><li><b>All skills (8)</b><div class="copy"><code>Search Engine Optimization (SEO)
-E-commerce SEO
-Technical SEO
-Operations Management
-Project Management
-Account Management
-Content Strategy
-Digital Strategy</code><button type="button" class="act" data-copy>Copy</button></div></li><li><b>Website 1 (type: Company)</b><div class="copy"><code>https://swishdm.com/</code><button type="button" class="act" data-copy>Copy</button></div></li><li><b>Website 2 (type: Other, name: Book a call)</b><div class="copy"><code>https://swishdm.com/book-consult/</code><button type="button" class="act" data-copy>Copy</button></div></li></ul></details>
-<h3 class="sec">After the 11 steps</h3>
-<div class="li">
-<img class="cover" src="img/cover-prev.jpg" width="1400" height="349" alt="">
-<div class="body"><div class="avatar has" style="background-image:url(img/photo.jpg)"></div><p class="name">Zeke Daldy</p><p class="hl">Director of Operations at SwishDM | eComm SEO/GEO | Getting online stores ranked by Google and recommended by AI | 10+ years running client delivery</p><p class="loc">Brighton, England, United Kingdom</p><p class="company">Director of Operations · SwishDM</p></div>
-<section><h3>Featured</h3><div class="feat"><figure><img src="img/f-report-prev.jpg" alt="" loading="lazy"><figcaption>Free AI search report for your store</figcaption></figure><figure><img src="img/f-site-prev.jpg" alt="" loading="lazy"><figcaption>Swish DM - SEO Nerds Who Get Big Money Results.</figcaption></figure><figure><img src="img/f-blog-prev.jpg" alt="" loading="lazy"><figcaption>How We Drove Over $100M in Revenue for Our Clients Without a Brand (and What We Did to Build One)</figcaption></figure></div></section>
+Book a call: https://swishdm.com/book-consult/</pre></div><p class="fhow">In <b>Skills</b> on the same job, add these 5. Click one to copy it.</p><div class="chips"><button type="button" class="chip" data-chip>Search Engine Optimization (SEO)</button><button type="button" class="chip" data-chip>E-commerce SEO</button><button type="button" class="chip" data-chip>Technical SEO</button><button type="button" class="chip" data-chip>Operations Management</button><button type="button" class="chip" data-chip>Project Management</button></div><p class="fhow">Save. If it asks whether to tell your network, choose no.</p><a class="go" href="https://www.linkedin.com/in/zeke-daldy-5b9221205/details/experience/" target="_blank" rel="noopener">Open my experience ↗</a></div></div>
+<p class="why"><span class="wk">Why</span> With the company page linked, the SwishDM logo shows on your profile and people can click through to the company.</p>
+</div><div class="row">
+<div class="rlabel"><span class="n">05</span><span class="t">Skills</span><span class="loc">the Skills section</span></div>
+<div class="pair"><div class="cell now"><div class="lbl">Now</div><p class="q">0 skills.</p></div><div class="arrow"><svg width="46" height="20" viewBox="0 0 46 20" aria-hidden="true" fill="none"><path d="M2 10.4C13 8.6 24 8.2 38.4 9.6" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round"/><path d="M32.6 5.4C35.4 7.4 38 8.9 40.6 9.7 38.2 11 35.9 13 33.8 15.4" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="arrow v"><svg width="20" height="34" viewBox="0 0 20 34" aria-hidden="true" fill="none"><path d="M9.6 2C8.2 11 8 18 9.2 27.4" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round"/><path d="M4.6 22.4C6.6 25 8.1 27.4 8.9 29.8 10.2 27.6 12 25.4 14.4 23.4" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="cell next"><div class="lbl">Change to</div><p class="fhow">The 5 from your job are already in. Add the rest. Click one to copy it. If LinkedIn doesn't offer one exactly, pick the closest match.</p><div class="chips"><button type="button" class="chip" data-chip>Search Engine Optimization (SEO)</button><button type="button" class="chip" data-chip>E-commerce SEO</button><button type="button" class="chip" data-chip>Technical SEO</button><button type="button" class="chip" data-chip>Operations Management</button><button type="button" class="chip" data-chip>Project Management</button><button type="button" class="chip" data-chip>Account Management</button><button type="button" class="chip" data-chip>Content Strategy</button><button type="button" class="chip" data-chip>Digital Strategy</button></div><a class="go" href="https://www.linkedin.com/in/zeke-daldy-5b9221205/details/skills/" target="_blank" rel="noopener">Open my skills ↗</a></div></div>
+<p class="why"><span class="wk">Why</span> Skills tell LinkedIn and visitors what you work on. All 8 are about SEO and running client work.</p>
+</div><div class="row">
+<div class="rlabel"><span class="n">06</span><span class="t">Contact info</span><span class="loc">top card, Contact info &gt; Websites</span></div>
+<div class="pair"><div class="cell now"><div class="lbl">Now</div><p class="q">No website and no booking link.</p></div><div class="arrow"><svg width="46" height="20" viewBox="0 0 46 20" aria-hidden="true" fill="none"><path d="M2 10.4C13 8.6 24 8.2 38.4 9.6" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round"/><path d="M32.6 5.4C35.4 7.4 38 8.9 40.6 9.7 38.2 11 35.9 13 33.8 15.4" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="arrow v"><svg width="20" height="34" viewBox="0 0 20 34" aria-hidden="true" fill="none"><path d="M9.6 2C8.2 11 8 18 9.2 27.4" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round"/><path d="M4.6 22.4C6.6 25 8.1 27.4 8.9 29.8 10.2 27.6 12 25.4 14.4 23.4" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="cell next"><div class="lbl">Change to</div><div class="paste"><div class="phead"><span class="plabel">Website 1</span><button class="copy" type="button" data-target="p14">Copy</button></div><pre class="ptext" id="p14">https://swishdm.com/</pre><p class="pnote">Type: <b>Company</b>.</p></div><div class="paste"><div class="phead"><span class="plabel">Website 2</span><button class="copy" type="button" data-target="p15">Copy</button></div><pre class="ptext" id="p15">https://swishdm.com/book-consult/</pre><p class="pnote">Type: <b>Other</b>, and name it <b>Book a call</b>.</p></div><a class="go" href="https://www.linkedin.com/in/zeke-daldy-5b9221205/overlay/contact-info/" target="_blank" rel="noopener">Open my contact info ↗</a></div></div>
+<p class="why"><span class="wk">Why</span> Someone who is interested can get to the site or book a call in one click.</p>
+</div><div class="row">
+<div class="rlabel"><span class="n">07</span><span class="t">Verified badge</span><span class="loc">next to your name</span></div>
+<div class="pair"><div class="cell now"><div class="lbl">Now</div><p class="q">Not verified. Jonathan is.</p></div><div class="arrow"><svg width="46" height="20" viewBox="0 0 46 20" aria-hidden="true" fill="none"><path d="M2 10.4C13 8.6 24 8.2 38.4 9.6" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round"/><path d="M32.6 5.4C35.4 7.4 38 8.9 40.6 9.7 38.2 11 35.9 13 33.8 15.4" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="arrow v"><svg width="20" height="34" viewBox="0 0 20 34" aria-hidden="true" fill="none"><path d="M9.6 2C8.2 11 8 18 9.2 27.4" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round"/><path d="M4.6 22.4C6.6 25 8.1 27.4 8.9 29.8 10.2 27.6 12 25.4 14.4 23.4" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="cell next"><div class="lbl">Change to</div><p class="fhow">On your profile, click <b>Add verification badge</b> next to your name and verify with your passport or driving licence on your phone. About 2 minutes, free.</p><a class="go" href="https://www.linkedin.com/in/zeke-daldy-5b9221205/" target="_blank" rel="noopener">Open my profile ↗</a></div></div>
+<p class="why"><span class="wk">Why</span> The badge makes the account look real, which matters when it sends invites to people who don't know you.</p>
+</div><div class="row">
+<div class="rlabel"><span class="n">08</span><span class="t">Network</span><span class="loc">your connections</span></div>
+<div class="pair"><div class="cell now"><div class="lbl">Now</div><p class="q">15 connections, 19 followers.</p></div><div class="arrow"><svg width="46" height="20" viewBox="0 0 46 20" aria-hidden="true" fill="none"><path d="M2 10.4C13 8.6 24 8.2 38.4 9.6" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round"/><path d="M32.6 5.4C35.4 7.4 38 8.9 40.6 9.7 38.2 11 35.9 13 33.8 15.4" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="arrow v"><svg width="20" height="34" viewBox="0 0 20 34" aria-hidden="true" fill="none"><path d="M9.6 2C8.2 11 8 18 9.2 27.4" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round"/><path d="M4.6 22.4C6.6 25 8.1 27.4 8.9 29.8 10.2 27.6 12 25.4 14.4 23.4" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="cell next"><div class="lbl">Change to</div><p class="fhow">Get past 100 before we start. Connect with Jonathan, accept any waiting invitations, then send requests to people you actually know: the SwishDM team, clients, partners, old colleagues, friends. No note needed. Up to about 20 a day.</p><a class="go" href="https://www.linkedin.com/in/jonathan-kiekbusch-65a84914/" target="_blank" rel="noopener">Open Jonathan&#x27;s profile ↗</a><a class="go" href="https://www.linkedin.com/mynetwork/invitation-manager/received/" target="_blank" rel="noopener">Open my waiting invitations ↗</a></div></div>
+<p class="why"><span class="wk">Why</span> Invites from a profile with 15 connections look like a fake account. Fewer people accept, and LinkedIn limits the account sooner.</p>
+</div><div class="row">
+<div class="rlabel"><span class="n">09</span><span class="t">Connect to our tool</span><span class="loc">last step, do it after the others</span></div>
+<div class="pair"><div class="cell now"><div class="lbl">Now</div><p class="q">Not connected.</p></div><div class="arrow"><svg width="46" height="20" viewBox="0 0 46 20" aria-hidden="true" fill="none"><path d="M2 10.4C13 8.6 24 8.2 38.4 9.6" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round"/><path d="M32.6 5.4C35.4 7.4 38 8.9 40.6 9.7 38.2 11 35.9 13 33.8 15.4" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="arrow v"><svg width="20" height="34" viewBox="0 0 20 34" aria-hidden="true" fill="none"><path d="M9.6 2C8.2 11 8 18 9.2 27.4" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round"/><path d="M4.6 22.4C6.6 25 8.1 27.4 8.9 29.8 10.2 27.6 12 25.4 14.4 23.4" stroke="#FC5B06" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="cell next"><div class="lbl">Change to</div><p class="fhow">Click the button. It opens a new tab: pick LinkedIn, sign in with your email and password, and enter the code if it asks for one. When it says connected, you are done.</p><div class="connect"><button type="button" class="cta" id="connect">Connect my LinkedIn ↗</button><span class="status" id="connect-status" role="status" aria-live="polite"></span></div><p class="fhow">After this, please don't change your LinkedIn password or use <b>Sign out of all sessions</b>. Either one disconnects it.</p></div></div>
+<p class="why"><span class="wk">Why</span> This lets us send SwishDM invites and messages from your account. You will see every message in your LinkedIn inbox.</p>
 </div>
-<div class="nav"><span></span><button type="button" class="primary next" id="go">Start →</button></div>
-</section>
-<section class="step" data-step="intro" hidden>
-<p class="kick">Step 1 of 11 · Headline</p>
-<h2>Your headline</h2><p class="sub">The line under your name. It is the first thing people read after your invite.</p>
-<div class="grid"><ol class="rows"><li class="row" data-k="intro-0"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>Open the intro editor on your profile.</p><a class="button act open" data-path="/edit/intro/" href="#" target="_blank" rel="noopener">Open the editor ↗</a></div></li><li class="row" data-k="intro-1"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p><b>Headline:</b> delete what is there and paste this.</p><div class="copy"><code>Director of Operations at SwishDM | eComm SEO/GEO | Getting online stores ranked by Google and recommended by AI | 10+ years running client delivery</code><button type="button" class="act" data-copy>Copy</button></div></div></li><li class="row" data-k="intro-2"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>Under <b>Current position</b>, pick SwishDM. Leave industry (Advertising Services) and location (Brighton) as they are.</p></div></li><li class="row" data-k="intro-3"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>Click <b>Save</b>.</p></div></li></ol><aside class="side"><div class="mine"><span class="tag">After</span><p class="pname">Zeke Daldy</p><p class="phl">Director of Operations at SwishDM | eComm SEO/GEO | Getting online stores ranked by Google and recommended by AI | 10+ years running client delivery</p><p class="ploc">Brighton, England, United Kingdom</p></div></aside></div>
-</section><section class="step" data-step="about" hidden>
-<p class="kick">Step 2 of 11 · About</p>
-<h2>The About section</h2><p class="sub">The longer intro, plus the 3 top skills that sit under it.</p>
-<div class="grid"><ol class="rows"><li class="row" data-k="about-0"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>Open the About editor.</p><a class="button act open" data-path="/edit/forms/summary/new/" href="#" target="_blank" rel="noopener">Open the editor ↗</a></div></li><li class="row" data-k="about-1"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>Paste the whole text. If anything about your role is not right, change those words before you save.</p><div class="copy long"><code>TL;DR
-I run operations at SwishDM, the SEO and GEO agency for eCommerce and SaaS brands. I make sure the work we agree on ships on time, and that you can see every step of it.
-
-🔍 SEO for eComm and SaaS
-🤖 GEO / AI visibility
-↗️ Site migrations and merges
-
-More shoppers now ask ChatGPT, Gemini or Perplexity which brand to buy before they visit a single store. Our job is getting your brand on that shortlist, with AI describing you the way you&#x27;d want. That work sits on top of the technical SEO, content and link building we&#x27;ve done since 2014.
-
-I&#x27;ve been at SwishDM since 2015, working alongside our founder Jonathan Kiekbusch. Day to day I look after delivery: scoping, timelines, access, and the shared workspace where clients see every task.
-
-How we work:
-• You get a shared ClickUp workspace with every task, priority and result in it
-• Contracts are month-to-month, so we keep your business by delivering
-• We only recommend what you actually need
-
-A few results:
-• EcoFlow: 61x ROI and $16.3M in organic revenue
-• ScoutLogic: from not mentioned at all to ChatGPT&#x27;s top recommendation in its category
-• Casely: outranked Apple and Amazon, organic traffic up 6,685%
-
-Curious what AI tells shoppers about your store? The free AI search report is in my Featured section, or message me here.</code><button type="button" class="act" data-copy>Copy</button></div></div></li><li class="row" data-k="about-2"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>Below it, under <b>Skills</b>, add these 3 in this order. Click each one to copy it.</p><div class="chips"><button type="button" class="chip">Search Engine Optimization (SEO)</button><button type="button" class="chip">E-commerce SEO</button><button type="button" class="chip">Operations Management</button></div></div></li><li class="row" data-k="about-3"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>Click <b>Save</b>.</p></div></li></ol><aside class="side"><div class="mine"><span class="tag">After</span><p class="ptxt">TL;DR<br>I run operations at SwishDM, the SEO and GEO agency for eCommerce and SaaS brands. I make sure the work we agree on ships on time, and that you can see every step of it.</p><p class="pind">Top skills: Search Engine Optimization (SEO) • E-commerce SEO • Operations Management</p></div></aside></div>
-</section><section class="step" data-step="job" hidden>
-<p class="kick">Step 3 of 11 · Experience</p>
-<h2>Your SwishDM job</h2><p class="sub">Link it to the SwishDM page so the logo shows, and add a description.</p>
-<div class="grid"><ol class="rows"><li class="row" data-k="job-0"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>Open your experience and click the pencil on <b>Director of Operations · SwishDM</b>.</p><a class="button act open" data-path="/details/experience/" href="#" target="_blank" rel="noopener">Open experience ↗</a></div></li><li class="row" data-k="job-1"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p><b>Company:</b> clear the box, type SwishDM and pick the one with the orange and blue logo.</p><div class="copy"><code>SwishDM</code><button type="button" class="act" data-copy>Copy</button></div></div></li><li class="row" data-k="job-2"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p><b>Description:</b> paste this.</p><div class="copy long"><code>I run operations at SwishDM, a specialist SEO and GEO agency for eCommerce and SaaS brands. I look after delivery: scoping, timelines, access, and the shared ClickUp workspace where every client sees each task, priority and result.
-
-What we do:
-• GEO and AI visibility: prompt audits, entity optimisation, citations and branded mentions
-• eCommerce SEO across Shopify, Magento, WooCommerce and custom builds
-• Technical SEO, content strategy and link building
-• Site migrations and mergers that keep your rankings intact
-
-Book a call: https://swishdm.com/book-consult/</code><button type="button" class="act" data-copy>Copy</button></div></div></li><li class="row" data-k="job-3"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p><b>Skills:</b> add these 5. Click each one to copy it.</p><div class="chips"><button type="button" class="chip">Search Engine Optimization (SEO)</button><button type="button" class="chip">E-commerce SEO</button><button type="button" class="chip">Technical SEO</button><button type="button" class="chip">Operations Management</button><button type="button" class="chip">Project Management</button></div></div></li><li class="row" data-k="job-4"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>Click <b>Save</b>. If it asks whether to tell your network, choose no.</p></div></li><li class="row" data-k="job-5"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>Optional: do the same company-page link on the i2W and SwishPR jobs if those pages exist. If they don't, leave them.</p></div></li></ol><aside class="side"><div class="mine"><span class="tag">After</span><p class="pname">Director of Operations</p><p class="ploc">SwishDM · Full-time · Mar 2015 - Present</p><p class="ptxt">I run operations at SwishDM, a specialist SEO and GEO agency for eCommerce and SaaS brands. I look after delivery: scoping, timelines, access, and the shared ClickUp workspace where every client sees each task, priority and result.</p><p class="pind">Skills: Search Engine Optimization (SEO) • E-commerce SEO • Technical SEO • Operations Management • Project Management</p></div></aside></div>
-</section><section class="step" data-step="f-report" hidden>
-<p class="kick">Step 4 of 11 · Featured 1 of 3</p>
-<h2>Featured 1: Free AI search report</h2><p class="sub">Same card Jonathan has on his profile.</p>
-<div class="grid"><ol class="rows"><li class="row" data-k="f-report-0"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>Download the image for this card.</p><a class="button act" href="img/f-report.png" download="swishdm-featured-1-ai-search-report.png">Download image ↓</a></div></li><li class="row" data-k="f-report-1"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>Open Featured and click <b>+</b> → <b>Add a link</b>. If you don't have a Featured section yet: on your profile, <b>Add section</b> → <b>Recommended</b> → <b>Add featured</b> → <b>Add a link</b>.</p><a class="button act open" data-path="/details/featured/" href="#" target="_blank" rel="noopener">Open Featured ↗</a></div></li><li class="row" data-k="f-report-2"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p><b>Link:</b> paste it and click <b>Add</b>.</p><div class="copy"><code>https://madebyswishdm.com/ai-search-report/</code><button type="button" class="act" data-copy>Copy</button></div></div></li><li class="row" data-k="f-report-3"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p><b>Title:</b> replace what LinkedIn filled in with this.</p><div class="copy"><code>Free AI search report for your store</code><button type="button" class="act" data-copy>Copy</button></div></div></li><li class="row" data-k="f-report-4"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p><b>Description:</b> paste this.</p><div class="copy"><code>What ChatGPT and Gemini tell shoppers about your brand, the gaps on your product pages, and one fix shown on your own page. Free.</code><button type="button" class="act" data-copy>Copy</button></div></div></li><li class="row" data-k="f-report-5"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p><b>Image:</b> click the pencil on the preview picture and upload the one you downloaded.</p></div></li><li class="row" data-k="f-report-6"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>Click <b>Save</b>.</p></div></li></ol><aside class="side"><div class="mine"><span class="tag">On Jonathan&#x27;s profile</span><div class="fc"><img src="img/f-report-prev.jpg" alt=""><div class="fb"><span class="kind">Link</span><b>Free AI search report for your store</b><span class="fs">madebyswishdm.com</span><p>What ChatGPT and Gemini tell shoppers about your brand, the gaps on your product pages, and one fix shown on your own page. Free.</p></div></div></div></aside></div>
-</section><section class="step" data-step="f-site" hidden>
-<p class="kick">Step 5 of 11 · Featured 2 of 3</p>
-<h2>Featured 2: SwishDM website</h2><p class="sub">Same card Jonathan has on his profile.</p>
-<div class="grid"><ol class="rows"><li class="row" data-k="f-site-0"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>Download the image for this card.</p><a class="button act" href="img/f-site.jpg" download="swishdm-featured-2-website.jpg">Download image ↓</a></div></li><li class="row" data-k="f-site-1"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>Open Featured and click <b>+</b> → <b>Add a link</b>.</p><a class="button act open" data-path="/details/featured/" href="#" target="_blank" rel="noopener">Open Featured ↗</a></div></li><li class="row" data-k="f-site-2"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p><b>Link:</b> paste it and click <b>Add</b>.</p><div class="copy"><code>https://swishdm.com/</code><button type="button" class="act" data-copy>Copy</button></div></div></li><li class="row" data-k="f-site-3"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p><b>Title:</b> replace what LinkedIn filled in with this.</p><div class="copy"><code>Swish DM - SEO Nerds Who Get Big Money Results.</code><button type="button" class="act" data-copy>Copy</button></div></div></li><li class="row" data-k="f-site-4"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p><b>Description:</b> paste this.</p><div class="copy"><code>The SEO and GEO agency for eCommerce and SaaS brands. Case studies, services and how we work.</code><button type="button" class="act" data-copy>Copy</button></div></div></li><li class="row" data-k="f-site-5"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p><b>Image:</b> LinkedIn usually pulls this picture in by itself. If it shows a different one or none, click the pencil on the preview and upload the one you downloaded.</p></div></li><li class="row" data-k="f-site-6"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>Click <b>Save</b>.</p></div></li></ol><aside class="side"><div class="mine"><span class="tag">On Jonathan&#x27;s profile</span><div class="fc"><img src="img/f-site-prev.jpg" alt=""><div class="fb"><span class="kind">Link</span><b>Swish DM - SEO Nerds Who Get Big Money Results.</b><span class="fs">SwishDM</span><p>The SEO and GEO agency for eCommerce and SaaS brands. Case studies, services and how we work.</p></div></div></div></aside></div>
-</section><section class="step" data-step="f-blog" hidden>
-<p class="kick">Step 6 of 11 · Featured 3 of 3</p>
-<h2>Featured 3: The $100M story</h2><p class="sub">Same card Jonathan has on his profile.</p>
-<div class="grid"><ol class="rows"><li class="row" data-k="f-blog-0"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>Download the image for this card.</p><a class="button act" href="img/f-blog.jpg" download="swishdm-featured-3-100m-story.jpg">Download image ↓</a></div></li><li class="row" data-k="f-blog-1"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>Open Featured and click <b>+</b> → <b>Add a link</b>.</p><a class="button act open" data-path="/details/featured/" href="#" target="_blank" rel="noopener">Open Featured ↗</a></div></li><li class="row" data-k="f-blog-2"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p><b>Link:</b> paste it and click <b>Add</b>.</p><div class="copy"><code>https://swishdm.com/blog/how-we-rebranded/</code><button type="button" class="act" data-copy>Copy</button></div></div></li><li class="row" data-k="f-blog-3"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p><b>Title:</b> replace what LinkedIn filled in with this.</p><div class="copy"><code>How We Drove Over $100M in Revenue for Our Clients Without a Brand (and What We Did to Build One)</code><button type="button" class="act" data-copy>Copy</button></div></div></li><li class="row" data-k="f-blog-4"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p><b>Description:</b> paste this.</p><div class="copy"><code>How SwishDM drove over $100M in revenue for clients before it had a real brand, and what we changed to build one.</code><button type="button" class="act" data-copy>Copy</button></div></div></li><li class="row" data-k="f-blog-5"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p><b>Image:</b> LinkedIn usually pulls this picture in by itself. If it shows a different one or none, click the pencil on the preview and upload the one you downloaded.</p></div></li><li class="row" data-k="f-blog-6"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>Click <b>Save</b>.</p></div></li><li class="row" data-k="f-blog-7"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>Now the order: it should be <b>AI search report → website → $100M story</b>, same as Jonathan. Open the reorder screen and drag by the handles (≡). Save.</p><a class="button act open" data-path="/details/featured/reorder/" href="#" target="_blank" rel="noopener">Reorder Featured ↗</a></div></li></ol><aside class="side"><div class="mine"><span class="tag">On Jonathan&#x27;s profile</span><div class="fc"><img src="img/f-blog-prev.jpg" alt=""><div class="fb"><span class="kind">Link</span><b>How We Drove Over $100M in Revenue for Our Clients Without a Brand (and What We Did to Build One)</b><span class="fs">Swish DM</span><p>How SwishDM drove over $100M in revenue for clients before it had a real brand, and what we changed to build one.</p></div></div><div class="order"><div class="fc sm"><img src="img/f-report-prev.jpg" alt=""><div class="fb"><span class="kind">Link</span><b>Free AI search report for your store</b><span class="fs">madebyswishdm.com</span></div></div><div class="fc sm"><img src="img/f-site-prev.jpg" alt=""><div class="fb"><span class="kind">Link</span><b>Swish DM - SEO Nerds Who Get Big Money Results.</b><span class="fs">SwishDM</span></div></div><div class="fc sm"><img src="img/f-blog-prev.jpg" alt=""><div class="fb"><span class="kind">Link</span><b>How We Drove Over $100M in Revenue for Our Clients Without a Brand (and What We Did to Build One)</b><span class="fs">Swish DM</span></div></div></div></div></aside></div>
-</section><section class="step" data-step="skills" hidden>
-<p class="kick">Step 7 of 11 · Skills</p>
-<h2>Skills</h2><p class="sub">8 in total. The 5 from the job step are already in.</p>
-<div class="grid"><ol class="rows"><li class="row" data-k="skills-0"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>Open your skills.</p><a class="button act open" data-path="/details/skills/" href="#" target="_blank" rel="noopener">Open skills ↗</a></div></li><li class="row" data-k="skills-1"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>Click <b>+</b> and add the ones missing. Click each one to copy it. If LinkedIn doesn't offer one exactly, pick the closest match.</p><div class="chips"><button type="button" class="chip">Search Engine Optimization (SEO)</button><button type="button" class="chip">E-commerce SEO</button><button type="button" class="chip">Technical SEO</button><button type="button" class="chip">Operations Management</button><button type="button" class="chip">Project Management</button><button type="button" class="chip">Account Management</button><button type="button" class="chip">Content Strategy</button><button type="button" class="chip">Digital Strategy</button></div></div></li></ol><aside class="side"><div class="mine"><span class="tag">After</span><p class="ptxt">Search Engine Optimization (SEO)<br>E-commerce SEO<br>Technical SEO<br>Operations Management<br>Project Management<br>Account Management<br>Content Strategy<br>Digital Strategy</p></div></aside></div>
-</section><section class="step" data-step="web" hidden>
-<p class="kick">Step 8 of 11 · Website</p>
-<h2>Website and booking link</h2><p class="sub">In your contact info, so a buyer can find us in one click.</p>
-<div class="grid"><ol class="rows"><li class="row" data-k="web-0"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>Open your contact info and click the pencil.</p><a class="button act open" data-path="/overlay/contact-info/" href="#" target="_blank" rel="noopener">Open contact info ↗</a></div></li><li class="row" data-k="web-1"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p><b>Website 1:</b> paste this. Type: <b>Company</b>.</p><div class="copy"><code>https://swishdm.com/</code><button type="button" class="act" data-copy>Copy</button></div></div></li><li class="row" data-k="web-2"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p><b>Website 2:</b> paste this. Type: <b>Other</b>, and name it Book a call.</p><div class="copy"><code>https://swishdm.com/book-consult/</code><button type="button" class="act" data-copy>Copy</button></div></div></li><li class="row" data-k="web-3"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>Click <b>Save</b>.</p></div></li></ol><aside class="side"><div class="mine"><span class="tag">After</span><p class="ptxt">swishdm.com (Company)<br>swishdm.com/book-consult (Book a call)</p></div></aside></div>
-</section><section class="step" data-step="verify" hidden>
-<p class="kick">Step 9 of 11 · Verified</p>
-<h2>The verified badge</h2><p class="sub">Free. Jonathan has it next to his name.</p>
-<div class="grid"><ol class="rows"><li class="row" data-k="verify-0"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>Open your profile. Next to your name, click <b>Add verification badge</b>.</p><a class="button act open" data-path="/" href="#" target="_blank" rel="noopener">Open my profile ↗</a></div></li><li class="row" data-k="verify-1"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>Verify with your passport or driving licence and follow the steps on your phone. About 2 minutes.</p></div></li><li class="row" data-k="verify-2"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>If it won't let you, tick this and move on.</p></div></li></ol><aside class="side"><div class="mine"><span class="tag">On Jonathan&#x27;s profile</span><p class="pname">Jonathan Kiekbusch <span class="shield">✓</span></p></div></aside></div>
-</section><section class="step" data-step="network" hidden>
-<p class="kick">Step 10 of 11 · Network</p>
-<h2>Get to 100+ connections</h2><p class="sub">Invites from a profile with 15 connections look like a fake account. Fewer people accept, and LinkedIn limits the account sooner.</p>
-<div class="grid"><ol class="rows"><li class="row" data-k="network-0"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>Connect with Jonathan if you aren't already.</p><a class="button act open" data-path="https://www.linkedin.com/in/jonathan-kiekbusch-65a84914/" href="#" target="_blank" rel="noopener">Open Jonathan&#x27;s profile ↗</a></div></li><li class="row" data-k="network-1"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>Accept any invitations waiting for you.</p><a class="button act open" data-path="https://www.linkedin.com/mynetwork/invitation-manager/received/" href="#" target="_blank" rel="noopener">Open invitations ↗</a></div></li><li class="row" data-k="network-2"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>Send requests to people you actually know: the SwishDM team, clients you work with, partners, old colleagues, friends. No note needed. Up to about 20 a day.</p><a class="button act open" data-path="https://www.linkedin.com/mynetwork/" href="#" target="_blank" rel="noopener">Open My Network ↗</a></div></li><li class="row" data-k="network-3"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>Keep going until you're past 100. We start the outreach slowly either way, so you don't have to finish this first.</p></div></li></ol><aside class="side"><div class="mine"><span class="tag">Today → target</span><p class="big2">15 → 100+</p><p class="ptxt">Connections. Jonathan has 2,272.</p></div></aside></div>
-</section><section class="step" data-step="connect" hidden>
-<p class="kick">Step 11 of 11 · Last step</p>
-<h2>Connect your LinkedIn</h2><p class="sub">This lets us send SwishDM invites and messages from your account. You will see every message in your LinkedIn inbox.</p>
-<div class="grid solo"><ol class="rows"><li class="row" data-k="connect-0"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>Click the button. It opens in a new tab.</p><div class="connect"><button type="button" class="primary act" id="connect">Connect my LinkedIn ↗</button><span class="status" id="connect-status" role="status" aria-live="polite"></span></div></div></li><li class="row" data-k="connect-1"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>Pick LinkedIn and sign in with your email and password. If it asks for a code, enter it there.</p></div></li><li class="row" data-k="connect-2"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>When it says connected, come back here.</p></div></li><li class="row" data-k="connect-3"><button type="button" class="tick" aria-label="Mark as done"></button><div class="rt"><p>After this, please don't change your LinkedIn password or use <b>Sign out of all sessions</b>. Either one disconnects it.</p></div></li></ol></div>
-</section>
-<section class="step end" data-step="end" hidden>
-<p class="kick">Finished</p>
-<p class="big">Done, Zeke! 🙌</p>
-<p>Your profile is ready. Let Ivan know in Slack and he'll check it and start your account slowly.</p>
-<div class="nav"><button type="button" class="back" data-back>← Back</button><span></span></div>
-</section>
-<div class="nav" id="stepnav" hidden><button type="button" class="back" id="back">← Back</button><button type="button" class="primary next" id="next">Next →</button></div>
 </div>
 </main>
-<footer><div class="wrap">For Zeke · Your ticks are saved in this browser only.</div></footer>
+<div class="closeband"><div class="shell close"><b>Done?</b> Let Ivan know in Slack and he'll check the profile and start your account slowly.</div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
-(()=>{
-const KEY='zeke-linkedin-guide-v1',MINT='https://n8n.ivanmanfredi.com/webhook/unipile-connect-link?k=455385254bc432d723be275a',SLUG='zeke-daldy-5b9221205';
-const ORDER=["start", "intro", "about", "job", "f-report", "f-site", "f-blog", "skills", "web", "verify", "network", "connect", "end"];
-let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{}
-st.rows=st.rows||{};st.chips=st.chips||{};st.done=st.done||{};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
-const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-let tt;const toast=t=>{$('#toast').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',2600)};
-const base='https://www.linkedin.com/in/'+SLUG;
-function hrefFor(p){if(/^https?:/.test(p))return p;if(p==='/')return base+'/';return base+p}
-async function copyText(t){try{await navigator.clipboard.writeText(t);toast('Copied ✓ Now paste it into LinkedIn')}catch{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch{}ta.remove();toast(ok?'Copied ✓':'Could not copy, select it by hand')}}
-const steps=$$('section.step');
-function stepDone(id){const sec=$(`[data-step="${id}"]`);const rows=$$('.row',sec);return !!st.done[id]||(rows.length>0&&rows.every(r=>st.rows[r.dataset.k]))}
-function paint(){
-  $$('.row').forEach(r=>r.classList.toggle('ok',!!st.rows[r.dataset.k]));
-  $$('.chip').forEach(c=>c.classList.toggle('got',!!st.chips[c.closest('.row').dataset.k+'|'+c.textContent]));
-  $$('.open').forEach(a=>a.href=hrefFor(a.dataset.path));
-  $$('.seg').forEach(b=>{b.classList.toggle('done',stepDone(b.dataset.go));b.classList.toggle('cur',b.dataset.go===st.cur)});
-  const i=ORDER.indexOf(st.cur),real=ORDER.length-2;
-  $('#top').hidden=st.cur==='start';$('#stepnav').hidden=st.cur==='start'||st.cur==='end';
-  const nd=ORDER.slice(1,-1).filter(stepDone).length;
-  $('#where').innerHTML=st.cur==='start'||st.cur==='end'?`<b>${nd} of ${real}</b> done`:`Step <b>${i} of ${real}</b> · ${nd} done`;
-  const cur=$(`[data-step="${st.cur}"]`);const rows=$$('.row',cur);const all=rows.length&&rows.every(r=>st.rows[r.dataset.k]);
-  const nx=$('#next');nx.classList.toggle('ready',!!all);nx.textContent=i===real?(all?'Finished! →':'Finish →'):(all?'Done! Next →':'Next →');
-}
-function show(id,focus=true){st.cur=id;save();steps.forEach(s=>s.hidden=s.dataset.step!==id);paint();if(focus){window.scrollTo({top:0,behavior:'smooth'})}if(id==='end')confetti()}
-function tick(row,on=true){st.rows[row.dataset.k]=on;save();paint();
-  const cur=$(`[data-step="${st.cur}"]`);if(on&&$$('.row',cur).every(r=>st.rows[r.dataset.k]))toast('Step done ✓ Click Next')}
-$$('.tick').forEach(b=>b.addEventListener('click',()=>{const r=b.closest('.row');tick(r,!st.rows[r.dataset.k])}));
-$$('[data-copy]').forEach(b=>b.addEventListener('click',()=>{copyText(b.parentElement.querySelector('code').textContent);b.classList.add('used');b.textContent='Copied ✓';const r=b.closest('.row');if(r)tick(r)}));
-$$('a.act').forEach(a=>a.addEventListener('click',()=>{a.classList.add('used');const r=a.closest('.row');if(r)tick(r)}));
-$$('.chip').forEach(c=>c.addEventListener('click',()=>{const r=c.closest('.row');copyText(c.textContent);st.chips[r.dataset.k+'|'+c.textContent]=true;save();
-  const all=$$('.chip',r).every(x=>st.chips[r.dataset.k+'|'+x.textContent]);if(all)tick(r);else paint()}));
-$('#next').addEventListener('click',()=>{const cur=$(`[data-step="${st.cur}"]`);$$('.row',cur).forEach(r=>st.rows[r.dataset.k]=true);st.done[st.cur]=true;save();show(ORDER[ORDER.indexOf(st.cur)+1])});
-$('#back').addEventListener('click',()=>show(ORDER[Math.max(0,ORDER.indexOf(st.cur)-1)]));
-$$('[data-back]').forEach(b=>b.addEventListener('click',()=>show(ORDER[ORDER.length-2])));
-$$('.seg').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
-$('#reset').addEventListener('click',()=>{if(confirm('Start over? This clears the ticks.')){st={rows:{},chips:{},done:{}};save();show('start')}});
-$('#go').addEventListener('click',()=>{const nx=ORDER.slice(1,-1).find(id=>!stepDone(id))||ORDER[1];show(nx)});
-$('#connect').addEventListener('click',async()=>{const b=$('#connect'),s=$('#connect-status');b.disabled=true;s.className='status';s.textContent='Opening…';
-  const w=window.open('about:blank','_blank');
-  try{const r=await fetch(MINT,{cache:'no-store'});const d=await r.json();if(!r.ok||!d.url)throw 0;
-    if(w&&!w.closed){w.opener=null;w.location.href=d.url;s.textContent='Opened in a new tab.'}else location.href=d.url;tick(b.closest('.row'))}
-  catch{if(w)w.close();s.className='status err';s.textContent='Did not open. Try again in a minute.'}finally{b.disabled=false}});
-function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('div');c.className='confetti';
-  const cols=['#FC5B06','#0668FC','#FFFFFF','#AFC4FA','#2F7D4F'];for(let i=0;i<70;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'vw';p.style.background=cols[i%5];p.style.animationDelay=Math.random()*.8+'s';p.style.animationDuration=2+Math.random()*1.5+'s';c.appendChild(p)}
-  document.body.appendChild(c);setTimeout(()=>c.remove(),4200)}
-show(ORDER.includes(st.cur)?st.cur:'start',false);
+(function(){
+  var toast=document.getElementById('toast'),tt;
+  function say(t){toast.textContent=t;clearTimeout(tt);tt=setTimeout(function(){toast.textContent=''},2200)}
+  function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.left='-9999px';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta)}
+  function copy(text,btn,label){function done(){btn.classList.add('done');if(label){btn.textContent='Copied';setTimeout(function(){btn.textContent=label;btn.classList.remove('done')},1600)}say('Copied. Now paste it into LinkedIn.')}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback(text);done()})}else{fallback(text);done()}}
+  document.addEventListener('click',function(ev){
+    var b=ev.target.closest('.copy');if(b){var el=document.getElementById(b.getAttribute('data-target'));if(el)copy(el.textContent,b,'Copy');return}
+    var c=ev.target.closest('[data-chip]');if(c){copy(c.textContent,c,null)}
+  });
+  var btn=document.getElementById('connect'),st=document.getElementById('connect-status');
+  btn.addEventListener('click',async function(){btn.disabled=true;st.className='status';st.textContent='Opening...';
+    var w=window.open('about:blank','_blank');
+    try{var r=await fetch('https://n8n.ivanmanfredi.com/webhook/unipile-connect-link?k=455385254bc432d723be275a',{cache:'no-store'});var d=await r.json();if(!r.ok||!d.url)throw 0;
+      if(w&&!w.closed){w.opener=null;w.location.href=d.url;st.textContent='Opened in a new tab.'}else{location.href=d.url}}
+    catch(e){if(w)w.close();st.className='status err';st.textContent='Did not open. Try again in a minute.'}
+    finally{btn.disabled=false}});
 })();
 </script>
 </body></html>
