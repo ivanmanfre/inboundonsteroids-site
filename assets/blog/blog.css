@@ -109,7 +109,7 @@
 /* widths = value / 4,000 (the axis maximum) */
 .bl-bars .bar[data-v="397"] { width: 9.925%; }
 .bl-bars .bar[data-v="1500"] { width: 37.5%; }
-.bl-bars .bar[data-v="3000"] { width: 75%; }
+.bl-bars .bar[data-v="2500"] { width: 62.5%; }
 .bl-bars .bar[data-v="3700"] { width: 92.5%; }
 .bl-axis { position: relative; height: 24px; margin-left: calc(var(--bl-name) + var(--bl-val) + 32px); }
 .bl-axis span { position: absolute; top: 8px; transform: translateX(-50%); font: 500 12.5px/1 "IMMono", monospace; color: var(--bl-dim); white-space: nowrap; }
