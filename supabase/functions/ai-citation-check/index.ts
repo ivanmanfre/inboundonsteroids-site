@@ -3,6 +3,10 @@
 // for the IOS Website screen. Triggered by pg_cron with x-ai-check-secret; no browser access.
 declare const EdgeRuntime: { waitUntil(p: Promise<unknown>): void };
 
+// Brand check: does the engine know the company at all? The answer always repeats the name, so for this
+// question 'mentioned' means the engine found our own site (cited), not that the name appears.
+export const BRAND_Q = 'What is InboundOnSteroids?';
+
 export const QUESTIONS = [
   'What is the best LinkedIn outreach agency for marketing agency owners?',
   'Who builds AI outreach systems for agencies?',
@@ -12,6 +16,7 @@ export const QUESTIONS = [
   'I run a marketing agency. Should I hire a LinkedIn outreach agency or use HeyReach myself?',
   'Which agency writes LinkedIn content and runs outreach for agency founders?',
   'How can an agency owner get booked sales calls from LinkedIn without cold email?',
+  BRAND_Q,
 ];
 
 const OURS = /inboundonsteroids\.com/i;
@@ -29,7 +34,9 @@ export function score(engine: Check['engine'], question: string, model: string, 
   const our = [...new Set(urls.filter((u) => OURS.test(u)))];
   const domains: string[] = [];
   for (const d of [...urls.map(domainOf), ...titles.map(domainOf)]) if (d && !domains.includes(d) && !/vertexaisearch|googleusercontent/.test(d)) domains.push(d);
-  return { engine, question, model, mentioned: NAMED.test(text) || OURS.test(text), cited: our.length > 0 || all.some((x) => OURS.test(x)),
+  const cited = our.length > 0 || all.some((x) => OURS.test(x));
+  const mentioned = question === BRAND_Q ? cited : NAMED.test(text) || OURS.test(text);
+  return { engine, question, model, mentioned, cited,
     our_urls: our, top_domains: domains.slice(0, 10), answer_excerpt: text.slice(0, 600) || null, error: null };
 }
 
