@@ -12,3 +12,9 @@ Deno.test('score pages: page_view and booking_click accepted on /score/ and /sco
     if(!validateEvent({...fixture(),path,event_type,target})) throw Error(`rejected ${event_type} on ${path}`);
   for(const path of ['/score','/score/r','/score/r/?t=abc','/score/x/','/score/r/x/']) if(validateEvent({...fixture(),path})) throw Error(`unsafe path accepted: ${path}`);
 });
+
+Deno.test('blog and service pages accepted, junk blog paths rejected',()=>{
+  for(const path of ['/blog/','/blog/linkedin-outreach-agency-pricing/','/case/arch/','/proof/','/ai-outbound-systems-for-agencies/'])
+    if(!validateEvent({...fixture(),path})) throw Error(`rejected ${path}`);
+  for(const path of ['/blog/x/y/','/blog/../','/blog/a?b=1/','/blog/UPPER/','/blog','/blog//']) if(validateEvent({...fixture(),path})) throw Error(`unsafe path accepted: ${path}`);
+});
