@@ -14,5 +14,8 @@ export function validateEvent(input: unknown): Record<string, unknown> | null {
   if (!touch(v.first_touch) || !touch(v.last_touch) || typeof v.is_test !== 'boolean') return null;
   if (typeof v.referrer_host !== 'string' || !/^[a-z0-9.-]{0,253}$/i.test(v.referrer_host)) return null;
   if (typeof v.target !== 'string' || !/^(|\/im-ivanmanfredi\/30min|\/case\/[a-z-]+\/|resources\.(ivanmanfredi|inboundonsteroids|risedtc)\.com\/[a-z0-9/_-]*)$/.test(v.target)) return null;
-  return Object.fromEntries(['id','visitor_id','session_id','event_type','path','target','referrer_host','first_touch','last_touch','is_test'].map(k=>[k,v[k]]));
+  const out = Object.fromEntries(['id','visitor_id','session_id','event_type','path','target','referrer_host','first_touch','last_touch','is_test'].map(k=>[k,v[k]]));
+  // 2026-12-01: visits arriving from a local preview (our own test pages) are tests, not visitors.
+  if (/^(127\.0\.0\.1|localhost|0\.0\.0\.0)$/i.test(String(v.referrer_host))) out.is_test = true;
+  return out;
 }

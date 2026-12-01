@@ -18,3 +18,8 @@ Deno.test('blog and service pages accepted, junk blog paths rejected',()=>{
     if(!validateEvent({...fixture(),path})) throw Error(`rejected ${path}`);
   for(const path of ['/blog/x/y/','/blog/../','/blog/a?b=1/','/blog/UPPER/','/blog','/blog//']) if(validateEvent({...fixture(),path})) throw Error(`unsafe path accepted: ${path}`);
 });
+
+Deno.test('localhost referrer is marked as a test',()=>{
+  const e=validateEvent({...fixture(),referrer_host:'127.0.0.1'}); if(!e||e.is_test!==true) throw Error('127.0.0.1 not marked test');
+  const r=validateEvent({...fixture(),referrer_host:'www.linkedin.com'}); if(!r||r.is_test!==false) throw Error('real referrer marked test');
+});
