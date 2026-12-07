@@ -93,6 +93,13 @@
       const flip = tl + 150 > camW;
       Object.assign(tag.style, { left: (flip ? left + w * (hx - .27) - 140 : tl) + 'px', top: tt + 'px' });
       tag.classList.toggle('flip', flip);
+      // 12-07: the two outreach teammates stand behind Ivan, smaller, no names (desktop: both to his left; phone: one each side)
+      const team = $('[data-team]', sec);
+      if (team) {
+        const tw = w * (mobile() ? .44 : .36), cx = left + w * hx, th = Math.min(w * ratio, showBelow) - w * .14;
+        const xs = mobile() ? [cx - w * .52, cx + w * .52] : [cx - w * .82, cx - w * .47];
+        $$('img', team).forEach((im, i) => Object.assign(im.style, { width: tw + 'px', left: (xs[i] - tw / 2) + 'px', top: (top + w * .17) + 'px', height: th + 'px' }));
+      }
     });
   }
 

@@ -520,3 +520,9 @@ footer a { font-size: 16px; text-decoration: none; color: var(--tx2); }
   .stack { aspect-ratio: auto; display: grid; gap: 16px; }
   .stack .lm, .stack .a, .stack .b, .stack:hover .a, .stack:hover .b, .stack.swap .a, .stack.swap .b { position: relative; inset: auto; width: 100%; transform: none; filter: none; }
 }
+
+/* 12-07: team behind the founder in the about block */
+.about .team-back{position:absolute;inset:0;pointer-events:none;z-index:0}
+.about .team-back img{position:absolute;object-fit:cover;object-position:top;filter:brightness(.7) saturate(.85);-webkit-mask-image:linear-gradient(180deg,#000 50%,transparent),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 50%,transparent),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
+.about [data-tag]{display:none}
+.about [data-cut]{z-index:2}
