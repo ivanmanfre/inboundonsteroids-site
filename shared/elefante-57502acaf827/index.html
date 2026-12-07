@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en"><head>
+<meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concept: one board for Loftware and Seagull</title>
+<script>document.documentElement.classList.add('js')</script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1728;--ink:#152334;--teal:#00a888;--teal2:#5ea587;--orange:#ff5d33;--bg:#fcfdfb;--line:#c8cfd7;--soft:#f0f2f3;--blue:#688aeb;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--serif:"Fraunces",Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:hidden}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono);font-size:16px;letter-spacing:.06em;text-transform:uppercase}
+/* nav */
+.bar{position:sticky;top:0;z-index:60;height:56px;background:rgba(10,23,40,.96);color:#fff;border-bottom:1px solid rgba(255,255,255,.1)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.mark{font:600 23px var(--serif);white-space:nowrap}.mark i{color:var(--teal)}
+.bar a{color:#cfd8e1;text-decoration:none;font-weight:500;font-size:18px;margin-left:20px}
+.bar a:hover{color:#fff}
+.bar .links{display:flex;align-items:center}
+.tag{border:1.5px solid var(--orange);color:var(--orange);padding:3px 12px;border-radius:99px;font-weight:600;font-size:16px;white-space:nowrap}
+#sp{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--teal);transform-origin:0 50%;transform:scaleX(0)}
+@media(max-width:820px){.bar .links a{display:none}}
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:34px 0 44px}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(94,165,135,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(94,165,135,.11) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 30% 40%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 30% 40%,#000 20%,transparent 75%)}
+.crop{position:absolute;width:26px;height:26px;border:0 solid rgba(255,255,255,.35)}
+.crop.a{left:18px;top:18px;border-width:2px 0 0 2px}.crop.b{right:18px;top:18px;border-width:2px 2px 0 0}.crop.c{left:18px;bottom:18px;border-width:0 0 2px 2px}.crop.d{right:18px;bottom:18px;border-width:0 2px 2px 0}
+.hero .wrap{position:relative}
+.kick{color:var(--teal2);margin-bottom:16px;font-size:15px}
+h1{font:600 clamp(34px,4.7vw,64px)/1.04 var(--serif);margin:0 0 20px;letter-spacing:-.01em}
+h1 .ln{display:block}
+h1 .em{color:var(--teal);font-style:italic}
+.w{display:inline-block}
+.js:not(.static) .w{opacity:0;transform:translateY(46px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*80ms + 150ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+.hero p.sub{max-width:760px;font-size:20px;color:#d7dee6;margin:0}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:14px 44px;align-items:center;grid-template-areas:"head board" "sub board"}
+.hhead{grid-area:head}.hsub{grid-area:sub}.hboard{grid-area:board}
+.facts{margin-top:30px}
+.hero p.sub b{color:#fff}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fact{border:1px solid rgba(255,255,255,.18);background:rgba(21,35,52,.7);border-radius:12px;padding:18px 20px}
+.fact .mono{color:var(--teal2);display:block;margin-bottom:8px}
+.fact p{margin:0;font-size:18px;color:#e5ebf1}
+.src{margin-top:16px;color:#9fb0c1;font-size:18px}
+.mb{background:#0d1d31;border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px 16px 14px;position:relative;box-shadow:0 30px 70px -30px rgba(0,0,0,.7)}
+.mb .top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:12px}
+.mb .top .mono{color:#7f93a8;font-size:15px;letter-spacing:.05em}
+.mb .tot{font:600 44px/1 var(--serif);color:#fff;text-align:right;white-space:nowrap}.mb .tot em{font-style:normal;color:var(--orange)}.mb .tot span{display:block;font:500 15px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:#9fb0c1;margin-top:3px}
+.mcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.mcol{min-width:0}
+.mcol h4{margin:0 0 8px;font:500 15px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#9fb0c1}
+.mcol h4::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;background:var(--teal)}.mcol.s h4::before{background:var(--blue)}
+.mc{position:relative;height:54px;margin-bottom:7px;background:#16283d;border:1px solid rgba(255,255,255,.12);border-left:5px solid var(--teal);border-radius:9px;padding:5px 10px;display:flex;flex-direction:column;justify-content:center;transition:transform .9s cubic-bezier(.6,0,.2,1),opacity .7s,background .5s,border-color .5s}
+.mcol.s .mc{border-left-color:var(--blue)}
+.mc b{font:600 17px/1.15 "Work Sans";white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc span{font:500 16px var(--mono);color:#9fb0c1}
+.mc.d{animation:pl 1.1s infinite}
+.mc i{position:absolute;right:7px;bottom:6px;font:500 14px var(--mono);font-style:normal;background:var(--orange);color:#1b0b05;border-radius:99px;padding:1px 8px;opacity:0;transition:opacity .5s}
+.mb.m .mcol.s .mc.d{opacity:0;transform:translateX(-112%);animation:none}
+.mb.m .mcol.l .mc.d{animation:none;border-color:var(--orange);border-left-color:var(--orange);background:#2a2230}
+.mb.m .mcol.l .mc.d i{opacity:1}
+.mb .fig2{color:#7f93a8;font-size:15px;margin-top:6px}
+.cue{display:inline-flex;gap:10px;align-items:center;margin-top:34px;color:var(--teal2)}
+.cue i{display:block;width:2px;height:34px;background:var(--teal2);animation:cue 1.8s infinite ease-in-out;transform-origin:top}
+@keyframes cue{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1)}}
+@media(max-width:900px){.facts{grid-template-columns:1fr}.hgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "board" "sub";gap:12px}.hero{padding:22px 0 36px}.hero p.sub{font-size:19px}.mb{padding:12px 10px 10px}.mb .tot{font-size:34px}.mc{height:50px;padding:4px 6px 4px 8px}.mc b{font-size:15px;letter-spacing:-.01em}.mc i{font-size:13px;padding:0 6px}.mcols{gap:8px}.facts{margin-top:22px}}
+/* pinned board */
+.pin{background:var(--navy);color:#fff;position:relative}
+.pin .sticky{padding:22px 0 26px}
+.pin.pinned .sticky{position:sticky;top:56px;height:calc(100vh - 56px);display:flex;flex-direction:column;justify-content:center;padding:10px 0}
+.capbar{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:end;margin-bottom:10px}
+.capbar h2{font:600 clamp(24px,3.2vw,34px)/1.15 var(--serif);margin:0 0 4px;transition:opacity .3s}
+.capbar p{margin:0;color:#cfd8e1;max-width:720px;min-height:56px;font-size:18px;line-height:1.5}
+.cnt{text-align:right;white-space:nowrap}
+.cnt b{font:600 46px/1 var(--serif);color:#fff}
+.cnt b em{color:var(--orange);font-style:normal}
+.cnt span{display:block;color:#9fb0c1;font-size:16px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:0}
+.steps button{font:600 17px "Work Sans";border:1.5px solid rgba(255,255,255,.22);background:transparent;color:#cfd8e1;border-radius:99px;padding:7px 16px;cursor:pointer}
+.steps button.on{background:var(--teal);border-color:var(--teal);color:#04241d}
+.stagewrap{position:relative;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px;background:#0d1d31;overflow:hidden}
+.stagewrap::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+#stage{position:relative;margin:0 auto}
+.fig{position:absolute;right:12px;top:8px;z-index:3;color:#7f93a8;font-size:16px;pointer-events:none}
+.hd{position:absolute;left:0;top:0;white-space:nowrap;will-change:opacity}
+.lt{font:500 16px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:#9fb0c1}
+.lt.l::before,.lt.s::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px}
+.lt.l::before{background:var(--teal)}.lt.s::before{background:var(--blue)}
+.chip{line-height:1.2;font-weight:600;font-size:18px;color:#cfd8e1;border-bottom:2px solid rgba(255,255,255,.25);padding:2px 0;overflow:hidden;text-overflow:ellipsis}
+.chip.c{color:#fff;border-bottom-color:var(--orange)}
+svg.ov{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:1}
+.cd{position:absolute;left:0;top:0;background:#16283d;border:1px solid rgba(255,255,255,.12);border-left:5px solid var(--teal);border-radius:9px;padding:6px 12px;overflow:hidden;will-change:transform,width,height,opacity;z-index:2}
+.cd.S{border-left-color:var(--blue)}
+.cd.mg{border-left-color:var(--orange);background:#2a2230;z-index:4}
+.cd .nm{font-weight:600;font-size:18px;line-height:1.2}
+.cd .ln{font-size:18px;color:#b8c6d4;line-height:1.3;margin-top:2px}
+.cd .bd{position:absolute;right:8px;top:7px;font:500 14px var(--mono);background:var(--orange);color:#1b0b05;border-radius:99px;padding:1px 9px;display:none}
+
+.cd.pl{animation:pl 1.1s infinite}
+@keyframes pl{0%,100%{box-shadow:0 0 0 0 rgba(255,93,51,.0);border-color:rgba(255,93,51,.5)}50%{box-shadow:0 0 0 7px rgba(255,93,51,.28);border-color:var(--orange)}}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:12px;color:#9fb0c1;font-size:17px}
+.leg{display:flex;gap:18px;flex-wrap:wrap}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.btn{font:600 18px "Work Sans";border:0;background:var(--teal);color:#04241d;border-radius:10px;padding:11px 20px;cursor:pointer}
+.btn:hover{background:#12c2a0}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.stagebadge{font-size:16px;color:#7f93a8}
+@media(max-width:700px){.fig{position:static;display:block;margin:0 0 10px;text-align:left}.capbar{grid-template-columns:1fr}.cnt{text-align:left}.cnt b{font-size:38px}.pin .wrap{padding:0 16px}.stagewrap{padding:10px}}
+/* sections */
+section.sec{padding:64px 0}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.static .rv{opacity:1;transform:none;transition:none}
+.num{font:500 16px var(--mono);color:var(--orange);letter-spacing:.08em;display:block;margin-bottom:10px}
+h2.t{font:600 clamp(30px,4.4vw,48px)/1.1 var(--serif);margin:0 0 14px;max-width:820px}
+h2.t em{color:var(--teal);font-style:italic}
+p.lede{max-width:760px;margin:0 0 30px}
+.smp{display:inline-block;font:500 16px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#a8310f;background:#fde3dc;border-radius:6px;padding:3px 10px;margin-bottom:14px}
+/* merge */
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:start}
+.mbox{position:relative}
+.pairwrap,.goldwrap{display:grid;transition:grid-template-rows 1s cubic-bezier(.6,0,.2,1)}
+.pairwrap{grid-template-rows:1fr}.goldwrap{grid-template-rows:0fr}
+.pair,.gold-in{overflow:hidden;min-height:0}
+.mbox.merged .pairwrap{grid-template-rows:0fr}.mbox.merged .goldwrap{grid-template-rows:1fr}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:8px 6px}
+.rec{min-width:0;background:#fff;border:2px solid var(--line);border-radius:14px;padding:18px 20px;transition:transform 1s,opacity .8s}
+.rec.pulse{animation:pl2 1.2s infinite}
+@keyframes pl2{0%,100%{box-shadow:0 0 0 0 rgba(255,93,51,0);border-color:var(--line)}50%{box-shadow:0 0 0 8px rgba(255,93,51,.18);border-color:var(--orange)}}
+.mbox.merged .rec{opacity:0}.mbox.merged .rec.A{transform:translateX(40%) scale(.9)}.mbox.merged .rec.B{transform:translateX(-40%) scale(.9)}
+.rec h3{font:600 20px var(--serif);margin:0 0 4px}
+.rec .who{display:block;margin-bottom:12px;color:#4a5a6b}
+.rec .who::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;background:var(--teal)}
+.rec.B .who::before{background:var(--blue)}
+.fl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;border-top:1px solid var(--soft);padding:7px 0;font-size:18px}
+.fl span:first-child{color:#4a5a6b;flex:none}.fl span:last-child{text-align:right;font-weight:500;min-width:0;overflow-wrap:anywhere}
+.fl.key span:last-child{background:#fff0ec;color:#a8310f;border-radius:5px;padding:0 6px}
+.joinchip{grid-column:1/-1;text-align:center;margin-top:-4px}
+.joinchip span{display:inline-block;background:var(--orange);color:#1b0b05;border-radius:99px;padding:3px 16px;font-weight:600;font-size:17px}
+.gold{background:#fff;border:2px solid var(--orange);border-radius:14px;padding:20px 22px;margin:6px}
+.gold h3{font:600 24px var(--serif);margin:0 0 2px}
+.gold .sub{color:#4a5a6b;margin-bottom:12px;display:block}
+.gf{display:grid;grid-template-columns:130px 1fr;gap:12px;border-top:1px solid var(--soft);padding:9px 0;opacity:.18;transition:opacity .6s}
+.gf.on{opacity:1}
+.gf b{color:#4a5a6b;font-weight:500}
+.gf em{display:block;font-style:normal;font-size:17px;color:#0b6b57}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rules .rbtn{grid-column:1/-1}
+@media(max-width:700px){.rules{grid-template-columns:minmax(0,1fr)}}
+.rl{background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px 18px;transition:.4s}
+.rl b{display:block;font:600 20px var(--serif)}
+.rl span{font-size:18px}
+.rl .n{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--soft);text-align:center;font:600 16px/26px "Work Sans";margin-right:8px}
+.rl.on{border-color:var(--orange);background:#fff7f4}
+.rl.on .n{background:var(--orange);color:#fff}
+.rbtn{margin-top:6px;display:flex;gap:10px;align-items:center}
+@media(max-width:900px){.mgrid{grid-template-columns:1fr}.pair{grid-template-columns:1fr}.gf{grid-template-columns:1fr;gap:2px}}
+/* dashboard */
+.dsec{background:var(--soft)}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.seg button{font:600 18px "Work Sans";padding:10px 18px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.tile{background:#fff;border:2px solid var(--line);border-radius:14px;padding:18px 20px}
+.tile .k{color:#4a5a6b;font-size:18px}
+.tile .v{font:600 clamp(38px,5vw,54px)/1.1 var(--serif);color:var(--navy);margin:2px 0}
+.tile .v small{font:500 22px var(--serif);color:var(--teal)}
+.tile .s{font-size:17px;color:#4a5a6b}
+.dd{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}
+.card{background:#fff;border:2px solid var(--line);border-radius:14px;padding:20px 22px}
+.card h3{margin:0 0 14px;font:600 23px var(--serif)}
+.br{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:10px 0}
+.br .tr{height:22px;background:var(--soft);border-radius:5px;overflow:hidden}
+.br .fi{height:100%;width:0;background:var(--teal);border-radius:5px;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.br:nth-child(3) .fi{background:var(--teal2)}.br:nth-child(4) .fi{background:var(--blue)}.br:nth-child(5) .fi{background:var(--orange)}
+.br b{text-align:right;font-weight:600}
+.wl{border-top:1px solid var(--soft);padding:12px 0}
+.wl:first-of-type{border-top:0}
+.wl b{font:600 20px var(--serif);display:block}
+.wl span{font-size:18px;color:#4a5a6b}
+.wl i{font-style:normal;background:#e8f7f3;color:#0b6b57;font-weight:600;border-radius:5px;padding:0 7px}
+@media(max-width:900px){.tiles{grid-template-columns:1fr 1fr}.dd{grid-template-columns:1fr}.br{grid-template-columns:104px 1fr 56px}}
+@media(max-width:430px){.tiles{grid-template-columns:1fr}}
+/* roll */
+.roll{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-top:44px}
+.roll::before,.roll::after{content:"";position:absolute;left:0;top:14px;height:4px;border-radius:2px}
+.roll::before{width:100%;background:var(--line)}
+.roll::after{width:calc(var(--p,0)*100%);background:linear-gradient(90deg,var(--teal),var(--orange));transition:width .15s linear}
+.rs{position:relative;background:#fff;border:2px solid var(--line);border-radius:14px;padding:22px;opacity:.45;transform:translateY(10px);transition:.6s}
+.rs.on{opacity:1;transform:none;border-color:var(--teal)}
+.rs::before{content:"";position:absolute;left:22px;top:-38px;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--line);transition:.5s}
+.rs.on::before{border-color:var(--orange);background:var(--orange);box-shadow:0 0 0 6px rgba(255,93,51,.2)}
+.rs .d{font:600 44px/1 var(--serif);color:var(--navy)}
+.rs .d small{font-size:20px;color:var(--teal);margin-left:6px}
+.rs h3{font:600 22px var(--serif);margin:8px 0 8px}
+.rs ul{margin:0;padding-left:20px}.rs li{margin:5px 0}
+.static .rs{opacity:1;transform:none}
+@media(max-width:900px){.roll{grid-template-columns:1fr;padding:0 0 0 34px;gap:18px}.roll::before,.roll::after{left:10px;top:0;width:4px}.roll::before{height:100%}.roll::after{width:4px;height:calc(var(--p,0)*100%)}.rs::before{left:-35px;top:26px}}
+/* proof */
+.proof{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pc{background:var(--navy);color:#fff;border-radius:14px;padding:26px}
+.pc .mono{color:var(--teal2)}
+.pc .big{font:600 clamp(46px,6vw,68px)/1 var(--serif);color:#fff;margin:8px 0 4px}
+.pc p{margin:8px 0 0;color:#d7dee6}
+.pc .map{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);color:#fff}
+.pc .map b{color:var(--teal)}
+.ask{margin-top:26px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:22px 26px}
+.ask h3{font:600 24px var(--serif);margin:0 0 8px}
+.ask ul{margin:0;padding-left:22px}.ask li{margin:6px 0}
+@media(max-width:820px){.proof{grid-template-columns:1fr}}
+footer{background:var(--navy);color:#cfd8e1;padding:34px 0 44px;font-size:18px}
+footer b{color:#fff}
+@media(max-width:700px){.wrap{padding:0 16px}section.sec{padding:60px 0}}
+@media print{.bar{position:static}.pin .sticky{position:static!important;height:auto!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.w{opacity:1!important;transform:none!important}.rv{opacity:1;transform:none}}
+</style></head><body>
+<div class="bar"><div class="wrap"><div class="mark">elefante <i>RevOps</i></div><div class="links"><a href="#board">Board</a><a href="#records">Records</a><a href="#dash">Dashboard</a><a href="#rollout">Rollout</a><span class="tag" style="margin-left:20px">Concept</span></div></div><div id="sp"></div></div>
+
+<header class="hero"><i class="crop a"></i><i class="crop b"></i><i class="crop c"></i><i class="crop d"></i>
+<div class="wrap">
+<div class="hgrid">
+<div class="hhead"><div class="mono kick">Concept &middot; Fig. 00 &middot; For Loftware and Seagull, written for elefante RevOps, not by them</div>
+<h1><span class="ln"><span class="w">Two</span> <span class="w">labelling</span> <span class="w">software</span> <span class="w">companies.</span></span><span class="ln"><span class="w">Two</span> <span class="w">sales</span> <span class="w">motions.</span></span><span class="ln em"><span class="w">One</span> <span class="w">board.</span></span></h1></div>
+<div class="hboard"><div class="mb" id="mb" aria-label="Animated sample: two pipelines merge into one board"><div class="top"><div class="mono">Sample data, not their CRMs</div><div class="tot"><b id="mbn">12</b><span id="mbl">records</span></div></div>
+<div class="mcols"><div class="mcol l"><h4>Loftware-side</h4>
+<div class="mc d"><b>Halvorsen Cold</b><span>$190k</span><i>+ 1 deal</i></div><div class="mc d"><b>Ridgeway Logistics</b><span>$260k</span><i>+ 1 deal</i></div><div class="mc d"><b>Northfield Foods</b><span>$420k</span><i>+ 1 deal</i></div><div class="mc"><b>Orrin Packaging</b><span>$240k</span></div><div class="mc"><b>Calder Medical</b><span>$380k</span></div><div class="mc"><b>Brightwater Bev.</b><span>$310k</span></div></div>
+<div class="mcol s"><h4>Seagull-side</h4>
+<div class="mc d"><b>Halvorsen Cold</b><span>$14k</span></div><div class="mc d"><b>Ridgeway Logistics</b><span>$22k</span></div><div class="mc d"><b>Northfield Foods</b><span>$18k</span></div><div class="mc"><b>Pinecrest Labs</b><span>$9k</span></div><div class="mc"><b>Marlow Print Co.</b><span>$6k</span></div><div class="mc"><b>Tidewell Apparel</b><span>$12k</span></div></div></div>
+<div class="fig2 mono">Fig. 01 &middot; Same company in both lists, merged by domain</div></div></div>
+<p class="sub hsub"><b>Loftware has agreed to acquire Seagull Software</b>, the company behind BarTender. One sells to large multi-site enterprises, the other to a broad base. If the two teams keep separate CRMs, the same customer can sit in both. This is a working sketch of one board for both, on sample data. Scroll, or click through.</p>
+</div>
+<div class="facts">
+<div class="fact"><span class="mono">Loftware</span><p>Focused on enterprise environments: complex multi-site operations, high SKU counts, supplier integration.</p></div>
+<div class="fact"><span class="mono">Seagull Software</span><p>BarTender is used by more than 250,000 organisations, per the companies. Adds RFID tools and customers across the US, Europe and Asia.</p></div>
+<div class="fact"><span class="mono">Our assumption</span><p>If the two teams run separate CRMs, the same customer can turn up in both. We have not seen their CRMs.</p></div>
+</div>
+<div class="src">Facts: IT Brief, 20 November 2026. Everything else on this page is a concept built on sample data.</div>
+</div></header>
+
+<section class="pin" id="board"><div class="sticky"><div class="wrap">
+<div class="capbar"><div><h2 id="cH">Monday morning</h2><p id="cP"></p></div><div class="cnt"><b id="cN">12</b><span>account records in the CRMs</span></div></div>
+<div class="stagewrap"><div class="fig mono">Fig. 01 &middot; Sample data, not their CRMs</div><div id="stage"></div></div>
+<div class="ctl"><div class="steps" id="steps"><button data-s="0">1 Two pipelines</button><button data-s="1">2 Same company, twice</button><button data-s="2">3 Stages mapped</button><button data-s="3">4 One board</button></div><button class="btn" id="go">Skip to the merged board</button></div>
+</div></div></section>
+
+<section class="sec" id="records"><div class="wrap">
+<span class="num rv">02 &middot; The hard part</span>
+<h2 class="t rv">Same company, two records. <em>One rule set.</em></h2>
+<p class="lede rv">Merging two pipelines is easy to draw. The work is in the accounts. Watch one duplicate collapse, field by field, under four written rules. Everything shown is sample data.</p>
+<div class="mgrid">
+<div class="rv"><span class="smp">Sample records</span>
+<div class="mbox" id="mbox">
+<div class="pairwrap"><div class="pair">
+<div class="rec A pulse"><span class="mono who">Loftware-side CRM</span><h3>Northfield Foods Inc.</h3>
+<div class="fl key"><span>Domain</span><span>northfieldfoods.example</span></div><div class="fl"><span>Sites</span><span>3 plants</span></div><div class="fl"><span>Owner</span><span>Rep A, enterprise</span></div><div class="fl"><span>Last touch</span><span>12 Nov</span></div><div class="fl"><span>Open deal</span><span>Label rollout, $420k</span></div></div>
+<div class="rec B pulse"><span class="mono who">Seagull-side CRM</span><h3>Northfield Foods</h3>
+<div class="fl key"><span>Domain</span><span>northfieldfoods.example</span></div><div class="fl"><span>Sites</span><span>1 plant (Dayton)</span></div><div class="fl"><span>Owner</span><span>Rep B, broad base</span></div><div class="fl"><span>Last touch</span><span>28 Nov</span></div><div class="fl"><span>Open deal</span><span>Printer seats, $18k</span></div></div>
+<div class="joinchip"><span>Same domain, so a match</span></div>
+</div></div>
+<div class="goldwrap"><div class="gold-in"><div class="gold"><h3>Northfield Foods Inc.</h3><span class="mono sub">One record, 2 into 1</span>
+<div class="gf" data-r="1"><b>Account</b><div>Northfield Foods Inc.<em>Domain match, fuller legal name kept</em></div></div>
+<div class="gf" data-r="2"><b>Structure</b><div>Parent with 3 plants. Dayton plant as a child.<em>Parent and child rule</em></div></div>
+<div class="gf" data-r="3"><b>Owner</b><div>Rep A. Rep B stays as a named contact.<em>Multi-site goes to the enterprise owner</em></div></div>
+<div class="gf" data-r="4"><b>Last touch</b><div>28 Nov, newest of the two.<em>Newest value wins, the old one stays in history</em></div></div>
+<div class="gf" data-r="4"><b>Open deals</b><div>Label rollout $420k and printer seats $18k, both kept and linked.<em>Deals are never merged, only the account</em></div></div>
+</div></div></div>
+</div></div>
+<div class="rules rv" id="rules">
+<div class="rl" data-r="1"><b><span class="n">1</span>Match on domain</b><span>Same website domain means same company. Name matches only suggest. A person confirms.</span></div>
+<div class="rl" data-r="2"><b><span class="n">2</span>Parent and child</b><span>One parent account, each plant a child. Three plants are not three leads.</span></div>
+<div class="rl" data-r="3"><b><span class="n">3</span>One owner</b><span>Multi-site goes to the enterprise owner. Otherwise the latest logged touch wins.</span></div>
+<div class="rl" data-r="4"><b><span class="n">4</span>Newest value wins</b><span>Old values stay in history. Both open deals stay, linked to the one account.</span></div>
+<div class="rbtn"><button class="btn" id="apply">Apply the merge rule</button></div>
+</div>
+</div></div></section>
+
+<section class="sec dsec" id="dash"><div class="wrap">
+<span class="num rv">03 &middot; One dashboard</span>
+<h2 class="t rv">Leadership reads <em>one number</em> per stage.</h2>
+<p class="lede rv">Same stages, same definitions, both sales motions. Switch the segment and the numbers move. <span class="smp" style="margin:0 0 0 6px">Sample data, not their results</span></p>
+<div class="seg rv" id="seg"><button class="on" data-g="all">Combined</button><button data-g="ent">Enterprise motion</button><button data-g="brd">Broad-base motion</button></div>
+<div class="tiles rv">
+<div class="tile"><div class="k">Open pipeline</div><div class="v"><span data-k="pipe">0</span></div><div class="s">across the 4 open stages</div></div>
+<div class="tile"><div class="k">Open deals</div><div class="v"><span data-k="deals">0</span></div><div class="s">one count, one definition</div></div>
+<div class="tile"><div class="k">Win rate</div><div class="v"><span data-k="win">0</span></div><div class="s">last 12 months</div></div>
+<div class="tile"><div class="k">Average cycle</div><div class="v"><span data-k="cyc">0</span></div><div class="s">created to closed won</div></div>
+<div class="tile"><div class="k">Cross-sell flags</div><div class="v"><span data-k="cross">0</span></div><div class="s">own one product, open in the other pipeline</div></div>
+<div class="tile"><div class="k">Duplicates to review</div><div class="v"><span data-k="dup">0</span></div><div class="s">waiting for a person to confirm</div></div>
+</div>
+<div class="dd rv">
+<div class="card"><h3>Pipeline by combined stage</h3>
+<div class="br"><span>Qualified interest</span><div class="tr"><div class="fi" data-b="0"></div></div><b data-bv="0">0</b></div>
+<div class="br"><span>Needs confirmed</span><div class="tr"><div class="fi" data-b="1"></div></div><b data-bv="1">0</b></div>
+<div class="br"><span>Proposal</span><div class="tr"><div class="fi" data-b="2"></div></div><b data-bv="2">0</b></div>
+<div class="br"><span>Commit</span><div class="tr"><div class="fi" data-b="3"></div></div><b data-bv="3">0</b></div></div>
+<div class="card"><h3>Cross-sell watchlist</h3>
+<div class="wl"><b>Northfield Foods</b><span>Owns <i>BarTender seats</i>. Open: label rollout, $420k. Owners Rep A and Rep B, last touch 28 Nov.</span></div>
+<div class="wl"><b>Ridgeway Logistics</b><span>Owns <i>BarTender seats</i>. Open: enterprise discovery, $260k. Owners Rep C and Rep D.</span></div>
+<div class="wl"><b>Halvorsen Cold Chain</b><span>Open trial and open target account. One owner needed before either moves.</span></div></div>
+</div>
+</div></section>
+
+<section class="sec" id="rollout"><div class="wrap">
+<span class="num rv">04 &middot; Rollout</span>
+<h2 class="t rv">Day 1, day 30, day 90. <em>Diagnose, design, deploy.</em></h2>
+<p class="lede rv">elefante works in two-week sprints. This is how the first 90 days could run, a proposal to react to, nothing agreed.</p>
+<div class="roll" id="roll">
+<div class="rs"><div class="d">Day 1<small>Diagnose</small></div><h3>Read it all, change nothing</h3><ul><li>Read-only export, first duplicate report</li></ul></div>
+<div class="rs"><div class="d">Day 30<small>Design</small></div><h3>One board for new deals</h3><ul><li>Stage map and four merge rules agreed, new deals on one board</li></ul></div>
+<div class="rs"><div class="d">Day 90<small>Deploy</small></div><h3>One dashboard, old names retired</h3><ul><li>Open deals mapped, forecast reads one number per stage</li></ul></div>
+</div>
+</div></section>
+
+<section class="sec dsec" id="proof"><div class="wrap">
+<span class="num rv">05 &middot; Done before</span>
+<h2 class="t rv">The hard parts <em>already have a track record.</em></h2>
+<div class="proof rv">
+<div class="pc"><span class="mono">FlexKey &middot; Salesforce to HubSpot</span><div class="big"><span id="flex" data-to="7976">0</span></div><p>records moved in the migration, with AI quote automation on top. Source: elefante case study.</p><div class="map"><b>What carries over.</b> Moving thousands of records without losing the history is the same cleanup a combined board needs on day 1.</div></div>
+<div class="pc"><span class="mono">Krisp &middot; HubSpot and Salesforce</span><div class="big">1 score</div><p>One lead scoring sync across both CRMs, built to fix volume without visibility. Source: elefante case study.</p><div class="map"><b>What carries over.</b> If the two sides run separate CRMs, getting them to agree on who matters is the day-30 stretch.</div></div>
+</div>
+
+</div></section>
+
+<footer><div class="wrap"><p style="margin-top:0"><b>How elefante RevOps would do it.</b> Diagnose the CRMs, design the stage map and match rules, deploy in sprints.</p><p style="margin-bottom:0;font-size:17px">Concept built from public information only: the Loftware and Seagull announcement as reported by IT Brief on 20 November 2026, and elefante RevOps case studies. All accounts, owners, deals and dashboard figures are invented sample data. An unsolicited concept written for elefante RevOps, not by elefante RevOps. Not endorsed by, or prepared at the request of, Loftware or Seagull.</p></div></footer>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STATIC=RM||location.hash==='#static';
+if(STATIC)document.documentElement.classList.add('static');
+$$('.w').forEach((w,i)=>w.style.setProperty('--i',i));
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,sm=t=>t*t*(3-2*t);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(e=>STATIC?e.classList.add('in'):io.observe(e));
+
+/* ---------- board ---------- */
+const NL=['Target account','Discovery','Solution design','Procurement','Closed won'];
+const NS=['Trial started','Fit call','Quote sent','Negotiation','Closed won'];
+const NC=['Qualified interest','Needs confirmed','Proposal','Commit','Closed won'];
+const D=[['L','Halvorsen Cold Chain',190,1,'h'],['L','Ridgeway Logistics',260,2,'r'],['L','Northfield Foods',420,3,'n'],['L','Orrin Packaging Group',240,2,''],['L','Calder Medical Devices',380,4,''],['L','Brightwater Beverage',310,5,''],
+['S','Halvorsen Cold Chain',14,1,'h'],['S','Ridgeway Logistics',22,2,'r'],['S','Northfield Foods',18,3,'n'],['S','Pinecrest Labs',9,4,''],['S','Marlow Print Co.',6,5,''],['S','Tidewell Apparel',12,3,'']];
+const stage=$('#stage');
+const NS_='http://www.w3.org/2000/svg';
+const svg=document.createElementNS(NS_,'svg');svg.setAttribute('class','ov');stage.appendChild(svg);
+const lines=[0,1,2].map(()=>{const l=document.createElementNS(NS_,'line');l.setAttribute('stroke','#ff5d33');l.setAttribute('stroke-width','2');l.setAttribute('stroke-dasharray','6 6');l.style.opacity=0;svg.appendChild(l);return l});
+const hd=[];function mkHd(cls,txt){const e=document.createElement('div');e.className='hd '+cls;e.textContent=txt;stage.appendChild(e);hd.push(e);return e}
+const ltL=mkHd('lt l','Loftware-side pipeline'),ltS=mkHd('lt s','Seagull-side pipeline');
+const chA=[...NL.map(t=>mkHd('chip',t)),...NS.map(t=>mkHd('chip',t))],chB=NC.map(t=>mkHd('chip c',t));
+const cards=D.map((d,i)=>{const e=document.createElement('div');e.className='cd '+d[0];e.innerHTML='<div class="nm"></div><div class="ln"></div><span class="bd">2 into 1</span>';e.querySelector('.nm').textContent=d[1];stage.appendChild(e);return e});
+const dupPairs=['h','r','n'].map(k=>[D.findIndex(d=>d[0]=='L'&&d[4]==k),D.findIndex(d=>d[0]=='S'&&d[4]==k)]);
+const dupS=new Set(dupPairs.map(p=>p[1])),dupL=new Set(dupPairs.map(p=>p[0]));
+let G=null;
+function fmt(k){return '$'+k+'k'}
+function layout(){
+ const avail=$('.stagewrap').clientWidth-28;
+ const W=Math.min(1060,avail),narrow=W<700;
+ const g={W,narrow,A:[],B:[]};
+ if(!narrow){
+  const gap=12,cw=(W-4*gap)/5,ch=cw<175?88:80,row=ch+8,ltH=28,chH=32,laneH=ltH+chH+2*row,laneTop=[0,laneH+16];
+  g.cw=cw;g.ch=ch;g.H=laneTop[1]+laneH;
+  [0,1].forEach(lane=>{const cnt={};D.map((d,i)=>[d,i]).filter(x=>(x[0][0]=='L'?0:1)==lane).sort((a,b)=>a[0][3]-b[0][3]||((lane==0?1:-1)*((dupL.has(a[1])||dupS.has(a[1])?1:0)-(dupL.has(b[1])||dupS.has(b[1])?1:0)))).forEach(([d,i])=>{const s=d[3]-1;const slot=cnt[s]=(cnt[s]||0);cnt[s]++;g.A[i]={x:s*(cw+gap),y:laneTop[lane]+ltH+chH+slot*row,w:cw,h:ch}})});
+  const uniq=D.map((d,i)=>i).filter(i=>!dupS.has(i)).sort((a,b)=>D[a][3]-D[b][3]||((dupL.has(b)?1:0)-(dupL.has(a)?1:0))||D[b][2]-D[a][2]);
+  const cnt={};const bt=Math.round((g.H-(chH+2*row))/2);
+  uniq.forEach(i=>{const s=D[i][3]-1;const slot=cnt[s]=(cnt[s]||0);cnt[s]++;g.B[i]={x:s*(cw+gap),y:bt+chH+slot*row,w:cw,h:ch}});
+  dupPairs.forEach(p=>g.B[p[1]]=g.B[p[0]]);
+  g.hdA=[[ltL,0,0,'',1],[ltS,0,laneTop[1],'',1]];
+  chA.forEach((e,j)=>{const lane=j<5?0:1,s=j%5;g.hdA.push([e,s*(cw+gap),laneTop[lane]+ltH,cw,1])});
+  g.hdB=chB.map((e,s)=>[e,s*(cw+gap),bt,cw,1]);
+ }else{
+  const gap=12,cw=(W-gap)/2,hA=114,hB=78,ltH=36;
+  g.cw=cw;g.H=ltH+6*(hA+8);
+  const ord=[0,1].map(l=>D.map((d,i)=>i).filter(i=>(D[i][0]=='L'?0:1)==l).sort((a,b)=>{const da=(dupL.has(a)||dupS.has(a))?0:1,db=(dupL.has(b)||dupS.has(b))?0:1;return da-db||D[a][3]-D[b][3]}));
+  ord.forEach((list,l)=>list.forEach((i,k)=>{g.A[i]={x:l*(cw+gap),y:ltH+k*(hA+8),w:cw,h:hA}}));
+  const uniq=D.map((d,i)=>i).filter(i=>!dupS.has(i)).sort((a,b)=>D[a][3]-D[b][3]||((dupL.has(b)?1:0)-(dupL.has(a)?1:0))||D[b][2]-D[a][2]);
+  uniq.forEach((i,k)=>{g.B[i]={x:0,y:k*(hB+8),w:W,h:hB}});
+  dupPairs.forEach(p=>g.B[p[1]]=g.B[p[0]]);
+  g.H=Math.max(g.H,9*(hB+8));
+  g.hdA=[[ltL,0,0,'',1],[ltS,cw+gap,0,'',1]];
+  g.hdB=[];
+ }
+ G=g;stage.style.width=W+'px';stage.style.height=g.H+'px';svg.setAttribute('width',W);svg.setAttribute('height',g.H);
+ chA.forEach(e=>e.style.display=narrow?'none':'');chB.forEach(e=>e.style.display=narrow?'none':'');
+ [...g.hdA,...g.hdB].forEach(([e,x,y,w])=>{e.style.transform='translate('+x+'px,'+y+'px)';if(w)e.style.width=(w-6)+'px'});
+ setP(P);
+}
+function txt(i,st){const d=D[i],n=G&&G.narrow;let s=fmt(d[2]);
+ if(st=='M'&&dupL.has(i)){const j=dupPairs.find(p=>p[0]==i)[1];return fmt(d[2]+D[j][2])+' &middot; 2 deals'+(n?' &middot; '+NC[d[3]-1]:'')}
+ if(n)s+=' &middot; '+(st=='A'?(d[0]=='L'?NL:NS)[d[3]-1]:NC[d[3]-1]);
+ return s}
+let P=0,lastTxt=[];
+function setP(p){
+ P=p;if(!G)return;
+ const pulse=p>.08&&p<.42,move=i=>sm(clamp((p-.34-i*.012)/.4)),col=sm(clamp((p-.74)/.12));
+ cards.forEach((e,i)=>{const a=G.A[i],b=G.B[i],t=move(i);
+  e.style.width=lerp(a.w,b.w,t)+'px';e.style.height=lerp(a.h,b.h,t)+'px';
+  e.style.transform='translate('+lerp(a.x,b.x,t)+'px,'+lerp(a.y,b.y,t)+'px)';
+  const isS=dupS.has(i),isL=dupL.has(i);
+  e.style.opacity=isS?1-col:1;
+  const mg=isL&&p>.8;e.classList.toggle('mg',mg);
+  e.classList.toggle('pl',pulse&&(isS||isL));
+  const st=mg?'M':(t>.5?'B':'A');const key=st+(G.narrow?'n':'w');
+  if(lastTxt[i]!==key){lastTxt[i]=key;e.querySelector('.ln').innerHTML=txt(i,st)}
+ });
+ const lv=sm(clamp((p-.1)/.1))*(1-sm(clamp((p-.34)/.08)));
+ dupPairs.forEach((pr,k)=>{const l=lines[k],a=cards[pr[0]],b=cards[pr[1]],A=G.A[pr[0]],B=G.A[pr[1]];
+  if(G.narrow){l.setAttribute('x1',A.x+A.w);l.setAttribute('y1',A.y+A.h/2);l.setAttribute('x2',B.x);l.setAttribute('y2',B.y+B.h/2)}
+  else{l.setAttribute('x1',A.x+A.w/2);l.setAttribute('y1',A.y+A.h);l.setAttribute('x2',B.x+B.w/2);l.setAttribute('y2',B.y)}
+  l.style.opacity=lv;l.setAttribute('stroke-dashoffset',-p*260)});
+ const ha=1-sm(clamp((p-.3)/.12)),hb=sm(clamp((p-.62)/.14));
+ G.hdA.forEach(h=>h[0].style.opacity=ha);G.hdB.forEach(h=>h[0].style.opacity=hb);
+ const n=12-Math.round(3*col);$('#cN').innerHTML=n==12?'12':(n==9?'9':n);
+ stepUI(p);
+}
+const STEPS=[['Monday morning','In this sample, each side names its stages its own way and has its own owners and records.'],
+['The same companies, twice','In this sample, three accounts sit in both CRMs, with two owners and two quotes each. Orange marks them. Someone has to decide who owns each.'],
+['Five shared stages','Each card moves to the shared stage it matches. Nothing is deleted on the way.'],
+['One board','Nine accounts. The three shared ones now hold both deals under one owner. 12 records in, 9 accounts out.']];
+let curS=-1;
+function stepUI(p){const s=p<.1?0:p<.34?1:p<.78?2:3;if(s===curS)return;curS=s;$('#cH').textContent=STEPS[s][0];$('#cP').textContent=STEPS[s][1];$$('#steps button').forEach((b,i)=>b.classList.toggle('on',i==s))}
+const pin=$('#board');let pinned=false,tween=null;
+const ANCH=[0,.22,.6,1];
+function scrollFor(p){const r=pin.getBoundingClientRect(),top=r.top+scrollY,range=pin.offsetHeight-($('.sticky').offsetHeight);return top-56+(.03+p*.94)*range}
+function tweenTo(to,dur){cancelAnimationFrame(tween);const from=P,t0=performance.now();if(STATIC||dur==0){setP(to);return}
+ (function f(now){const t=clamp((now-t0)/dur);setP(lerp(from,to,t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2));if(t<1)tween=requestAnimationFrame(f)})(t0)}
+function goStep(s){const to=ANCH[s];if(pinned)scrollTo({top:scrollFor(to),behavior:STATIC?'auto':'smooth'});else tweenTo(to,1400)}
+$$('#steps button').forEach((b,i)=>b.onclick=()=>goStep(+b.dataset.s));
+function mode(){pinned=!STATIC&&innerWidth>=900&&innerHeight>=760;pin.classList.toggle('pinned',pinned);pin.style.height=pinned?Math.round(innerHeight*3.6)+'px':'auto';
+ $('#go').textContent=STATIC?(P>0?'Show the two pipelines':'Show the merged board'):pinned?'Skip to the merged board':'Replay the merge'}
+function onScroll(){
+ const h=document.documentElement;$('#sp').style.transform='scaleX('+clamp(scrollY/(h.scrollHeight-innerHeight))+')';
+ if(pinned){const r=pin.getBoundingClientRect(),st=$('.sticky').offsetHeight,range=pin.offsetHeight-st,raw=clamp((56-r.top)/range);setP(clamp((raw-.03)/.94))}
+ const ro=$('#roll'),rr=ro.getBoundingClientRect();ro.style.setProperty('--p',STATIC?1:clamp((innerHeight*.78-rr.top)/rr.height).toFixed(3));
+ $$('.rs').forEach((e,i)=>e.classList.toggle('on',STATIC||(innerHeight*.78-rr.top)/rr.height>(i/3)-.02||(innerWidth>900&&innerHeight*.85>rr.top)&&i==0));
+}
+$('#go').onclick=()=>{
+ if(STATIC){setP(P>0?0:1);mode();return}
+ if(pinned)scrollTo({top:scrollFor(1),behavior:'smooth'});else{setP(0);tweenTo(1,6500)}}
+let played=false;
+new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!played&&!pinned&&!STATIC){played=true;setTimeout(()=>tweenTo(1,7000),500)}})},{threshold:.5}).observe($('.stagewrap'));
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',()=>{mode();lastTxt=[];layout();onScroll()});
+
+/* ---------- merge record ---------- */
+const mbox=$('#mbox');let ran=false,timers=[];
+function lightRules(n){$$('#rules .rl').forEach(e=>e.classList.toggle('on',+e.dataset.r<=n&&n>0));$$('.gf').forEach(e=>e.classList.toggle('on',+e.dataset.r<=n&&n>0))}
+function runMerge(instant){timers.forEach(clearTimeout);timers=[];ran=true;mbox.classList.add('merged');$('#apply').textContent='Replay';
+ if(instant||STATIC){lightRules(4);return}
+ lightRules(0);[1,2,3,4].forEach((r,i)=>timers.push(setTimeout(()=>lightRules(r),900+i*750)))}
+function resetMerge(){timers.forEach(clearTimeout);mbox.classList.remove('merged');lightRules(0);$('#apply').textContent='Apply the merge rule'}
+$('#apply').onclick=()=>{if(mbox.classList.contains('merged')){resetMerge();timers.push(setTimeout(()=>runMerge(),900))}else runMerge()};
+if(STATIC){runMerge(true)}else new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting&&!ran){o.disconnect();ran=true;timers.push(setTimeout(()=>runMerge(),2300))}})},{threshold:.6}).observe(mbox);
+
+/* ---------- dashboard ---------- */
+const DS={all:{pipe:6.4,deals:143,win:26,cyc:56,cross:31,dup:12,bars:[2.0,1.8,1.5,1.1]},ent:{pipe:5.1,deals:38,win:31,cyc:118,cross:22,dup:4,bars:[1.4,1.4,1.3,1.0]},brd:{pipe:1.3,deals:105,win:24,cyc:34,cross:9,dup:8,bars:[.6,.4,.2,.1]}};
+const F={pipe:v=>'$'+v.toFixed(1)+'<small>M</small>',deals:v=>Math.round(v),win:v=>Math.round(v)+'<small>%</small>',cyc:v=>Math.round(v)+'<small> days</small>',cross:v=>Math.round(v),dup:v=>Math.round(v)};
+const cur={};
+function count(el,to,f,dur=1200){cancelAnimationFrame(el._r);const from=el._v||0;el._v=to;if(STATIC){el.innerHTML=f(to);return}const t0=performance.now();(function s(n){const t=clamp((n-t0)/dur),e=1-Math.pow(1-t,3);el.innerHTML=f(lerp(from,to,e));if(t<1)el._r=requestAnimationFrame(s)})(t0)}
+let seg='all',dashOn=false;
+function showDash(){const d=DS[seg];Object.keys(F).forEach(k=>count($('[data-k='+k+']'),d[k],F[k]));d.bars.forEach((v,i)=>{$('[data-b="'+i+'"]').style.width=(v/2.2*100)+'%';count($('[data-bv="'+i+'"]'),v,x=>'$'+x.toFixed(1)+'M',1000)})}
+$$('#seg button').forEach(b=>b.onclick=()=>{seg=b.dataset.g;$$('#seg button').forEach(x=>x.classList.toggle('on',x==b));showDash()});
+if(STATIC)showDash();else new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){o.disconnect();showDash()}})},{threshold:.35}).observe($('.tiles'));
+const fx=$('#flex');if(STATIC)fx.textContent='7,976';else new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){o.disconnect();count(fx,7976,v=>Math.round(v).toLocaleString('en-US'),1800)}})},{threshold:.5}).observe(fx);
+
+const mb=$('#mb');function mbSet(m){mb.classList.toggle('m',m);$('#mbn').textContent=m?'9':'12';$('#mbl').textContent=m?'accounts':'records'}
+if(STATIC)mbSet(true);else{(function loop(){mbSet(false);setTimeout(()=>{mbSet(true);setTimeout(loop,5200)},3200)})()}
+mode();layout();if(STATIC){setP(1)}else setP(0);onScroll();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{layout();onScroll()});
+})();
+</script><script>(function(){try{var L=localStorage,S=sessionStorage;if(/[?&]me=1/.test(location.search))L.setItem('ios_me','1');if(L.getItem('ios_me')||S.getItem('ios_po'))return;S.setItem('ios_po','1');var v=L.getItem('ios_v');if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);L.setItem('ios_v',v)}fetch('https://n8n.ivanmanfredi.com/webhook/page-open?p=elefante-57502acaf827&v='+v+'&r='+encodeURIComponent(document.referrer||''),{mode:'no-cors',keepalive:true})}catch(e){}})();</script>
+</body></html>

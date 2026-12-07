@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept: CrowdStrike + Zscaler narrative</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--egg:#f6f1ea;--egg2:#ece4d8;--ox:#5d0000;--ox2:#430000;--red:#ff3d3c;--ink:#111;--mute:#4a423c;--line:#d9cfc1;--serif:'Libre Baskerville',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{background:var(--egg);color:var(--ink);font-family:var(--sans);font-size:19px;line-height:1.55;overflow-x:hidden}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.12;letter-spacing:-.01em}
+.tag{display:inline-block;font-size:18px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.lbl{font-size:18px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--ox);display:block;margin-bottom:8px}
+.band{background:var(--ink);color:var(--egg);font-size:18px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;position:relative;z-index:5}
+.band .wrap{display:flex;justify-content:space-between;gap:8px 16px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.band b{color:var(--red)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}
+
+/* ===== HERO ===== */
+.hero{background:var(--ox);color:var(--egg);position:relative;overflow:hidden;padding:30px 0 0}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(255,61,60,.2),transparent 62%);pointer-events:none}
+.hero .wrap{position:relative}
+.hero .tag{margin-bottom:14px}
+.coll{display:grid;min-height:clamp(210px,30vh,300px);align-items:center;position:relative}
+.coll>*{grid-area:1/1}
+.clash{display:flex;justify-content:center;align-items:center;gap:clamp(12px,2vw,28px);font-family:var(--serif);font-weight:700;font-size:clamp(34px,6vw,84px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.clash span{display:block;color:#fff}
+.clash .l{animation:inL .65s cubic-bezier(.5,0,.2,1) both,out .2s ease .7s forwards}
+.clash .r{color:var(--red);animation:inR .65s cubic-bezier(.5,0,.2,1) both,out .2s ease .7s forwards}
+.clash .x{flex:0 0 3px;min-height:1em;align-self:stretch;background:var(--red);box-shadow:0 0 36px 8px rgba(255,61,60,.6);animation:xx .9s ease-out both}
+@keyframes inL{from{transform:translateX(-45vw);opacity:0}to{transform:none;opacity:1}}
+@keyframes inR{from{transform:translateX(45vw);opacity:0}to{transform:none;opacity:1}}
+@keyframes out{to{opacity:0}}
+@keyframes xx{0%,55%{opacity:0;transform:scaleY(.2)}70%{opacity:1;transform:scaleY(1)}100%{opacity:0;transform:scaleY(1)}}
+.spine{font-size:clamp(32px,5.2vw,74px);max-width:1000px;color:#fff;text-align:left}
+.spine em{color:var(--red);font-style:italic}
+.spine .sw{display:inline-block;animation:pop .35s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.95s + var(--i)*50ms)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.hero.still .clash{display:none}
+.hero.still .spine .sw,.hero.still .clash *{animation:none}
+.voices{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(246,241,234,.3)}
+.q{font-family:var(--serif);font-size:clamp(18px,1.55vw,21px);line-height:1.4;color:#f0e4d8}
+.q .who{display:block;font-family:var(--sans);font-size:18px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.q .who i{font-style:normal;color:#e8d9cc;font-weight:500;letter-spacing:.03em;text-transform:none}
+.q mark{background:none;color:#fff;font-weight:700;border-bottom:2px solid var(--red)}
+.sub{font-size:20px;max-width:760px;color:#f0e4d8;margin-top:18px}
+.replay{background:none;border:2px solid rgba(246,241,234,.5);color:var(--egg);font:600 18px var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:10px 18px;cursor:pointer;margin-top:18px}
+.replay:hover,.replay:focus-visible{border-color:var(--red);color:var(--red);outline:none}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:22px;border-top:1px solid rgba(246,241,234,.3)}
+.facts div{padding:16px 16px 20px 0;font-size:18px;line-height:1.35}
+.facts strong{display:block;font-family:var(--serif);font-size:30px;color:#fff;margin-bottom:4px}
+.status{background:var(--ox2);font-size:18px;color:#e8d9cc}
+.status .wrap{padding-top:10px;padding-bottom:10px}
+.status b{color:var(--red)}
+
+/* ===== SECTIONS ===== */
+section{padding:48px 0}
+section h2{font-size:clamp(30px,3.6vw,42px);margin:10px 0 14px;max-width:860px}
+.lead{font-size:22px;max-width:760px;color:var(--mute)}
+.note{font-size:18px;color:var(--mute);border-left:4px solid var(--red);padding:4px 0 4px 18px;margin-top:22px;max-width:780px}
+
+/* villain */
+.villain{background:var(--ink);color:var(--egg)}
+.villain .lead{color:#d6cbbd}
+.vgrid{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;margin-top:28px;align-items:start}
+.sent{font-family:var(--serif);font-size:clamp(28px,3.2vw,40px);line-height:1.2;border-top:3px solid var(--red);padding-top:22px}
+.three p{font-size:20px;color:#e6dccf;border-left:1px solid rgba(246,241,234,.25);padding-left:22px}
+.three .lbl{color:var(--red)}
+
+/* ladder */
+.tabs{display:flex;gap:0;margin-top:24px;border-bottom:2px solid var(--ink);flex-wrap:wrap}
+.tab{font:600 19px var(--sans);background:none;border:0;padding:14px 22px;cursor:pointer;color:var(--mute);position:relative;min-height:48px}
+.tab[aria-selected=true]{color:var(--ink)}
+.tab[aria-selected=true]:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:5px;background:var(--red)}
+.tab:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.panel{display:none;padding:30px 0 0;grid-template-columns:200px 1fr;gap:32px;min-height:230px}
+.panel.on{display:grid;animation:swap .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes swap{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.room{border-right:1px solid var(--line);padding-right:20px}
+.room b{display:block;font-family:var(--serif);font-size:24px;color:var(--ox);line-height:1.2;margin-top:4px}
+.say{font-family:var(--serif);font-size:clamp(26px,3.3vw,42px);line-height:1.22}
+.say + .say{margin-top:26px;padding-top:26px;border-top:1px solid var(--line)}
+.say small{display:block;font-family:var(--sans);font-size:18px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.anch{display:block;font-family:var(--sans);font-size:18px;color:var(--mute);margin-top:16px;line-height:1.5}
+.anch b{color:var(--ox)}
+
+/* family */
+.fam{background:var(--egg2)}
+.seg{display:inline-flex;margin-top:22px;border:2px solid var(--ink);background:var(--egg)}
+.seg button{font:600 19px var(--sans);padding:12px 22px;background:none;border:0;cursor:pointer;color:var(--ink);min-height:48px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--egg)}
+.seg button:focus-visible{outline:3px solid var(--red);outline-offset:-5px}
+.famgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;margin-top:22px;align-items:stretch}
+.dia{position:relative;height:300px;background:var(--egg);border:1px solid var(--line);--fx:4%;--fy:4%;--fw:92%;--fh:34%}
+.bx{position:absolute;padding:10px 12px;font-weight:600;font-size:18px;line-height:1.2;border:2px solid var(--ink);background:var(--egg);display:flex;align-items:center;justify-content:center;text-align:center;transition:all .75s cubic-bezier(.65,0,.25,1);overflow:hidden}
+.bx.f{background:var(--ox);color:var(--egg);border-color:var(--ox);font-family:var(--serif);font-size:20px}
+.bx.z{border-color:var(--red);color:var(--ox);background:#fff}
+.bx.k{background:var(--ink);color:var(--egg);border-color:var(--ink)}
+.dia .f{left:4%;top:5%;width:92%;height:32%}
+.dia .m1{left:4%;top:44%;width:29%;height:26%}
+.dia .m2{left:35.5%;top:44%;width:29%;height:26%}
+.dia .z{left:67%;top:44%;width:29%;height:26%}
+.dia .k{left:4%;top:77%;width:92%;height:17%}
+.dia .zl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 4px;transition:opacity .35s}
+.dia[data-s=a] .z{border-color:var(--ink);color:var(--ink);background:var(--egg)}
+.dia[data-s=a] .zb,.dia[data-s=c] .za{opacity:0}
+.dia .za,.dia .zb,.dia .zc{opacity:0}
+.dia[data-s=a] .za{opacity:1}.dia[data-s=b] .zb{opacity:1}.dia[data-s=c] .zc{opacity:1}
+.dia[data-s=c] .f{width:45%;height:60%;top:5%}
+.dia[data-s=c] .z{left:51%;top:5%;width:45%;height:60%;background:var(--ink);color:var(--egg);border-color:var(--ink);font-family:var(--serif);font-size:20px}
+.dia[data-s=c] .m1,.dia[data-s=c] .m2{opacity:0;top:20%;pointer-events:none}
+.dia[data-s=c] .k{top:72%;height:22%}
+.dia .tagged{position:absolute;right:8px;bottom:6px;font-size:18px;font-weight:700;background:var(--red);color:var(--ink);padding:0 10px;opacity:0;transition:opacity .4s;z-index:3}
+.dia[data-s=b] .tagged{opacity:1}
+.copy h3{font-size:30px;margin-bottom:10px}
+.copy .opt{display:none}.copy .opt.on{display:block;animation:swap .5s ease}
+.copy p{font-size:19px;margin-bottom:12px}
+.gr{font-size:18px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
+.gr b{color:var(--ox)}
+.pickrow{display:inline-block;background:var(--red);color:var(--ink);font-weight:700;font-size:18px;padding:2px 10px;margin-bottom:12px}
+
+/* frames */
+.frames{padding:0;background:var(--ink)}
+.frames .head{padding-top:44px;padding-bottom:20px;color:var(--egg)}
+.frames .head .lead{color:#d6cbbd}
+.poster{position:relative;overflow:hidden;min-height:380px;display:flex;flex-direction:column;justify-content:space-between;padding:26px 0}
+.poster .wrap{width:100%}
+.poster.p1{background:var(--ox);color:var(--egg)}
+.poster.p2{background:var(--ink);color:var(--egg);border-top:1px solid #2a2a2a}
+.poster.p3{background:var(--egg);color:var(--ink)}
+.poster .mk{display:flex;justify-content:space-between;font-size:18px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.poster .big{font-family:var(--serif);font-weight:700;font-size:clamp(42px,6.3vw,96px);line-height:.96;letter-spacing:-.025em;margin:18px 0}
+.poster .big .ln{display:block;overflow:hidden;padding-bottom:.16em}
+.poster .big .ln span{display:block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*140ms)}
+.poster.in .big .ln span{transform:none}
+.poster .big em{color:var(--red);font-style:italic}
+.poster.p1 .big em{color:#fff}
+.poster .cap{font-size:18px;max-width:720px;color:inherit;opacity:.88}
+.poster .cap b{color:var(--red)}
+.poster.p1 .cap b{color:#ffb0af}
+.poster:before{content:"";position:absolute;inset:0;pointer-events:none}
+.p1:before{background:radial-gradient(circle at 85% 20%,rgba(255,61,60,.28),transparent 45%)}
+.p2:before{background-image:linear-gradient(rgba(246,241,234,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(246,241,234,.07) 1px,transparent 1px);background-size:80px 80px}
+.p3:before{border:2px solid var(--ink);inset:18px}
+.rl{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
+.rl i{font-style:normal;border:2px solid var(--red);color:var(--red);padding:2px 12px;font-weight:600;font-size:18px}
+.rl i.o{background:var(--red);color:var(--ink)}
+
+/* method */
+.method{background:var(--egg)}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:16px}
+.mc{border-top:3px solid var(--ox);padding-top:16px;font-size:19px}
+.src-list{font-size:18px;color:var(--mute);margin-top:18px;max-width:900px}
+footer{background:var(--ink);color:var(--egg);padding:32px 0;font-size:18px}
+footer p{max-width:900px;margin-bottom:10px;color:#dcd2c6}
+footer b{color:var(--red)}
+
+@media(max-width:860px){
+ .wrap{padding:0 20px}
+ section{padding:60px 0}
+ .facts{grid-template-columns:1fr 1fr}
+ .vgrid,.famgrid,.mgrid{grid-template-columns:1fr}
+ .panel.on{grid-template-columns:1fr;gap:18px;padding-top:28px}
+ .room{border-right:0;border-bottom:1px solid var(--line);padding:0 0 14px}
+ .tab{padding:12px 14px;flex:1 1 40%;text-align:center}
+ .voices{grid-template-columns:1fr;gap:16px}
+ .coll{min-height:230px}
+ .clash{font-size:clamp(30px,9.2vw,44px)}
+ .dia{height:400px}
+ .poster{min-height:480px}
+ .seg button{padding:12px 16px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .rv,.poster .big .ln span{transition:none;transform:none;opacity:1}
+ .clash{display:none}.spine .sw{animation:none}
+ .panel.on,.copy .opt.on{animation:none}
+ .bx{transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="band"><div class="wrap"><span><b>Concept</b> for Villain Branding</span><span>On the CrowdStrike + Zscaler announcement</span></div></div>
+
+<header class="hero" id="hero">
+<div class="wrap">
+<span class="tag">Concept / launch narrative and brand architecture</span>
+<div class="coll" id="coll">
+  <div class="clash" aria-hidden="true"><span class="l">let AI in</span><span class="x"></span><span class="r">AI agents</span></div>
+  <h1 class="spine" id="spine"><span class="sw" style="--i:0">Every user,</span> <span class="sw" style="--i:1">every agent,</span> <span class="sw" style="--i:2">every app:</span> <span class="sw" style="--i:3"><em>verified</em></span> <span class="sw" style="--i:4">before it connects.</span></h1>
+</div>
+<div class="voices">
+  <blockquote class="q"><span class="who">George Kurtz <i>CEO and founder, CrowdStrike</i></span>"Security used to be about keeping the adversary out. Today, safety is required to <mark>let AI in</mark>."</blockquote>
+  <blockquote class="q"><span class="who">Jay Chaudhry <i>CEO, chairman, and founder, Zscaler</i></span>"In the AI era, Zero Trust security has become non-negotiable, and <mark>AI agents</mark> are rapidly becoming the new weakest link."</blockquote>
+</div>
+<p class="sub">Two founders, two good lines, one buyer who needs a single sentence. A concept of how a verbal strategy firm could write it for the CrowdStrike and Zscaler combination announced November 23, 2026. Announced, not closed: both companies operate independently until close.</p>
+<button class="replay" id="replay" type="button">Replay the collision</button>
+<div class="facts">
+<div><strong>$43.9B</strong>enterprise value, all-stock</div>
+<div><strong>$10B+</strong>combined ARR at close</div>
+<div><strong>50%</strong>of the Fortune 500 protected by Zscaler</div>
+<div><strong>750B+</strong>transactions a day through Zero Trust Exchange</div>
+</div>
+</div>
+</header>
+
+<section class="villain">
+<div class="wrap">
+<span class="tag rv">01 / The spine</span>
+<h2 class="rv d1">The villain is not the hacker. It is the agent nobody verified.</h2>
+<div class="vgrid">
+<div class="rv"><span class="lbl" style="color:var(--red)">Concept: one sentence</span><p class="sent">Every user, every agent, every app: verified before it connects.</p></div>
+<div class="three rv d1"><span class="lbl">Concept: three sentences</span><p>AI is moving into every workflow, and agents are moving with it. Letting it in safely means two things at once: knowing every connection, and seeing everything behind it. That is one platform, one data layer, one contract.</p></div>
+</div>
+<p class="note rv" style="color:#d6cbbd">The last line is the release's own phrase ("one platform, one data layer, one flex contract"), kept on purpose. Our sentences are concept copy, not company copy.</p>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="tag rv">02 / The ladder</span>
+<h2 class="rv d1">One story, four rooms. Pick a room.</h2>
+<div class="tabs rv" role="tablist" aria-label="Audience">
+<button class="tab" role="tab" id="t0" aria-selected="true" aria-controls="p0">CISO</button>
+<button class="tab" role="tab" id="t1" aria-selected="false" aria-controls="p1" tabindex="-1">CFO</button>
+<button class="tab" role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">Customers</button>
+<button class="tab" role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">Partners</button>
+</div>
+<div class="panel on" role="tabpanel" id="p0" aria-labelledby="t0">
+<div class="room"><span class="lbl">Said in</span><b>The security review</b></div>
+<div><p class="say">"Agents are your newest identity. Verify them like the rest."</p><span class="anch"><b>Anchored in:</b> Zscaler Zero Trust Exchange and the Falcon platform.</span></div>
+</div>
+<div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+<div class="room"><span class="lbl">Said in</span><b>The budget meeting</b></div>
+<div><p class="say">"One contract, not two. Brand is how you explain why that is cheaper to run."</p><span class="anch"><b>Anchored in:</b> Falcon Flex model; $500M run-rate cost synergies targeted in 18 to 24 months; about $1B revenue synergies over 30 months (company targets).</span></div>
+</div>
+<div class="panel" role="tabpanel" id="p2" aria-labelledby="t2">
+<div class="room"><span class="lbl">Said in</span><b>The day-one customer letter</b></div>
+<div>
+<p class="say"><small>The 8,000 Zscaler customers not yet on CrowdStrike</small>"Nothing you rely on changes today. Here is what you can add, on one contract."</p>
+<p class="say"><small>The 2,000+ shared customers</small>"The 16 integrations you already run become one platform."</p>
+<span class="anch"><b>Anchored in:</b> both companies operate independently until close; add-on products under Falcon Flex; more than 2,000 shared customers and 16 integrations.</span></div>
+</div>
+<div class="panel" role="tabpanel" id="p3" aria-labelledby="t3">
+<div class="room"><span class="lbl">Said in</span><b>The reseller call</b></div>
+<div><p class="say">"A bigger bag to carry into the same accounts."</p><span class="anch"><b>Anchored in:</b> the release lists global system integrators, resellers, distributors and cloud marketplaces, and names the MSSP space as a significant market opportunity.</span></div>
+</div>
+</div>
+</section>
+
+<section class="fam">
+<div class="wrap">
+<span class="tag rv">03 / The family</span>
+<h2 class="rv d1">The product page is a brand decision, not a layout.</h2>
+<p class="lead rv d2">Falcon is a platform with modules. Zero Trust Exchange has 50% of the Fortune 500 behind it. Flip the page.</p>
+<div class="seg rv" role="group" aria-label="Brand architecture option">
+<button type="button" data-o="a" aria-pressed="false">A. Absorbed</button>
+<button type="button" data-o="b" aria-pressed="true">B. Endorsed</button>
+<button type="button" data-o="c" aria-pressed="false">C. Side by side</button>
+</div>
+<div class="famgrid">
+<div class="dia rv" id="dia" data-s="b" role="img" aria-label="Product family diagram that morphs between three brand architecture options">
+<div class="bx f"><span>Falcon platform</span></div>
+<div class="bx m1">Endpoint</div>
+<div class="bx m2">Identity</div>
+<div class="bx z"><span class="zl za">Network</span><span class="zl zb">Zero Trust Exchange</span><span class="zl zc">Zscaler</span></div>
+<div class="bx k">One contract</div>
+<span class="tagged">Concept pick</span>
+</div>
+<div class="copy rv d1" id="copy">
+<div class="opt" data-o="a"><h3>A. Absorbed</h3><p>Zscaler products become Falcon modules.</p><p class="gr"><b>Gain:</b> one clear brand.<br><b>Risk:</b> a name with deep trust in large accounts disappears.</p></div>
+<div class="opt on" data-o="b"><span class="pickrow">Concept pick</span><h3>B. Endorsed</h3><p>Zero Trust Exchange keeps its name, shown inside the Falcon family on one contract.</p><p class="gr"><b>Gain:</b> keeps trusted equity, still reads as one platform.<br><b>Risk:</b> needs strict naming rules so it does not become a sticker.</p></div>
+<div class="opt" data-o="c"><h3>C. Side by side</h3><p>Two brands, one commercial model.</p><p class="gr"><b>Gain:</b> lowest short-term disruption.<br><b>Risk:</b> weakest answer to "is this one platform?"</p></div>
+</div>
+</div>
+<p class="note rv">No naming decision has been announced, and Jay Chaudhry will continue to lead the Zscaler business after close. This lays out the choice, it does not predict it. The concept pick is B because it keeps both statements true.</p>
+</div>
+</section>
+
+<div class="frames">
+<div class="wrap head">
+<span class="tag rv">04 / The frames</span>
+<h2 class="rv d1" style="color:var(--egg)">Three launch frames.</h2>
+<p class="lead rv d2" style="font-size:20px">Typography stands in for imagery. Frames to react to, not final design.</p>
+</div>
+
+<article class="poster p1 rvp">
+<div class="wrap"><div class="mk"><span>Frame 01 / Announcement</span><span>Concept</span></div>
+<h3 class="big"><span class="ln" style="--i:0"><span>Let the AI in.</span></span><span class="ln" style="--i:1"><span>Verify <em>everything</em></span></span><span class="ln" style="--i:2"><span>that connects.</span></span></h3>
+<p class="cap"><b>The headline frame.</b> Opens the launch page. One sentence, two voices, no jargon. Under it, the three facts a CFO looks for first.</p></div>
+</article>
+
+<article class="poster p2 rvp">
+<div class="wrap"><div class="mk"><span>Frame 02 / Family page</span><span>Concept</span></div>
+<h3 class="big"><span class="ln" style="--i:0"><span>One platform.</span></span><span class="ln" style="--i:1"><span>One data layer.</span></span><span class="ln" style="--i:2"><span>One <em>contract.</em></span></span></h3>
+<div class="rl"><i class="o">Falcon</i><i>Endpoint</i><i>Identity</i><i>Zero Trust Exchange</i></div>
+<p class="cap" style="margin-top:18px"><b>The product-family page.</b> Falcon on top, modules below, Zero Trust Exchange shown as a named member. The pick from section 03, made visible.</p></div>
+</article>
+
+<article class="poster p3 rvp">
+<div class="wrap"><div class="mk"><span>Frame 03 / Customer note</span><span>Concept</span></div>
+<h3 class="big"><span class="ln" style="--i:0"><span>Nothing you run</span></span><span class="ln" style="--i:1"><span>changes today<em>.</em></span></span></h3>
+<p class="cap"><b>The day-one customer letter.</b> For Zscaler's 8,000 non-CrowdStrike customers. Calm, short, honest about what stays independent until close.</p></div>
+</article>
+</div>
+
+<section class="method">
+<div class="wrap">
+<span class="tag rv">05 / The method: built off Villain's published work</span>
+<div class="mgrid">
+<div class="mc rv"><span class="lbl">Sitecore</span>A brand role that could flex across a growing product suite, and a campaign launched in six weeks. A similar move to the family page.</div>
+<div class="mc rv d1"><span class="lbl">IDC</span>One verbal system adopted across five regions in 90 days. A similar move to the message ladder.</div>
+</div>
+<p class="src-list">Sources: CrowdStrike and Zscaler joint press release, "CrowdStrike to Acquire Zscaler, Bringing Network Security and Zero Trust to the Falcon Platform," November 23, 2026 (ir.crowdstrike.com and zscaler.com/press). Sitecore and IDC details from villainbranding.com/work.</p>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<p><b>Concept.</b> Unsolicited concept written for Villain Branding, not by Villain Branding. An independent concept built on public information. Not commissioned by CrowdStrike or Zscaler; no company logo files are used, and names appear only to identify the announcement. Quotes and figures come from the November 23, 2026 press release. Narrative lines, ladder sentences and architecture options are concept work. No naming or architecture decision has been announced.</p>
+</div>
+</footer>
+
+<script>
+(function(){
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* reveal */
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.18}):null;
+document.querySelectorAll('.rv,.rvp').forEach(function(el){if(io&&!RM)io.observe(el);else el.classList.add('in')});
+
+/* tabs */
+var tabs=[].slice.call(document.querySelectorAll('.tab')),panels=[].slice.call(document.querySelectorAll('.panel'));
+function pick(i,f){tabs.forEach(function(t,j){var on=i===j;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;panels[j].classList.toggle('on',on)});if(f)tabs[i].focus()}
+tabs.forEach(function(t,i){t.addEventListener('click',function(){pick(i)});t.addEventListener('keydown',function(e){var n=null;if(e.key==='ArrowRight')n=(i+1)%tabs.length;if(e.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;if(n!==null){e.preventDefault();pick(n,true)}})});
+
+/* family */
+var dia=document.getElementById('dia'),segs=[].slice.call(document.querySelectorAll('.seg button')),opts=[].slice.call(document.querySelectorAll('.copy .opt'));
+segs.forEach(function(b){b.addEventListener('click',function(){var o=b.dataset.o;dia.dataset.s=o;segs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});opts.forEach(function(p){p.classList.toggle('on',p.dataset.o===o)})})});
+/* auto-demo A -> B -> C when first seen */
+if(!RM&&io){var seen=false,io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen){seen=true;var seq=['a','c','b'],k=0;(function step(){var s=segs.filter(function(x){return x.dataset.o===seq[k]})[0];if(window.__userSeg)return;s.click();k++;if(k<seq.length)setTimeout(step,1500)})();io2.disconnect()}})},{threshold:.6});io2.observe(dia);segs.forEach(function(b){b.addEventListener('pointerdown',function(){window.__userSeg=1})})}
+
+/* hero: CSS-driven collision, lands by ~1.5s */
+var hero=document.getElementById('hero'),coll=document.getElementById('coll'),rep=document.getElementById('replay');
+if(RM){hero.classList.add('still');rep.hidden=true}
+rep.addEventListener('click',function(){var c=coll.cloneNode(true);coll.parentNode.replaceChild(c,coll);coll=c});
+})();
+</script>
+<script>(function(){try{var L=localStorage,S=sessionStorage;if(/[?&]me=1/.test(location.search))L.setItem('ios_me','1');if(L.getItem('ios_me')||S.getItem('ios_po'))return;S.setItem('ios_po','1');var v=L.getItem('ios_v');if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);L.setItem('ios_v',v)}fetch('https://n8n.ivanmanfredi.com/webhook/page-open?p=villain-0d31aa52f138&v='+v+'&r='+encodeURIComponent(document.referrer||''),{mode:'no-cors',keepalive:true})}catch(e){}})();</script>
+</body>
+</html>
