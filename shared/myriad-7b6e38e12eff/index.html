@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0F0E0D">
+<meta name="robots" content="noindex,nofollow">
+<title>Inbound on Steroids for Myriad</title>
+<meta name="description" content="How Inbound on Steroids would run signal-based outreach and content for Myriad Global Media.">
+<link rel="preload" href="../../assets/fonts/Brico.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/GeistV.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../assets/analogy.css">
+<script>document.documentElement.className = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'rm' : 'js';</script>
+<style id="home-2026-11-20">
+/* ---- prospect cards ---- */
+.prospects{padding:clamp(90px,11vw,170px) 0 clamp(40px,5vw,80px)}
+.prospects .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,5vw,90px);align-items:start}
+.prospects .disp{font-size:clamp(44px,5.6vw,92px)}
+.prospects .text .body{margin-top:28px}
+.prospects .ledger{margin-top:34px;display:flex;gap:28px;flex-wrap:wrap}
+.prospects .ledger div{min-width:0}
+.prospects .ledger b{display:block;font:800 clamp(38px,3.4vw,54px)/1 "IMDisplay";letter-spacing:-.03em}
+.prospects .ledger span{font-size:15px;color:var(--tx2)}
+.prospects .ledger .ok b{color:var(--tx)} .prospects .ledger .no b{color:var(--tx3)}
+.pcards{display:grid;gap:18px}
+.pc{padding:clamp(22px,2.4vw,34px);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.pc-top{display:flex;align-items:center;gap:14px}
+.pc-av{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;color:#fff;background:#3d5a4c}
+.pc-top .who-n{min-width:0;flex:1}
+.pc-top b{display:block;font-size:19px;color:var(--ink)}
+.pc-top small{display:block;font-size:15px;color:#5d6166;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{flex:none;font:600 12px/1 "IMMono",monospace;letter-spacing:.06em;text-transform:uppercase;padding:7px 10px;border-radius:999px}
+.pill.ok{background:#e4efe7;color:#21613a}.pill.no{background:#efe9e4;color:#7a5a45}
+.pc-why{margin-top:18px;padding:12px 14px;border-radius:10px;background:#f1eee8;font-size:15.5px;line-height:1.45;color:#33373b}
+.pc-why span{display:block;font:600 11.5px/1.2 "IMMono",monospace;letter-spacing:.07em;text-transform:uppercase;color:#8a8e93;margin-bottom:4px}
+.pc ul{list-style:none;margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 18px}
+.pc li{font-size:15px;line-height:1.35;color:#33373b;display:flex;gap:8px}
+.pc li::before{content:"✓";flex:none;font-weight:700;color:#21613a}
+.pc-res{margin-top:16px;display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.pc-res i{flex:none;width:34px;height:42px;border-radius:4px;background:linear-gradient(180deg,#C8361B 0 28%,#f4f1ec 28%);box-shadow:0 0 0 1px rgba(0,0,0,.08) inset}
+.pc-res b{display:block;font-size:15px;color:var(--ink)} .pc-res small{font-size:13.5px;color:#6b7075}
+.pc.skip{padding:16px clamp(18px,2vw,26px);opacity:.92}
+.pc.skip .pc-av{width:40px;height:40px;font-size:15px;background:#8a8378}
+.pc.skip p{margin-top:10px;font-size:15px;line-height:1.45;color:#4a4e53}
+.prospects .foot{margin-top:18px}
+/* ---- how we start ---- */
+.start{padding:clamp(90px,11vw,170px) 0 clamp(40px,5vw,80px)}
+.start .disp{font-size:clamp(44px,5.6vw,92px)}
+.start ol.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.start ol{list-style:none;margin-top:clamp(40px,5vw,70px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,2vw,30px)}
+.start li{border-top:1px solid var(--hair);padding-top:22px;min-width:0}
+.start li .n{font:800 clamp(40px,3.6vw,58px)/1 "IMDisplay";letter-spacing:-.04em;color:var(--redt)}
+.start li h3{margin-top:14px;font-size:20px;font-weight:600;line-height:1.25}
+.start li p{margin-top:8px;font-size:16.5px;line-height:1.5;color:var(--tx2)}
+.start li .you{display:inline-block;margin-top:12px;font:600 11.5px/1 "IMMono",monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--tx);border:1px solid var(--hair);padding:6px 8px;border-radius:999px}
+.acct{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;max-width:1080px;padding:26px 28px;border:1px solid var(--hair);border-radius:16px;background:rgba(255,255,255,.02)}
+.acct b{font:800 28px/1.05 "IMDisplay";letter-spacing:-.03em}
+.acct p{font-size:18px;line-height:1.5;color:var(--tx2)} .acct p+p{margin-top:8px}
+/* ---- pricing ---- */
+.plans.v2{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.plans.v2 .plan .sum + ul{margin-top:28px}
+.acc-strip{margin-top:clamp(20px,2.6vw,40px);padding:clamp(22px,2.4vw,34px) clamp(28px,3vw,46px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center}
+.acc-strip h3{font-size:20px;font-weight:600;color:#5d6166}.acc-strip p{margin-top:8px;font-size:18px;line-height:1.45;max-width:40em}
+.acc-strip .pr{display:flex;align-items:baseline;gap:10px;white-space:nowrap}.acc-strip .pr b{font:800 clamp(46px,4.4vw,70px)/.85 "IMDisplay";letter-spacing:-.045em}.acc-strip .pr span{font-size:17px;color:#6b7075}
+.plans.v2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.plans.v2 .plan.sm .pr b{font-size:clamp(46px,4.4vw,70px)}
+.plans.v2 .plan.sm .sum{font-size:18px}
+.plans.v2 .opt{display:inline-block;margin-left:8px;font:600 11.5px/1 "IMMono",monospace;letter-spacing:.07em;text-transform:uppercase;color:#7a5a45;background:#efe9e4;padding:5px 8px;border-radius:999px;vertical-align:middle}
+.totals{margin-top:36px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--hair);border-radius:16px;overflow:hidden;max-width:1080px}
+.totals div{padding:18px 20px;border-left:1px solid var(--hair);min-width:0}
+.totals div:first-child{border-left:0}
+.totals span{display:block;font-size:15px;color:var(--tx2)}
+.totals b{display:block;margin-top:4px;font:800 34px/1 "IMDisplay";letter-spacing:-.03em}
+.totals-note{margin-top:12px}
+/* ---- alternatives, 4 columns ---- */
+.alts .row.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.alts .row.four .alt.me .pr{font-size:clamp(40px,3.4vw,56px);white-space:nowrap}
+.alt .checked{margin-top:12px;font-size:14px;color:var(--tx3)}
+@media (max-width:1100px){.start ol.four{grid-template-columns:repeat(2,minmax(0,1fr))}.start ol{grid-template-columns:repeat(3,minmax(0,1fr))}.alts .row.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){
+ .acc-strip{grid-template-columns:minmax(0,1fr)}
+ .prospects .grid,.plans.v2{grid-template-columns:minmax(0,1fr)}
+ .start ol,.start ol.four{grid-template-columns:minmax(0,1fr)}
+ .acct{grid-template-columns:minmax(0,1fr)}
+ .totals{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .totals div:nth-child(3){border-left:0}.totals div:nth-child(n+3){border-top:1px solid var(--hair)}
+ .alts .row.four{grid-template-columns:minmax(0,1fr)}
+ .pc ul{grid-template-columns:minmax(0,1fr)}
+ .pc-top small{white-space:normal}
+}
+
+/* ---- calmer scroll (test): reveals finish before you reach them, nothing slides sideways ---- */
+.js [data-in]{--dx:0px!important;--dy:18px;--s0:1;--b0:0px;--ease:var(--expo);transition:opacity .3s ease-out,transform .4s var(--expo);transition-delay:calc(var(--d,0s) * .4)}
+.js [data-in="sheet"]{--dy:22px;--s0:.99;--b0:0px;--ease:var(--expo);transition-duration:.3s,.45s}
+.js .seam,.js .seam.zoom{transform:translate3d(0,14px,0);transition:opacity .3s ease-out,transform .45s var(--expo)}
+.js .seam.on{transform:none}
+.js .seam .w{transform:translate3d(0,.15em,0);filter:none;transition-duration:.35s!important}
+
+/* text is readable the moment it arrives; only cards and images fade */
+.js p[data-in],.js span[data-in],.js .ctas[data-in],.js .out-links[data-in],.js .yourpart[data-in],.js .faq [data-in],.js .start li[data-in],.js .res[data-in],.js .seam,.js .seam .w{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+.js [data-in]{--dy:12px}
+.js [data-in="sheet"]{--dy:14px}
+@media (max-width:860px){#thread{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* results headline spans: own letter-spacing */
+.res .big.calls span{letter-spacing:-.035em}
+/* how we start: cream numerals, red only on the trust step */
+.start li .n{color:var(--tx)} .start li:nth-child(3) .n{color:var(--redt)}
+/* 360px: price unit wraps */
+@media (max-width:420px){.acc-strip .pr{flex-wrap:wrap;white-space:normal}.acc-strip .pr span{flex-basis:100%}}
+
+.az-shopf .az-pick{max-width:31cqw!important}
+@media (min-width:1100px){.results .disp{white-space:nowrap}}
+/* phone tap targets: every link at least 44px tall */
+@media (max-width:860px){
+ a.link{display:inline-block;padding-top:14px;margin-top:-14px}
+ .stack .lm .meta a,footer a,a.mark{display:inline-block;padding:13px 0;margin:-13px 0}
+}
+</style>
+<style id="myriad">
+/* ---- calmer scale than the landing page ---- */
+:root{--ink2:#4A4D51;--sline:#E4E1DA}
+.body{font-size:clamp(17px,1.2vw,18.5px)}
+.lede{font-size:clamp(19px,1.4vw,21px)}
+.flow{font-size:clamp(21px,1.8vw,27px)}
+.change{padding:clamp(70px,8vw,120px) 0 clamp(40px,4vw,70px)}
+.change .disp,.system .open .disp,.builds .head .disp,.mx-needs .disp,.mx-src .disp,.mx-sig .disp,.mx-safe .disp,.mx-month .disp{font-size:clamp(32px,3.7vw,56px);line-height:.98}
+.step .disp,.prospects .disp{font-size:clamp(30px,3vw,46px);line-height:1}
+.step{padding:clamp(70px,8vw,120px) 0 0}
+.step .text .body{margin-top:22px}
+.step .text .body:first-of-type{font-size:clamp(18px,1.3vw,19.5px)}
+.system{padding:clamp(70px,8vw,120px) 0 clamp(20px,3vw,40px)}
+.system .open .lede{margin-top:26px}
+.who-first{margin-top:clamp(40px,5vw,70px)}
+.who-first .body{font-size:clamp(17px,1.25vw,19px)}
+.path{margin-top:clamp(36px,4vw,56px)}
+.path li{font-size:clamp(18px,1.4vw,21px)}
+.change .cols p{font-size:clamp(18px,1.4vw,21px)}
+.builds{padding:clamp(80px,9vw,140px) 0 clamp(40px,4vw,70px)}
+.prospects{padding:clamp(70px,8vw,120px) 0 clamp(30px,3vw,50px)}
+.prospects .grid{align-items:start}
+.nav .for{font:500 14px "IMSans",sans-serif;letter-spacing:0;color:var(--tx2);margin-left:10px}
+section.mx-needs,section.mx-src,section.mx-sig,section.mx-safe,section.mx-month,section.mx-stats{padding:clamp(70px,8vw,120px) 0 0}
+.mx-needs .mono,.mx-hero .mono{display:block;margin-bottom:18px}
+.mx-src>.wrap>.body,.mx-sig>.wrap>.body{margin-top:22px}
+
+/* hero */
+.mx-hero{padding:clamp(120px,13vw,170px) 0 0}
+.mx-hero .g{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
+.mx-hero .disp{font-size:clamp(40px,4.7vw,74px);line-height:.95}
+.mx-hero .lede{margin-top:28px;color:var(--tx)}
+.mx-hero .note{margin-top:22px;max-width:36em}
+.shot{display:block;text-decoration:none;transform:rotate(1deg)}
+.shot .chrome,.stack .lm .chrome{height:26px;background:#ECE9E3;display:flex;gap:6px;align-items:center;padding:0 12px}
+.shot .chrome i{width:9px;height:9px;border-radius:50%;background:#CFCAC0}
+.shot img{width:100%;height:auto;display:block}
+.shot .meta{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px 16px;color:var(--ink)}
+.shot .meta b{font-size:16px} .shot .meta span{font-size:14px;color:#6b7075} .shot .meta .go{font-weight:600;color:var(--ink)}
+
+/* stats */
+.mx-stats .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);border-top:1px solid var(--hair);padding-top:30px}
+.mx-stats b{display:block;font:800 clamp(36px,3.4vw,52px)/1 "IMDisplay",sans-serif;letter-spacing:-.03em;color:var(--tx)}
+.mx-stats p{margin-top:12px;font-size:16px;line-height:1.5;color:var(--tx2);max-width:30em}
+
+/* what we are building around */
+.cards6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(34px,4vw,54px)}
+.cards6>div{background:#1C1B19;border-radius:16px;padding:24px 24px 26px;box-shadow:0 0 0 1px rgba(255,255,255,.06) inset}
+.cards6 .n,.mx-src .grp .mono{font:500 13px "IMMono",monospace;letter-spacing:.08em;color:var(--redt)}
+.cards6 h4{margin-top:12px;font-size:19px;font-weight:650;letter-spacing:-.015em;color:var(--tx);line-height:1.25}
+.cards6 p{margin-top:8px;font-size:16px;line-height:1.5;color:var(--tx2)}
+
+/* sources map */
+.map{margin-top:clamp(36px,4vw,60px);display:grid;grid-template-columns:minmax(0,1fr) 60px minmax(240px,300px);gap:0 18px;align-items:center}
+.srcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grp{background:#1C1B19;border-radius:14px;padding:18px 18px 16px;box-shadow:0 0 0 1px rgba(255,255,255,.06) inset}
+.grp:first-child{grid-row:span 2;background:linear-gradient(180deg,rgba(10,102,194,.16),#1C1B19 60%);box-shadow:0 0 0 1px rgba(10,102,194,.35) inset}
+.grp:first-child .mono{color:#6FA8E8}
+.grp.own{box-shadow:0 0 0 1px rgba(229,80,47,.35) inset}
+.grp ul{list-style:none;margin-top:10px;display:grid;gap:7px}
+.grp li{font-size:15px;line-height:1.35;color:var(--tx);padding-left:14px;position:relative}
+.grp li::before{content:"";position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--tx3)}
+.flowto svg{width:60px;height:100%;min-height:360px;display:block}
+.flowto path{fill:none;stroke:var(--red);stroke-width:1.5;opacity:.7;vector-effect:non-scaling-stroke}
+.out{display:grid;gap:12px;justify-items:stretch}
+.hub{border-radius:14px;padding:20px;background:var(--red);color:#fff}
+.hub .mono{color:rgba(255,255,255,.8)}
+.hub b{display:block;margin-top:8px;font-size:16px;line-height:1.45;font-weight:550}
+.out .arrow{text-align:center;color:var(--tx2);font-size:20px}
+.out .res{padding:20px}
+.out .res .k{font:600 12px "IMMono",monospace;letter-spacing:.07em;text-transform:uppercase;color:#21613a}
+.out .res b{display:block;margin-top:6px;font-size:19px}
+.out .res p{margin-top:4px;font-size:15px;line-height:1.45;color:#4a4e53}
+
+/* signals */
+.sig-sheet{margin-top:34px;padding:8px 34px 22px}
+.sig-sheet+.sig-sheet{margin-top:18px}
+.lane-head{display:grid;grid-template-columns:1fr 280px;gap:28px;align-items:end;padding:20px 0 12px;border-bottom:2px solid var(--ink)}
+.lane-head h4{font-size:21px;font-weight:650;color:var(--ink)}
+.lane-head p{font-size:15px;color:var(--ink2);margin-top:4px}
+.ticks{display:flex;justify-content:space-between;font:500 12px "IMMono",monospace;color:var(--ink2)}
+.sig{display:grid;grid-template-columns:1fr 280px;gap:28px;padding:16px 0;border-bottom:1px solid var(--sline);align-items:center}
+.sig:last-child{border-bottom:0}
+.sig h5{font-size:17px;font-weight:650;color:var(--ink);line-height:1.3}
+.sig p{font-size:15px;color:var(--ink2);margin-top:3px;line-height:1.45;max-width:60ch}
+.sig .owner{font-size:14px;color:var(--ink2);margin-top:6px}
+.bar{position:relative;height:36px}
+.bar:before{content:"";position:absolute;left:0;right:0;top:24px;height:1px;background:var(--sline)}
+.bar i{position:absolute;top:18px;height:12px;left:var(--a);width:0;background:var(--red);border-radius:2px;transition:width 1.3s var(--expo) .2s}
+.sig-sheet.on .bar i,.rm .bar i{width:var(--w)}
+.bar span{position:absolute;right:0;top:-4px;font-size:13px;font-weight:550;color:var(--ink)}
+
+/* checks inside prospects */
+.checks{padding:22px 24px 10px}
+.checks .t{font:600 12px "IMMono",monospace;letter-spacing:.07em;text-transform:uppercase;color:#8a8e93}
+.checks ul{list-style:none;margin-top:8px}
+.checks li{padding:11px 0;border-top:1px solid var(--sline);font-size:15px;line-height:1.4;color:#4a4e53}
+.checks li:first-child{border-top:0}
+.checks li b{display:block;font-size:16px;color:var(--ink)}
+
+/* safe */
+.safe6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:clamp(30px,4vw,50px)}
+.safe6>div{padding:22px 0;border-top:1px solid var(--hair)}
+.safe6 h4{font-size:18px;font-weight:650;color:var(--tx)}
+.safe6 p{margin-top:6px;font-size:16px;line-height:1.5;color:var(--tx2)}
+
+/* first month */
+.mx-month{padding-bottom:clamp(90px,10vw,150px)!important}
+.mx-month .path li{font-size:17px;line-height:1.45;font-weight:500;color:var(--tx2)}
+.mx-month .path.on li,.rm .mx-month .path li{color:var(--tx)}
+.mx-month .path .mono{display:block;font-size:12px;color:var(--redt);margin-bottom:6px}
+
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:baseline;justify-content:space-between}
+footer p,footer span{font-size:14px;color:var(--tx2)}
+
+@media (max-width:860px){
+  .mx-hero .g,.mx-stats .row3,.cards6,.safe6{grid-template-columns:minmax(0,1fr)}
+  .map{grid-template-columns:minmax(0,1fr)}
+  .srcs{grid-template-columns:minmax(0,1fr)}
+  .grp:first-child{grid-row:auto}
+  .flowto{display:none}
+  .out{margin-top:16px}
+  .sig-sheet{padding:6px 18px 16px}
+  .lane-head,.sig{grid-template-columns:1fr;gap:10px}
+  .ticks{display:none}
+  .mx-month .path{grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:861px) and (max-width:1180px){ .srcs{grid-template-columns:repeat(2,minmax(0,1fr))} }
+</style>
+</head>
+<body>
+<div class="room" aria-hidden="true"><div class="pool p1"></div><div class="pool p2"></div><div class="vig"></div></div>
+<div class="grain" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="InboundOnSteroids">inbound<b>on</b>steroids <span class="for">for Myriad</span></a>
+    <nav>
+      <a class="t" href="#service">The service</a>
+      <a class="t" href="#sources">Sources</a>
+      <a class="t" href="#who">Who we message</a>
+      <a class="t" href="#safe">Keeping it safe</a>
+    </nav>
+  </div>
+</header>
+
+<svg id="thread" aria-hidden="true"><path class="glow" id="tg"/><path id="tl"/><g id="th"><circle r="16" fill="url(#hg)"/><circle r="4.5" fill="#F06A45"/></g>
+  <defs><radialGradient id="hg"><stop offset="0" stop-color="#E5502F" stop-opacity=".75"/><stop offset="1" stop-color="#E5502F" stop-opacity="0"/></radialGradient></defs></svg>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="mx-hero">
+  <div class="wrap">
+    <div class="g">
+      <div>
+        <span class="mono" data-in>For Myriad Global Media · 4 December 2026</span>
+        <div class="seam"><h1 class="disp">Signal-based outreach and content for <span class="swipe">Myriad.</span></h1></div>
+        <p class="lede" data-in style="--d:.2s">We find energy projects the week they start to spend, reach the person who owns the budget with something made for their project, and keep James's profile full of the work they check before replying.</p>
+        <p class="note" data-in style="--d:.3s">Prepared by Ivan Manfredi for James Thompson, Cheyenne and Alex Stanton, with a summary of the 4 December call.</p>
+      </div>
+      <a class="sheet shot" data-in="sheet" style="--d:.3s" href="sabine-pass/" target="_blank" rel="noreferrer">
+        <div class="chrome"><i></i><i></i><i></i></div>
+        <img src="intro-assets/sketch-0.webp" alt="The Sabine Pass sketch, opening screen" width="1440" height="900">
+        <div class="meta"><div><b>The Sabine Pass sketch</b><br><span>Built for Cheniere's SPL expansion team</span></div><span class="go">Open ↗</span></div>
+      </a>
+    </div>
+    <i class="tp" data-x=".02" data-mx=".025" style="margin-top:40px"></i>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="mx-stats">
+  <div class="wrap">
+    <div class="row3">
+      <div data-in><b>14.7%</b><p>Reply rate on our LinkedIn messages across every account we run, 5 Sep to 4 Dec: 802 of 5,459 people. Cold email in the same period: 2.5%.</p></div>
+      <div data-in style="--d:.08s"><b>4 days</b><p>From Cheniere announcing the Sabine Pass expansion decision on 30 November to the finished sketch for its project team.</p></div>
+      <div data-in style="--d:.16s"><b>23</b><p>Live signals found in November alone: 10 LNG and gas projects with the budget owner named, and 5 US plants heading into startup.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHANGE -->
+<section class="change">
+  <div class="wrap">
+    <div class="seam"><div class="cam" data-creep><h2 class="disp">Budget owners arrive knowing why they <span class="swipe">need Myriad.</span></h2></div></div>
+    <ol class="path" data-in aria-label="They have seen Myriad's work on a project like theirs, got a sketch made for their own build and had a relevant conversation before the call.">
+      <li aria-hidden="true">They've seen Myriad's work on a project like theirs,</li>
+      <li aria-hidden="true">got a sketch made for their own build</li>
+      <li aria-hidden="true">and had a relevant conversation</li>
+      <li aria-hidden="true">before the call.</li>
+    </ol>
+    <div class="cols"><p data-in style="--d:.1s">Myriad gets a steady flow of qualified meetings while the team works on the projects it already won.</p></div>
+  </div>
+  <i class="tp" data-x=".02" data-mx=".025" style="margin-top:40px"></i>
+</section>
+
+<!-- WHAT WE HEARD -->
+<section class="mx-needs">
+  <div class="wrap">
+    <span class="mono" data-in>From the call on 4 December</span>
+    <div class="seam"><h2 class="disp">What we are <span class="swipe">building around.</span></h2></div>
+    <div class="cards6">
+      <div data-in><span class="n">01</span><h4>Reach the owner of the budget</h4><p>VP Corporate Development and Strategy, project directors and engineering directors, at the developer and at the EPC contractor. Corporate comms comes later.</p></div>
+      <div data-in style="--d:.05s"><span class="n">02</span><h4>Nothing can look like AI</h4><p>Every visual starts from a real Myriad render and is approved by Myriad's animators.</p></div>
+      <div data-in style="--d:.1s"><span class="n">03</span><h4>Measured on qualified meetings</h4><p>A long-term partner, judged on meetings with budget owners and the work they turn into.</p></div>
+      <div data-in><span class="n">04</span><h4>Senior inboxes are full</h4><p>A message earns a reply when it lands at the right moment with something made for that project.</p></div>
+      <div data-in style="--d:.05s"><span class="n">05</span><h4>Outreach runs on senior time</h4><p>A couple of frames and a short note, sent by hand from senior accounts. It works, and it is limited by their hours.</p></div>
+      <div data-in style="--d:.1s"><span class="n">06</span><h4>A second lane in HSE training</h4><p>Operator training is required before a plant starts up. About 200 US operators, at $200-600k per facility.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SYSTEM -->
+<section class="system" id="service">
+  <div class="wrap">
+    <div class="open">
+      <div class="seam"><div class="cam" data-creep><h2 class="disp">Myriad's work. <span class="swipe">A reason to talk.</span></h2></div></div>
+      <p class="lede" data-in style="--d:.2s">We turn Myriad's finished projects into content and project-specific sketches, then use signal-based outreach to start conversations with the budget owners they are meant for.</p>
+    </div>
+    <i class="tp" data-x=".02" data-mx=".025"></i>
+    <div class="who-first">
+      <p class="flow" data-in>First, we get clear on who should buy.</p>
+      <div data-in style="--d:.1s"><span class="mono">Positioning + targeting</span><p class="body">Developers and EPC contractors at projects that just hit an FID, an EPC award or a permit. Inside them, the people who own the build budget.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOURCES MAP -->
+<section class="mx-src" id="sources">
+  <div class="wrap">
+    <div class="seam"><h2 class="disp">Where the signals <span class="swipe">come from.</span></h2></div>
+    <p class="body" data-in>Every day the system reads these sources, ties each event to a project and a person, and runs six checks before anyone hears from Myriad.</p>
+    <div class="map">
+      <div class="srcs">
+        <div class="grp" data-in><span class="mono">LinkedIn</span><ul>
+          <li>Likes and comments on LNG, gas and EPC posts</li>
+          <li>Engagers of other visualisation studios</li>
+          <li>People who view James's profile</li>
+          <li>Reactions to Myriad's own posts</li>
+          <li>Sales Navigator searches by role and project</li>
+          <li>Project leaders new in role</li></ul></div>
+        <div class="grp" data-in style="--d:.06s"><span class="mono">Projects and filings</span><ul>
+          <li>FERC, PHMSA and DOE notices</li>
+          <li>DOE LNG export approvals</li>
+          <li>SEC 8-K contract awards</li>
+          <li>Global Energy Monitor trackers</li>
+          <li>UK planning and EU tenders</li></ul></div>
+        <div class="grp" data-in style="--d:.12s"><span class="mono">News</span><ul>
+          <li>LNG Prime, NGI and trade press</li>
+          <li>Construction press for EPC awards</li>
+          <li>Company newsrooms</li>
+          <li>A global news index</li></ul></div>
+        <div class="grp" data-in style="--d:.18s"><span class="mono">Hiring</span><ul>
+          <li>Operations readiness and training jobs</li>
+          <li>Operator hiring at a single site</li>
+          <li>OSHA records for US plants</li></ul></div>
+        <div class="grp own" data-in style="--d:.24s"><span class="mono">Myriad's own data</span><ul>
+          <li>HubSpot past wins, to find look-alikes</li>
+          <li>HubSpot clients and open deals, excluded</li>
+          <li>Notes from Myriad's sales calls</li>
+          <li>The render library</li></ul></div>
+      </div>
+      <div class="flowto" aria-hidden="true"><svg viewBox="0 0 60 400" preserveAspectRatio="none"><path d="M0 40 C30 40 30 200 60 200 M0 120 C30 120 30 200 60 200 M0 200 L60 200 M0 280 C30 280 30 200 60 200 M0 360 C30 360 30 200 60 200"/></svg></div>
+      <div class="out">
+        <div class="hub" data-in style="--d:.3s"><span class="mono">Six checks</span><b>Active signal · contacted fast · decision maker · fits Myriad · budget exists · clear of HubSpot</b></div>
+        <div class="arrow" aria-hidden="true">↓</div>
+        <div class="sheet res" data-in="sheet" style="--d:.4s"><span class="k">Ready to send</span><b>A named budget owner</b><p>with the reason they are on the list and a sketch made for their project</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 1: content -->
+<section class="step">
+  <i class="tp" data-x=".46" data-mx=".025" style="position:relative;top:40px"></i>
+  <div class="wrap">
+    <div class="grid">
+      <div class="text">
+        <div class="seam"><h3 class="disp">Make Myriad's work visible.</h3></div>
+        <p class="body" data-in>James's profile is the shop window. When we message a budget owner, the first thing they do is look at it.</p>
+        <p class="body" data-in style="--d:.06s">We write posts from Myriad's finished projects, the questions buyers ask on calls, formats already doing well across energy and visualisation accounts, and topics picking up on Reddit and X. We publish them for James.</p>
+        <span class="mono" data-in style="--d:.1s">Nobody at Myriad has to write</span>
+      </div>
+      <div class="art">
+        <i class="tp abs" data-m="skip" style="position:absolute;left:62%;top:46%"></i>
+        <div id="az-win">
+          <div class="az-stage az-win" role="img" aria-label="A shop front labelled Myriad. A buyer gets James's message, walks to the window, finds it empty and leaves. The window then fills with Myriad's project renders. The next buyer stops, looks, walks in and replies.">
+            <div class="az-sky"></div><div class="az-pave"></div><div class="az-lamp"></div><div class="az-pool"></div>
+            <div class="az-shop">
+              <div class="az-sign">Myriad</div>
+              <div class="az-awn"><svg viewBox="0 0 200 30" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+              <div class="az-facade">
+                <div class="az-glass"><div class="az-prof az-paper"><div class="az-ph"><div class="az-av"></div><div class="az-ls"><i style="width:70%"></i><i style="width:95%"></i></div></div>
+                  <div class="az-tiles">
+                    <div class="az-tile"><div class="az-old">2023</div><div class="az-nw"><img src="intro-assets/tile-1.webp" alt="" loading="lazy" width="800" height="1000"></div></div>
+                    <div class="az-tile"><div class="az-old"></div><div class="az-nw"><img src="intro-assets/tile-2.webp" alt="" loading="lazy" width="800" height="1000"></div></div>
+                    <div class="az-tile"><div class="az-old"></div><div class="az-nw"><img src="intro-assets/tile-3.webp" alt="" loading="lazy" width="800" height="1000"></div></div>
+                  </div></div></div>
+                <div class="az-door"><div class="az-in"></div><div class="az-leaf"></div>
+                  <svg class="az-bell" viewBox="0 0 30 34" aria-hidden="true"><line x1="15" y1="0" x2="15" y2="9" stroke="#6B675F" stroke-width="2"/><path d="M5 26 Q5 10 15 10 Q25 10 25 26 Z" fill="#C9B48A"/><rect x="3" y="25" width="24" height="3" rx="1.5" fill="#B09B72"/><circle cx="15" cy="30" r="3" fill="#B09B72"/></svg>
+                </div>
+              </div>
+            </div>
+            <div class="az-bub az-dm az-paper"><small>LinkedIn · now</small>Hi Sam, may I send you a short sketch made for your project?</div>
+            <div class="az-bub az-r az-reply az-paper"><small>Sam</small>Yes please, send it over.</div>
+            <div class="az-cap" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 2: the resource -->
+<section class="step flip">
+  <i class="tp" data-x=".54" data-mx=".025" style="position:relative;top:40px"></i>
+  <div class="wrap">
+    <div class="grid">
+      <div class="text">
+        <div class="seam"><h3 class="disp">Send something made for their project.</h3></div>
+        <p class="body" data-in>Before we ask for a meeting, the budget owner gets a short page about their own project, built on Myriad's renders: what their next milestone will need, and where Myriad has done it before.</p>
+        <p class="body" data-in style="--d:.08s">It is the frames-and-a-note approach Myriad already uses, made for one named project and produced every day. Myriad's animators sign off the first ten.</p>
+      </div>
+      <div class="art">
+        <i class="tp abs" data-m="skip" style="position:absolute;left:40%;top:52%"></i>
+        <div class="stack" id="stack">
+          <div class="sheet lm a" data-in="sheet"><div class="chrome"><i></i><i></i><i></i></div><div class="cap"><img src="intro-assets/sketch-1.webp" width="1440" height="900" alt="Sabine Pass sketch, progress model section" loading="lazy"></div>
+            <div class="meta"><div><b>Progress model for the lenders</b><br><span>One of three packages in the sketch</span></div><a href="sabine-pass/" target="_blank" rel="noreferrer">Open ↗</a></div></div>
+          <div class="sheet lm b" data-in="sheet" style="--d:.15s"><div class="chrome"><i></i><i></i><i></i></div><div class="cap"><img src="intro-assets/sketch-0.webp" width="1440" height="900" alt="Sabine Pass sketch, opening" loading="lazy"></div>
+            <div class="meta"><div><b>SPL Train 7, from FID to first LNG</b><br><span>Cheniere · Sabine Pass</span></div><a href="sabine-pass/" target="_blank" rel="noreferrer">Open ↗</a></div></div>
+        </div>
+        <span class="mono" data-in style="--d:.3s">↳ The page reports when it is opened.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 3: outreach -->
+<section class="step">
+  <i class="tp" data-x=".46" data-mx=".025" style="position:relative;top:40px"></i>
+  <div class="wrap">
+    <div class="grid">
+      <div class="text">
+        <div class="seam"><h3 class="disp">Reach budget owners with a reason to talk.</h3></div>
+        <p class="body" data-in>Every week, people in LNG and gas like and comment on posts about the problems Myriad solves. We go to the ones who fit first, with something connected to their project.</p>
+        <p class="body" data-in style="--d:.08s">We also reach budget owners at projects that just hit a signal, even if they have never engaged.</p>
+        <p class="note" data-in style="--d:.16s;margin-top:22px">Outreach covers warm buyers in Myriad's audience and new buyers at live projects.</p>
+      </div>
+      <div class="art">
+        <i class="tp abs" data-m="skip" style="position:absolute;left:58%;top:50%"></i>
+        <div id="az-shop">
+          <div class="az-stage az-shopf" role="img" aria-label="A shop full of people. Most are browsing. Priya, Marco and Ana pick something up: on LinkedIn, a like or a comment on posts about an FID, construction progress and operator training. The shop assistant goes to those three first with a message about what they engaged with.">
+            <div class="az-unit"><div class="az-row" style="top:5%"></div><div class="az-row" style="top:38%"></div><div class="az-row" style="top:71%"></div></div>
+            <div class="az-floorf"></div>
+            <div class="az-cap" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNALS -->
+<section class="mx-sig">
+  <div class="wrap">
+    <div class="seam"><h2 class="disp">The moments when <span class="swipe">budgets open.</span></h2></div>
+    <p class="body" data-in>Visualisation spend follows the project calendar. The bar shows how long each signal stays fresh. We aim for first contact within seven days.</p>
+    <div class="sheet sig-sheet" data-in="sheet">
+      <div class="lane-head"><div><h4>Capital projects</h4><p>Developers and EPC contractors on LNG, gas, hydrogen and carbon capture.</p></div><div class="ticks"><span>Day 0</span><span>90</span><span>180</span></div></div>
+      <div class="sig"><div><h5>Early works before the investment decision</h5><p>A limited notice to proceed means long-lead equipment is being paid for.</p><div class="owner">We reach: <b>VP Corporate Development, Project Director</b></div></div><div class="bar" style="--a:0%;--w:50%"><i></i><span>about 90 days</span></div></div>
+      <div class="sig"><div><h5>Final investment decision and financial close</h5><p>The EPC contractor mobilises and the project needs progress reporting and construction content for years.</p><div class="owner">We reach: <b>Project Director, EPC Project Director</b></div></div><div class="bar" style="--a:0%;--w:100%"><i></i><span>90 to 180 days</span></div></div>
+      <div class="sig"><div><h5>Permits and public consultation</h5><p>FERC pre-filing, open houses, DOE export orders, UK development consent. Each stage needs public-facing visuals by a known date.</p><div class="owner">We reach: <b>Permitting Manager, Stakeholder Lead</b></div></div><div class="bar" style="--a:0%;--w:34%"><i></i><span>until the next stage</span></div></div>
+      <div class="sig"><div><h5>FEED and EPC contract awards</h5><p>Contractors use visuals to win bids and explain their method. A FEED award usually puts FID 12 to 24 months away.</p><div class="owner">We reach: <b>EPC Proposals Director, Owner Project Director</b></div></div><div class="bar" style="--a:0%;--w:50%"><i></i><span>60 to 90 days</span></div></div>
+      <div class="sig"><div><h5>Offtake agreements</h5><p>Commercial teams still selling capacity need films and renders. A run of agreements signals FID is close.</p><div class="owner">We reach: <b>Chief Commercial Officer, VP Corporate Development</b></div></div><div class="bar" style="--a:0%;--w:34%"><i></i><span>about 60 days</span></div></div>
+    </div>
+    <div class="sheet sig-sheet" data-in="sheet">
+      <div class="lane-head"><div><h4>HSE e-learning</h4><p>US process plants, LNG terminals and offshore operators.</p></div><div class="ticks"><span>FID</span><span>12 months</span><span>Startup</span></div></div>
+      <div class="sig"><div><h5>A facility 6 to 24 months from startup</h5><p>OSHA process safety rules require every operator to be trained before a new process starts.</p><div class="owner">We reach: <b>Operations Readiness Manager, HSE Director</b></div></div><div class="bar" style="--a:8%;--w:84%"><i></i><span>24-month window</span></div></div>
+      <div class="sig"><div><h5>New owner or new unit</h5><p>An acquisition, expansion or new process unit means procedures and training are rewritten.</p><div class="owner">We reach: <b>VP Operations, Integration Lead</b></div></div><div class="bar" style="--a:0%;--w:60%"><i></i><span>up to 180 days</span></div></div>
+    </div>
+  </div>
+  <i class="tp" data-x=".985" data-mx=".975" style="margin-top:40px"></i>
+</section>
+
+<!-- WHO WE MESSAGE -->
+<section class="prospects" id="who">
+  <div class="wrap">
+    <div class="grid">
+      <div class="text">
+        <div class="seam"><h3 class="disp">See who we message, and why.</h3></div>
+        <p class="body" data-in>Myriad reviews the first list before we message anyone. Each person comes with the reason they are on it.</p>
+        <div class="sheet checks" data-in="sheet" style="margin-top:34px">
+          <span class="t">The six checks, run on Cheniere this week</span>
+          <ul>
+            <li><b>Active signal</b>Board sanctioned SPL Train 7 on 23 November.</li>
+            <li><b>Contacted fast</b>Announced 30 November. Sketch ready 4 December.</li>
+            <li><b>Decision maker</b>Leadership of the SPL Expansion project.</li>
+            <li><b>Fits Myriad</b>LNG developer building beside an operating terminal.</li>
+            <li><b>Budget exists</b>$4.69bn EPC contract with Bechtel.</li>
+            <li><b>Clear of your pipeline</b>Checked against HubSpot before anything is sent.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="art">
+        <p class="note" style="margin-bottom:12px">Example cards. Names, companies and numbers are invented.</p>
+        <div class="pcards">
+          <article class="sheet pc" data-in="sheet">
+            <div class="pc-top"><span class="pc-av" aria-hidden="true">RM</span><div class="who-n"><b>Rachel Moreno</b><small>VP Corporate Development · Bayline LNG</small></div><span class="pill ok">Approved</span></div>
+            <div class="pc-why"><span>Why now</span>Board took FID on Train 2, 9 days ago. EPC contractor named the same week.</div>
+            <ul>
+              <li>Owns the capital programme</li>
+              <li>$6bn EPC contract signed</li>
+              <li>US Gulf Coast, near Myriad's Golden Pass work</li>
+              <li>Not in Myriad's clients or open deals</li>
+            </ul>
+            <div class="pc-res"><i aria-hidden="true"></i><div><b>Bayline Train 2: the build in one page</b><small>Made for Bayline, sent after she accepts</small></div></div>
+          </article>
+          <article class="sheet pc skip" data-in="sheet" style="--d:.1s">
+            <div class="pc-top"><span class="pc-av" aria-hidden="true">TO</span><div class="who-n"><b>Tom Okafor</b><small>Communications Manager · Bayline LNG</small></div><span class="pill no">Skipped</span></div>
+            <p>Handles press releases and owns no build budget. Rachel is the first contact.</p>
+          </article>
+          <article class="sheet pc skip" data-in="sheet" style="--d:.16s">
+            <div class="pc-top"><span class="pc-av" aria-hidden="true">LB</span><div class="who-n"><b>Laura Brandt</b><small>Project Director · Harrow Gas Storage</small></div><span class="pill no">Skipped</span></div>
+            <p>Open deal in Myriad's HubSpot. She is on the exclusion list.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+  <i class="tp" data-x=".985" data-mx=".975" style="position:absolute;bottom:0"></i>
+</section>
+
+<!-- STEP 4: conversation -->
+<section class="step flip">
+  <i class="tp" data-x=".54" data-mx=".025" style="position:relative;top:40px"></i>
+  <div class="wrap">
+    <div class="grid">
+      <div class="text">
+        <div class="seam"><h3 class="disp">Turn interest into a booked call.</h3></div>
+        <p class="body" data-in>We handle the LinkedIn conversations from James's account: share the sketch, understand what the project needs and move a fit towards a call.</p>
+        <p class="body" data-in style="--d:.08s">Every meeting comes with a one-page brief: the project and its milestone dates, the person, what triggered the contact and what they opened.</p>
+        <span class="mono" data-in style="--d:.12s">Messages, qualification and booking are handled</span>
+      </div>
+      <div class="art">
+        <i class="tp abs" data-m="skip" style="position:absolute;left:44%;top:50%"></i>
+        <p class="note" style="margin:0 0 10px">Example conversation. The prospect and company are invented.</p>
+        <div class="sheet lk" data-in="sheet" id="lk">
+          <div class="lk-top"><img class="lk-av" src="../../assets/img/av-dana.webp" alt="" width="40" height="40"><div><b>Dana Whitfield</b><span>Project Director at Bayline LNG</span></div><i aria-hidden="true">···</i></div>
+          <div class="lk-body">
+            <div class="lk-day">Today</div>
+            <div class="lk-msg"><img class="lk-av" src="intro-assets/james.webp" alt="" width="32" height="32"><div><p class="lk-h"><b>James Thompson</b><time>10:42 AM</time></p><p>Hi Dana, congrats on taking FID on Train 2. We put together a short sketch of how the build could be shown to your lenders, using our Golden Pass work as a base. Want me to send it?</p></div></div>
+            <div class="lk-msg"><img class="lk-av" src="../../assets/img/av-dana.webp" alt="" width="32" height="32"><div><p class="lk-h"><b>Dana Whitfield</b><time>11:05 AM</time></p><p>Sure, send it</p></div></div>
+            <div class="lk-msg"><img class="lk-av" src="intro-assets/james.webp" alt="" width="32" height="32"><div><p class="lk-h"><b>James Thompson</b><time>11:07 AM</time></p><p>Here you go</p>
+              <a class="lk-card" tabindex="-1" aria-hidden="true"><div class="lk-prev"><div class="lk-doc"><span class="lk-k">Project sketch</span><b>Bayline LNG Train 2</b><div class="lk-score"><em>3</em><span>Packages</span></div><i style="--w:82%"></i><i style="--w:46%"></i><i style="--w:64%"></i></div></div><div class="lk-meta"><b>Bayline Train 2: the build in one page</b><span>Myriad Global Media</span></div></a>
+            </div></div>
+            <div class="lk-msg"><img class="lk-av" src="../../assets/img/av-dana.webp" alt="" width="32" height="32"><div><p class="lk-h"><b>Dana Whitfield</b><time>2:16 PM</time></p><p>This is useful. The lender progress piece is something we need before Q2</p></div></div>
+            <div class="lk-msg"><img class="lk-av" src="intro-assets/james.webp" alt="" width="32" height="32"><div><p class="lk-h"><b>James Thompson</b><time>2:20 PM</time></p><p>Glad it helps. Want to go through it on a quick call this week?</p></div></div>
+            <div class="lk-msg"><img class="lk-av" src="../../assets/img/av-dana.webp" alt="" width="32" height="32"><div><p class="lk-h"><b>Dana Whitfield</b><time>2:31 PM</time></p><p>Yes, Thursday afternoon works</p></div></div>
+            <div class="lk-typing" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <div class="lk-comp">Write a message…</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUILDS -->
+<section class="builds">
+  <i class="tp" data-x=".02" data-mx=".025" style="position:relative;top:60px"></i>
+  <div class="wrap">
+    <div class="head">
+      <div class="seam"><div class="cam" data-creep><h2 class="disp">Each month builds on the last.</h2></div></div>
+      <div>
+        <p class="body" data-in style="color:var(--tx)">Myriad's published work, audience and understanding of budget owners grow together.</p>
+        <p class="body" data-in style="--d:.08s">Who opened a sketch, what each reply says, what buyers ask on calls and which signals turn into meetings all go into the next sketch, post and message. Past wins in HubSpot rank new targets.</p>
+      </div>
+    </div>
+    <div class="curve" id="curve" role="img" aria-label="How the work builds over time: a growing library of Myriad content, an audience of budget owners and better understanding of what they buy.">
+      <svg viewBox="0 0 1300 520" preserveAspectRatio="none" aria-hidden="true"><line class="axis" x1="0" y1="519" x2="1300" y2="519"/></svg>
+      <i class="tp abs" style="position:absolute;left:0%;top:96%"></i>
+      <i class="tp abs" style="position:absolute;left:22%;top:90%"></i>
+      <i class="tp abs" style="position:absolute;left:45%;top:74%"></i>
+      <i class="tp abs" style="position:absolute;left:68%;top:46%"></i>
+      <i class="tp abs" style="position:absolute;left:86%;top:20%"></i>
+      <i class="tp abs" style="position:absolute;left:100%;top:4%"></i>
+      <div class="th p" data-in="sheet" style="--l:13%;--t:60%;--w:10%;--ml:8%;--mt:58.5%;--mw:20%;--d:.05s"><img src="intro-assets/tile-1.webp" alt="" loading="lazy"></div>
+      <div class="th" data-in="sheet" style="--l:33%;--t:59%;--w:14%;--ml:29%;--mt:58.4%;--mw:26%;--d:.2s"><img src="intro-assets/sketch-2.webp" alt="" loading="lazy"></div>
+      <div class="th p" data-in="sheet" style="--l:56%;--t:16%;--w:12%;--ml:54%;--mt:19.5%;--mw:20%;--d:.32s"><img src="intro-assets/tile-3.webp" alt="" loading="lazy"></div>
+      <div class="th" data-in="sheet" style="--l:73.5%;--t:2%;--w:17%;--ml:70%;--mt:3%;--mw:28%;--d:.44s"><img src="intro-assets/sketch-0.webp" alt="" loading="lazy"></div>
+      <span class="lab" data-in style="--l:23%;--t:93%;--ml:4%;--mt:95%;--d:.1s">Myriad's content</span>
+      <span class="lab" data-in style="--l:48%;--t:78%;--ml:36%;--mt:82%;--d:.3s">Myriad's audience</span>
+      <span class="lab" data-in style="--l:76%;--t:45%;--ml:64%;--mt:56%;--d:.5s">Buyer insight</span>
+      <span class="mono ax" style="left:0">Starting point</span>
+      <span class="mono ax" style="right:0">Builds over time →</span>
+    </div>
+  </div>
+  <i class="tp" data-x=".985" data-mx=".975" style="margin-top:40px"></i>
+</section>
+
+<!-- SAFE -->
+<section class="mx-safe" id="safe">
+  <div class="wrap">
+    <div class="seam"><h2 class="disp">Your name, your systems, <span class="swipe">your standards.</span></h2></div>
+    <div class="safe6">
+      <div data-in><h4>HubSpot stays read-only</h4><p>A private, read-only connection limited to contacts, companies and deals. Nothing is written back.</p></div>
+      <div data-in style="--d:.05s"><h4>Clients and open deals are excluded</h4><p>Anyone Myriad already works with or is talking to is removed before outreach begins.</p></div>
+      <div data-in style="--d:.1s"><h4>Approval before anything goes out</h4><p>Myriad signs off the first resources and messages. The voice is yours from the first day.</p></div>
+      <div data-in><h4>Accounts used with care</h4><p>LinkedIn activity runs at a measured daily pace that protects every profile we use.</p></div>
+      <div data-in style="--d:.05s"><h4>NDA before access</h4><p>We sign Myriad's NDA and a data agreement before we see anything.</p></div>
+      <div data-in style="--d:.1s"><h4>Full visibility every week</h4><p>A weekly report and a shared channel: who we contacted, who opened, who replied, every meeting booked.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FIRST MONTH -->
+<section class="mx-month">
+  <div class="wrap">
+    <div class="seam"><h2 class="disp">The first <span class="swipe">month.</span></h2></div>
+    <ol class="path" data-in>
+      <li><span class="mono">Week one</span>Render library, HubSpot exclusions, sending accounts, first signal list.</li>
+      <li><span class="mono">Week two</span>Myriad's animators sign off the first ten sketches.</li>
+      <li><span class="mono">Weeks two to four</span>First sketches go to budget owners at live projects.</li>
+      <li><span class="mono">Every week</span>Report on who we contacted, who opened and replied, and every meeting booked.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="mark" href="#top">inbound<b>on</b>steroids</a>
+    <p>Prepared for Myriad Global Media, 4 December 2026. Sketch frames are concept visuals.</p>
+    <span>Ivan Manfredi</span>
+  </div>
+</footer>
+
+<script src="../../site.js" defer></script>
+<script src="intro-assets/analogy-myriad.js" defer></script>
+<script>(function(){try{var L=localStorage,S=sessionStorage;if(/[?&]me=1/.test(location.search))L.setItem('ios_me','1');if(L.getItem('ios_me')||S.getItem('ios_po_myriad-notes'))return;S.setItem('ios_po_myriad-notes','1');var v=L.getItem('ios_v');if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);L.setItem('ios_v',v)}fetch('https://n8n.ivanmanfredi.com/webhook/page-open?p=myriad-notes&v='+v+'&r='+encodeURIComponent(document.referrer||''),{mode:'no-cors',keepalive:true})}catch(e){}})();</script>
+</body>
+</html>
