@@ -52,7 +52,8 @@ Deno.test('valid submission is normalised', () => {
   const r = validateSubmission(good());
   if ('error' in r) throw Error('rejected ' + r.error);
   eq(r.value, { slug: 'ivan-manfredi', url: 'https://www.linkedin.com/in/ivan-manfredi/', email: 'Visitor@Example.com', website: null,
-    answers: { revenue: '10k_30k', team: 'solo', source: 'referrals', goal: 'more_calls' }, consent: true, session: null });
+    answers: { revenue: '10k_30k', team: 'solo', source: 'referrals', goal: 'more_calls' }, consent: true, session: null,
+    kind: 'score', intake: null, cc_email: null });
 });
 
 Deno.test('consent defaults to false; session uuid optional but validated; website optional', () => {
@@ -108,4 +109,34 @@ Deno.test('website: optional http(s) url, 200 chars max, otherwise dropped', () 
 
 Deno.test('non-object bodies', () => {
   for (const v of [null, 'x', 5, [], undefined]) eq(err(v), 'linkedin_url');
+});
+
+Deno.test('audit_lm accepts LinkedIn + email without 4-step score answers and parses optional intake', () => {
+  const r = validateSubmission({
+    kind: 'audit_lm',
+    linkedin_url: 'linkedin.com/in/agency-founder',
+    email: 'founder@agency.io',
+    consent_nurture: true,
+    intake: { deal_value_usd: '$24,000', close_rate_pct: '25%', linkedin_calls_per_month: 2 },
+  });
+  if ('error' in r) throw Error('rejected ' + r.error);
+  eq(r.value.kind, 'audit_lm');
+  eq(r.value.answers, {});
+  eq(r.value.intake, { deal_value_usd: 24000, close_rate_pct: 25, linkedin_calls_per_month: 2 });
+  eq(r.value.cc_email, null);
+});
+
+Deno.test('audit_call validates cc_email and rejects unknown kind', () => {
+  eq(err({ kind: 'bogus', linkedin_url: 'linkedin.com/in/x', email: 'a@b.co' }), 'kind');
+  eq(err({ kind: 'audit_call', linkedin_url: 'linkedin.com/in/x', email: 'a@b.co', cc_email: 'not-an-email' }), 'cc_email');
+  const r = validateSubmission({
+    kind: 'audit_call',
+    linkedin_url: 'linkedin.com/in/x',
+    email: 'a@b.co',
+    cc_email: 'ops@b.co',
+    intake: { monthly_retainer_usd: 4000, avg_months: 6, close_rate_pct: 30, outreach_status: 'no' },
+  });
+  if ('error' in r) throw Error('rejected ' + r.error);
+  eq(r.value.cc_email, 'ops@b.co');
+  eq(r.value.intake, { monthly_retainer_usd: 4000, avg_months: 6, close_rate_pct: 30, outreach_status: 'no' });
 });

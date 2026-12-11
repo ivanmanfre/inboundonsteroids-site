@@ -763,3 +763,53 @@ html.print .hscore, html.print .pf-art { position: static; }
   .book figure { margin-left: 0; }
   a.btn::after { content: " " attr(data-print); font-size: 12px; }
 }
+
+/* ================= LINKEDIN REVENUE AUDIT (/score/audit/ + #revenue-audit) ================= */
+.audit-kicker { font: 600 12px/1 "IMMono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--redt); margin-bottom: 12px; }
+.audit-land .s-hero { align-items: flex-start; }
+.audit-land .s-hero .grid { align-items: start; }
+.audit-land .s-hero h1 { font-size: clamp(44px, 5.4vw, 78px); }
+.audit-form { margin-top: 28px; display: flex; flex-direction: column; gap: 18px; }
+.audit-form .af-row { display: flex; flex-direction: column; }
+.audit-form .af-row .qt { display: block; font: 700 16px/1.25 "IMSans", sans-serif; color: var(--ink); margin: 0 0 8px; }
+.audit-form .af-row .qt span { font-weight: 500; font-size: 14px; color: #7a7e83; }
+.audit-form .af-row .sub { font-size: 13px; color: #6b7075; margin-top: 6px; line-height: 1.35; }
+.audit-form .af-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.audit-form .af-note { font-size: 14px; color: #4a4e53; background: #F0EDE7; padding: 12px 14px; border-radius: 10px; line-height: 1.4; }
+.audit-form .af-more { border-top: 1px solid var(--line); padding-top: 14px; }
+.audit-form .af-more summary { font: 600 15px/1.3 "IMSans", sans-serif; color: var(--ink); cursor: pointer; margin-bottom: 14px; }
+.audit-form .af-more .af-split + .af-split { margin-top: 14px; }
+.audit-side { padding: clamp(24px, 2.6vw, 34px); position: sticky; top: 100px; }
+.audit-side .mono { font: 600 12px/1 "IMMono", monospace; letter-spacing: .1em; color: var(--red); margin-bottom: 10px; }
+.audit-side h2 { font: 800 28px/1.1 "IMDisplay", sans-serif; letter-spacing: -.025em; color: var(--ink); margin-bottom: 20px; }
+.audit-what { list-style: none; counter-reset: aw; display: flex; flex-direction: column; gap: 16px; }
+.audit-what li { counter-increment: aw; padding-left: 34px; position: relative; }
+.audit-what li::before { content: counter(aw); position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 7px; background: var(--ink); color: var(--tx); font: 700 13px/24px "IMMono", monospace; text-align: center; }
+.audit-what li b { display: block; font-size: 16px; color: var(--ink); margin-bottom: 2px; }
+.audit-what li span { font-size: 14.5px; line-height: 1.45; color: #4a4e53; }
+.audit-foot { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: #6b7075; }
+
+.audit-band .audit-card { padding: 30px; }
+.audit-band .audit-card h2 { color: var(--ink); margin-bottom: 10px; }
+.audit-band .audit-card .lede { color: #4a4e53; }
+.audit-people { margin-top: 24px; margin-bottom: 24px; }
+.audit-tbl-wrap { padding: 22px 24px; margin-top: 24px; overflow-x: auto; }
+.audit-tbl { width: 100%; border-collapse: collapse; color: var(--ink); font-size: 16px; }
+.audit-tbl th { text-align: left; font: 600 12px/1.2 "IMMono", monospace; letter-spacing: .08em; text-transform: uppercase; color: #6b7075; padding: 0 12px 12px 0; border-bottom: 1px solid var(--line); }
+.audit-tbl td { padding: 15px 12px 15px 0; border-bottom: 1px solid rgba(22,24,26,.08); vertical-align: top; }
+.audit-tbl tr:last-child td { border-bottom: 0; }
+.audit-tbl td.val { font: 700 16px/1.2 "IMMono", monospace; white-space: nowrap; }
+.audit-be { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 15px; font-weight: 600; color: var(--ink); }
+.audit-steps, .audit-caveats { margin-top: 22px; }
+.audit-steps h3, .audit-caveats h3 { font: 700 13px/1.2 "IMMono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--tx2); margin-bottom: 10px; }
+.audit-steps ul, .audit-caveats ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.audit-steps li, .audit-caveats li { font-size: 15px; line-height: 1.5; color: var(--tx2); padding-left: 16px; position: relative; }
+.audit-steps li::before, .audit-caveats li::before { content: "→"; position: absolute; left: 0; color: var(--tx3); }
+.audit-cohorts { margin-top: 14px; font: 500 12.5px/1.5 "IMMono", monospace; color: var(--tx3); }
+.audit-cta { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding-top: 22px; border-top: 1px solid var(--hair); }
+.audit-cta p { font-size: 20px; color: var(--tx); }
+
+@media (max-width: 720px) {
+  .audit-form .af-split { grid-template-columns: 1fr; }
+  .audit-side { position: static; }
+}

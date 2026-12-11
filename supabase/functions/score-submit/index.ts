@@ -24,13 +24,17 @@ Deno.serve(async req => {
     const rateKey = Array.from(new Uint8Array(await crypto.subtle.sign('HMAC', hashKey, new TextEncoder().encode(ip)))).map(b => b.toString(16).padStart(2, '0')).join('');
     const result = await fetch(Deno.env.get('SUPABASE_URL') + '/rest/v1/rpc/score_submit', {
       method: 'POST', headers: { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ p_linkedin_slug: s.slug, p_linkedin_url: s.url, p_email: s.email, p_website: s.website, p_answers: s.answers, p_consent: s.consent, p_session: s.session, p_rate_key: rateKey }),
+      body: JSON.stringify({
+        p_linkedin_slug: s.slug, p_linkedin_url: s.url, p_email: s.email, p_website: s.website,
+        p_answers: s.answers, p_consent: s.consent, p_session: s.session, p_rate_key: rateKey,
+        p_kind: s.kind, p_intake: s.intake, p_cc_email: s.cc_email,
+      }),
     });
     if (!result.ok) { console.error('score-submit rpc failed', result.status); return reply(503, { error: 'storage' }); }
     const out = await result.json();
     if (out?.error === 'rate') return reply(429, { error: 'rate' });
     if (out?.error) return reply(400, { error: String(out.error) });
     if (typeof out?.token !== 'string' || typeof out?.status !== 'string') { console.error('score-submit unexpected rpc reply'); return reply(503, { error: 'storage' }); }
-    return reply(200, { token: out.token, status: out.status, over_cap: out.over_cap === true, reused: out.reused === true });
+    return reply(200, { token: out.token, status: out.status, kind: out.kind || s.kind, over_cap: out.over_cap === true, reused: out.reused === true });
   } catch (e) { console.error('score-submit failed', String(e)); return reply(503, { error: 'storage' }); }
 });

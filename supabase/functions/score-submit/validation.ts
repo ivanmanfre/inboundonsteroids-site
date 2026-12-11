@@ -55,25 +55,96 @@ const ENUMS = {
   goal: ['more_calls', 'steadier_pipeline', 'less_founder_time', 'grow_team'],
 } as const;
 
+const KINDS = ['score', 'audit_lm', 'audit_call'] as const;
+export type RunKind = typeof KINDS[number];
+const OUTREACH_STATUS = ['no', 'sometimes', 'process'] as const;
+
+export type AuditIntake = {
+  deal_value_usd?: number;
+  monthly_retainer_usd?: number;
+  avg_months?: number;
+  close_rate_pct?: number;
+  linkedin_calls_per_month?: number;
+  outreach_status?: typeof OUTREACH_STATUS[number];
+  annual_revenue_usd?: number;
+  sales_contact_name?: string;
+};
+
 export type Submission = {
   slug: string; url: string; email: string; website: string | null;
-  answers: Record<keyof typeof ENUMS, string>; consent: boolean; session: string | null;
+  answers: Record<string, string>; consent: boolean; session: string | null;
+  kind: RunKind; intake: AuditIntake | null; cc_email: string | null;
 };
-export type Validated = { value: Submission } | { error: 'linkedin_url' | 'email' | 'answers' };
+export type Validated = { value: Submission } | { error: 'linkedin_url' | 'email' | 'answers' | 'kind' | 'cc_email' };
+
+function boundedNum(x: unknown, min: number, max: number): number | undefined {
+  if (typeof x === 'boolean' || x === null || x === undefined || x === '') return undefined;
+  const n = typeof x === 'number' ? x : Number(String(x).replace(/[$,%\s,]/g, ''));
+  if (!Number.isFinite(n) || n < min || n > max) return undefined;
+  return Math.round(n * 100) / 100;
+}
+
+function parseIntake(raw: unknown): AuditIntake | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const o = raw as Record<string, unknown>;
+  const out: AuditIntake = {};
+  const dv = boundedNum(o.deal_value_usd, 500, 5_000_000);
+  if (dv !== undefined) out.deal_value_usd = dv;
+  const mr = boundedNum(o.monthly_retainer_usd, 200, 500_000);
+  if (mr !== undefined) out.monthly_retainer_usd = mr;
+  const am = boundedNum(o.avg_months, 1, 120);
+  if (am !== undefined) out.avg_months = am;
+  const cr = boundedNum(o.close_rate_pct, 1, 100);
+  if (cr !== undefined) out.close_rate_pct = cr;
+  const lc = boundedNum(o.linkedin_calls_per_month, 0, 500);
+  if (lc !== undefined) out.linkedin_calls_per_month = lc;
+  const ar = boundedNum(o.annual_revenue_usd, 10_000, 500_000_000);
+  if (ar !== undefined) out.annual_revenue_usd = ar;
+  if (typeof o.outreach_status === 'string' && (OUTREACH_STATUS as readonly string[]).includes(o.outreach_status)) {
+    out.outreach_status = o.outreach_status as typeof OUTREACH_STATUS[number];
+  }
+  if (typeof o.sales_contact_name === 'string') {
+    const nm = o.sales_contact_name.trim().slice(0, 80);
+    if (nm) out.sales_contact_name = nm;
+  }
+  return Object.keys(out).length ? out : null;
+}
 
 export function validateSubmission(input: unknown): Validated {
   const v = (input && typeof input === 'object' && !Array.isArray(input) ? input : {}) as Record<string, unknown>;
+  const rawKind = v.kind === undefined || v.kind === null || v.kind === '' ? 'score' : v.kind;
+  if (typeof rawKind !== 'string' || !(KINDS as readonly string[]).includes(rawKind)) return { error: 'kind' };
+  const kind = rawKind as RunKind;
+
   const li = typeof v.linkedin_url === 'string' ? normalizeLinkedinUrl(v.linkedin_url) : null;
   if (!li) return { error: 'linkedin_url' };
   const email = typeof v.email === 'string' ? v.email.trim() : '';
   if (!email || email.length > 254 || !EMAIL_RX.test(email)) return { error: 'email' };
+
   const a = (v.answers && typeof v.answers === 'object' && !Array.isArray(v.answers) ? v.answers : {}) as Record<string, unknown>;
-  const answers = {} as Record<keyof typeof ENUMS, string>;
-  for (const k of Object.keys(ENUMS) as (keyof typeof ENUMS)[]) {
-    const x = a[k];
-    if (typeof x !== 'string' || !(ENUMS[k] as readonly string[]).includes(x)) return { error: 'answers' };
-    answers[k] = x;
+  const answers: Record<string, string> = {};
+  if (kind === 'score') {
+    for (const k of Object.keys(ENUMS) as (keyof typeof ENUMS)[]) {
+      const x = a[k];
+      if (typeof x !== 'string' || !(ENUMS[k] as readonly string[]).includes(x)) return { error: 'answers' };
+      answers[k] = x;
+    }
+  } else {
+    for (const k of Object.keys(ENUMS) as (keyof typeof ENUMS)[]) {
+      const x = a[k];
+      if (typeof x === 'string' && (ENUMS[k] as readonly string[]).includes(x)) answers[k] = x;
+    }
   }
+
+  let cc_email: string | null = null;
+  if (v.cc_email !== undefined && v.cc_email !== null && String(v.cc_email).trim() !== '') {
+    const cc = typeof v.cc_email === 'string' ? v.cc_email.trim() : '';
+    if (!cc || cc.length > 254 || !EMAIL_RX.test(cc)) return { error: 'cc_email' };
+    cc_email = cc;
+  }
+
+  const intake = kind === 'score' ? null : parseIntake(v.intake);
+
   // The website is optional context: anything unusable is dropped, never a reason to refuse the submission.
   let website: string | null = null;
   if (typeof v.website === 'string') {
@@ -83,5 +154,5 @@ export function validateSubmission(input: unknown): Validated {
     }
   }
   const session = typeof v.session_id === 'string' && UUID_RX.test(v.session_id) ? v.session_id : null;
-  return { value: { slug: li[0], url: li[1], email, website, answers, consent: v.consent_nurture === true, session } };
+  return { value: { slug: li[0], url: li[1], email, website, answers, consent: v.consent_nurture === true, session, kind, intake, cc_email } };
 }

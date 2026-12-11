@@ -641,6 +641,58 @@
     return u ? `<a class="nm" href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(name)}</a>` : `<b class="nm">${esc(name)}</b>`;
   };
 
+  function revenueAuditMarkup(data, ctx, running) {
+    const rev = ctx.report && typeof ctx.report.revenue_audit === 'object' ? ctx.report.revenue_audit : null;
+    if (data.status === 'review' && data.kind === 'audit_call' && !rev) {
+      return '<div class="wrap"><div class="audit-card sheet rv sheetin"><p class="mono">LINKEDIN REVENUE AUDIT</p>' +
+        '<h2 class="disp">In Ivan\'s review queue.</h2>' +
+        '<p class="lede">Your 60-day engager read is finished. Ivan is checking the numbers and buyer list now, and will email the full dollar breakdown to you shortly.</p></div></div>';
+    }
+    if (!rev) {
+      if (running && (data.kind === 'audit_lm' || data.kind === 'audit_call')) {
+        return stillReading('What your LinkedIn should be producing.');
+      }
+      return '';
+    }
+    const named = Array.isArray(rev.named_buyers) ? rev.named_buyers.filter((p) => p && p.name).slice(0, 3) : [];
+    const people = named.length
+      ? `<div class="people audit-people">${named.map((p, i) => `<div class="person sheet rv sheetin" style="--d:${i * 0.06}s"><span class="ini" aria-hidden="true">${esc(R.initials(p.name))}</span>${personLink(p.name, p.url)}${p.headline ? `<q>${esc(p.headline)}</q>` : ''}</div>`).join('')}</div>`
+      : '';
+    const rows = Array.isArray(rev.rows) ? rev.rows : [];
+    const table = rows.length
+      ? `<div class="audit-tbl-wrap sheet rv sheetin"><table class="audit-tbl"><thead><tr><th>Scenario</th><th>Calls / month</th><th>Clients / year</th><th>Annual value</th></tr></thead><tbody>` +
+        rows.map((r) => `<tr><td><b>${esc(r.label || '')}</b></td><td>${esc(r.calls_mo_display || '—')}</td><td>${esc(r.clients_yr_display || '—')}</td><td class="val">${esc(r.value_yr_display || '—')}</td></tr>`).join('') +
+        '</tbody></table>' +
+        (rev.breakeven_line ? `<p class="audit-be">${esc(rev.breakeven_line)}</p>` : '') +
+        '</div>'
+      : '';
+    const steps = Array.isArray(rev.steps) && rev.steps.length
+      ? `<div class="audit-steps rv"><h3>How we calculated this</h3><ul>${rev.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>`
+      : '';
+    const cohorts = rev.benchmarks && Array.isArray(rev.benchmarks.cohorts) ? rev.benchmarks.cohorts : [];
+    const cohortLine = cohorts.length
+      ? '<p class="audit-cohorts rv">Measured benchmark cohorts: ' + cohorts.map((c) => {
+          const r21 = c.reply_rate_21 != null ? (c.reply_rate_21 * 100).toFixed(1) + '%' : 'n/a';
+          const b60 = c.booked_rate_60 != null ? (c.booked_rate_60 * 100).toFixed(2) + '%' : 'n/a';
+          return `${esc(c.lane)} (21d replies ${r21} on n=${c.n_invites_21}, ${esc(c.window_start_21)} to ${esc(c.window_end_21)}; 60d booked ${b60} on n=${c.n_invites_60}, ${c.n_booked_60} bookings)`;
+        }).join(' · ') + '.</p>'
+      : '';
+    const unread = Array.isArray(rev.unread) && rev.unread.length
+      ? `<div class="audit-caveats rv"><h3>What we did not guess</h3><ul>${rev.unread.map((u) => `<li>${esc(u)}</li>`).join('')}</ul></div>`
+      : '';
+    const auditBook = (() => {
+      const u = new URL(R.BOOK);
+      u.searchParams.set('utm_source', 'revenue_audit');
+      if (TOKEN_RX.test(token)) u.searchParams.set('utm_content', token);
+      if (local.email) u.searchParams.set('email', local.email);
+      return u.href;
+    })();
+    const cta = `<div class="audit-cta rv"><p><b>${esc(rev.cta_text || 'Want us to build this pipeline for you?')}</b></p>` +
+      `<a class="btn big no-print" href="${esc(auditBook)}">Book a 30-min walkthrough with Ivan <i>↗</i></a></div>`;
+    return `<div class="wrap"><div class="top one"><div><p class="mono audit-kicker">LINKEDIN REVENUE AUDIT</p><h2 class="disp rv">${esc(rev.title || 'What your LinkedIn should be producing')}.</h2><p class="lede rv" style="--d:.06s">${esc(rev.summary || '')}</p></div></div>` +
+      `${people}${table}${steps}${cohortLine}${unread}${cta}</div>`;
+  }
+
   function engagersMarkup(ctx, running) {
     const f = ctx.by.buyer_share;
     const title = 'Who engages with you.';
@@ -772,7 +824,7 @@
     const report = data.report && typeof data.report === 'object' ? data.report : null;
     const scores = (report && report.scores) || data.scores;
     // a run that failed after Tier 1 was written keeps its report: shown, with a note in the hero
-    const hasReport = ['tier1', 'complete', 'failed'].includes(status) && report && scores && scores.pillars;
+    const hasReport = ['tier1', 'complete', 'failed', 'review'].includes(status) && report && scores && scores.pillars;
     if (status === 'failed' && !hasReport) {
       const read = (data.progress || []).some((p) => p && p.key === 'profile');
       if (!PRINT) state(read ? 'unfinished' : 'unreadable'); else done = true;
@@ -841,7 +893,7 @@
         setTimeout(show, 420);
       } else if (!reveal.hidden && !R.still()) { reveal.classList.add('out'); setTimeout(show, 300); } else show();
     }
-    const running = !['complete', 'failed'].includes(status);
+    const running = !['complete', 'failed', 'review'].includes(status);
     const pending = running && !narrative && !narrated;
     const hero = heroParts(data, ctx);
     put('hero-subj', hero.subj);
@@ -851,6 +903,7 @@
     put('stood', narrative && narrative.about_them && narrative.about_them.text ? `<div class="wrap"><p class="flow rv">${esc(narrative.about_them.text)}</p></div>` : '');
     put('pillars', profileMarkup(ctx, pending) + postsMarkup(ctx, pending) + pipelineMarkup(ctx, pending));
     stickArt();
+    put('revenue-audit', revenueAuditMarkup(data, ctx, running));
     put('engagers', engagersMarkup(ctx, running));
     put('competitors', competitorsMarkup(ctx, running));
     put('peers', peersMarkup(ctx, running));
@@ -891,7 +944,7 @@
       if (failures >= 3) trouble(false);
       failures = 0;
       try { render(data); } catch (e) { console.warn('score render', e); }
-      if (['complete', 'failed'].includes(data.status)) done = true;
+      if (['complete', 'failed', 'review'].includes(data.status)) done = true;
     } else {
       failures++;
       if (failures >= 3 && !PRINT && !done) trouble(true);
