@@ -824,10 +824,10 @@ html.print .hscore, html.print .pf-art { position: static; }
 .aprev.fade .ap-metrics, .aprev.fade .ap-buyers, .aprev.fade .ap-rev { opacity: 0; transition: opacity .45s ease-out; }
 .ap-card-num { font-size: 12px; color: var(--red); margin-bottom: 10px; }
 
-/* 4-case proof grid on /score/audit/ */
+/* 3-case proof grid on /score/audit/ */
 .audit-cases-wrap { margin-top: clamp(72px, 8vw, 120px); }
 .audit-cases-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; }
-.audit-cases { margin-top: clamp(32px, 4vw, 52px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2vw, 28px); }
+.audit-cases { margin-top: clamp(32px, 4vw, 52px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2vw, 28px); }
 .acase { display: flex; flex-direction: column; padding: clamp(24px, 2.4vw, 34px); text-decoration: none; color: var(--ink); transition: transform .35s var(--back); }
 .acase:hover { transform: translateY(-4px); }
 .ac-top { display: flex; align-items: center; gap: 14px; }
