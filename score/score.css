@@ -824,6 +824,24 @@ html.print .hscore, html.print .pf-art { position: static; }
 .aprev.fade .ap-metrics, .aprev.fade .ap-buyers, .aprev.fade .ap-rev { opacity: 0; transition: opacity .45s ease-out; }
 .ap-card-num { font-size: 12px; color: var(--red); margin-bottom: 10px; }
 
+/* 4-case proof grid on /score/audit/ */
+.audit-cases-wrap { margin-top: clamp(72px, 8vw, 120px); }
+.audit-cases-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; }
+.audit-cases { margin-top: clamp(32px, 4vw, 52px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2vw, 28px); }
+.acase { display: flex; flex-direction: column; padding: clamp(24px, 2.4vw, 34px); text-decoration: none; color: var(--ink); transition: transform .35s var(--back); }
+.acase:hover { transform: translateY(-4px); }
+.ac-top { display: flex; align-items: center; gap: 14px; }
+.ac-top img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; flex: none; background: #E9E5DD; }
+.ac-top b { display: block; font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+.ac-top span { display: block; font-size: 13.5px; color: #5f6368; margin-top: 2px; }
+.ac-stat { margin-top: 22px; font: 800 clamp(26px, 2.4vw, 36px)/.98 "IMDisplay", sans-serif; letter-spacing: -.035em; color: var(--ink); }
+.ac-stat small { font-size: .5em; color: var(--red); margin-left: 2px; }
+.acase p { margin-top: 12px; font-size: 16.5px; line-height: 1.48; color: #4a4e53; flex: 1; }
+.ac-go { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font: 650 15px/1 "IMSans", sans-serif; color: var(--ink); }
+.ac-go i { font-style: normal; color: var(--red); transition: transform .25s var(--back); }
+.acase:hover .ac-go i { transform: translate(2px, -2px); }
+.ac-note { margin-top: 20px; font-size: 13.5px; color: var(--tx3); }
+
 .audit-band .audit-card { padding: 30px; }
 .audit-band .audit-card h2 { color: var(--ink); margin-bottom: 10px; }
 .audit-band .audit-card .lede { color: #4a4e53; }
@@ -849,6 +867,7 @@ html.print .hscore, html.print .pf-art { position: static; }
   .audit-land .s-hero .grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .audit-land .s-hero h1 { font-size: clamp(40px, 11vw, 60px); }
   .aprev { max-width: none; margin-left: 0; }
+  .audit-cases { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 720px) {
   .audit-form .af-split { grid-template-columns: 1fr; }
