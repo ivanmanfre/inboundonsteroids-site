@@ -818,4 +818,14 @@ html.print .hscore, html.print .pf-art { position: static; }
   .audit-form .af-split { grid-template-columns: 1fr; }
   .audit-form .go .btn, .audit-cta .btn { width: 100%; justify-content: space-between; font-size: 16.5px; padding: 15px 16px 15px 18px; gap: 12px; white-space: normal; text-align: left; }
   .audit-side { position: relative; top: auto; }
+  .audit-tbl-wrap { padding: 18px; overflow-x: visible; }
+  .audit-tbl thead { display: none; }
+  .audit-tbl, .audit-tbl tbody { display: block; width: 100%; }
+  .audit-tbl tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; padding: 16px 0; border-bottom: 1px solid rgba(22,24,26,.1); }
+  .audit-tbl tr:first-child { padding-top: 4px; }
+  .audit-tbl tr:last-child { border-bottom: 0; padding-bottom: 4px; }
+  .audit-tbl td { display: block; padding: 0; border: 0; font-size: 15px; line-height: 1.35; }
+  .audit-tbl td.sc { grid-column: 1 / -1; font-size: 16.5px; }
+  .audit-tbl td.val { grid-column: 1 / -1; font-size: 18px; color: var(--ink); white-space: normal; }
+  .audit-tbl td[data-label]::before { content: attr(data-label); display: block; font: 600 10.5px/1.2 "IMMono", monospace; letter-spacing: .08em; text-transform: uppercase; color: #6b7075; margin-bottom: 3px; }
 }

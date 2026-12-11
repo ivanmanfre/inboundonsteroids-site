@@ -661,7 +661,7 @@
     const rows = Array.isArray(rev.rows) ? rev.rows : [];
     const table = rows.length
       ? `<div class="audit-tbl-wrap sheet rv sheetin"><table class="audit-tbl"><thead><tr><th>Scenario</th><th>Calls / month</th><th>Clients / year</th><th>Annual value</th></tr></thead><tbody>` +
-        rows.map((r) => `<tr><td><b>${esc(r.label || '')}</b></td><td>${esc(r.calls_mo_display || '—')}</td><td>${esc(r.clients_yr_display || '—')}</td><td class="val">${esc(r.value_yr_display || '—')}</td></tr>`).join('') +
+        rows.map((r) => `<tr><td class="sc"><b>${esc(r.label || '')}</b></td><td data-label="Calls / month">${esc(r.calls_mo_display || '—')}</td><td data-label="Clients / year">${esc(r.clients_yr_display || '—')}</td><td class="val" data-label="Annual value">${esc(r.value_yr_display || '—')}</td></tr>`).join('') +
         '</tbody></table>' +
         (rev.breakeven_line ? `<p class="audit-be">${esc(rev.breakeven_line)}</p>` : '') +
         '</div>'
