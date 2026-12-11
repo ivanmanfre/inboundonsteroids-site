@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0F0E0D">
-<title>LinkedIn Revenue Audit — What Your LinkedIn Should Be Producing</title>
+<title>LinkedIn Revenue Audit — How Many Real Buyers Are in Your Likes?</title>
 <link rel="preload" href="/assets/fonts/Brico.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/GeistV.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/score/score.css">
 <script>document.documentElement.className = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'rm' : 'js';</script>
-<meta name="description" content="Paste your LinkedIn profile. We audit your last 60 days of posts and engagers, count how many real buyers are already in your likes and comments, and calculate what they are worth at your numbers.">
-<meta property="og:title" content="LinkedIn Revenue Audit — What Your LinkedIn Should Be Producing">
-<meta property="og:description" content="Find out how many real buyers engaged with your LinkedIn in the last 60 days, and what following them up is worth at your deal size.">
+<meta name="description" content="Paste your LinkedIn profile. We audit your last 60 days of posts and engagers, name 3 real buyers already in your likes, and price what following them up is worth.">
+<meta property="og:title" content="Free LinkedIn Revenue Audit">
+<meta property="og:description" content="Paste your LinkedIn. We audit your last 60 days of engagers, name 3 real buyers already in your likes, and calculate what following them up is worth.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://inboundonsteroids.com/score/audit/">
 <meta property="og:image" content="https://inboundonsteroids.com/score/audit/og.png">
@@ -37,104 +37,234 @@
 </header>
 
 <main id="top">
-<section class="s-hero">
+
+<!-- ============ FOLD: bold caps headline, 1 line, 1 URL bar, live animated audit card ============ -->
+<section class="s-hero" id="audit-hero">
   <div class="wrap">
     <div class="grid">
       <div class="lead">
-        <p class="mono audit-kicker rv">LINKEDIN REVENUE AUDIT</p>
-        <h1 class="disp rv" id="audit-h1">
-          <span class="ln">How many real buyers</span>
-          <span class="ln">are already in your</span>
-          <span class="ln"><span class="swipe">LinkedIn likes?</span></span>
+        <p class="audit-pill rv"><span></span>FREE LINKEDIN REVENUE AUDIT</p>
+        <h1 class="disp rv" id="audit-h1" aria-label="How many real buyers are in your likes?">
+          <span class="ln" aria-hidden="true">HOW MANY</span>
+          <span class="ln" aria-hidden="true">BUYERS ARE IN</span>
+          <span class="ln" aria-hidden="true"><span class="swipe">YOUR LIKES?</span></span>
         </h1>
-        <p class="lede rv" style="--d:.12s" id="audit-lede">Paste your LinkedIn profile. We check every original post from the last 60 days, separate actual buyers from agency peers and noise, and run plain math on what following them up is worth at your numbers.</p>
+        <p class="lede rv" style="--d:.1s" id="audit-lede">Paste your LinkedIn. We audit 60 days of engagers, name 3 real buyers, and price the pipeline.</p>
 
-        <form id="audit-form" class="details sheet rv sheetin audit-form" style="--d:.2s" novalidate>
-          <div class="af-split">
-            <div class="af-row">
-              <label class="qt" for="li">Your LinkedIn profile link</label>
-              <input id="li" name="linkedin_url" class="field l" type="url" inputmode="url" autocomplete="url" spellcheck="false"
+        <div class="steps">
+          <!-- STEP 1: Zero-friction single URL bar -->
+          <form id="audit-step1" class="rv" style="--d:.18s" novalidate>
+            <label for="li" class="vh">Your LinkedIn profile link</label>
+            <div class="urlbar">
+              <input id="li" name="linkedin_url" class="field" type="url" inputmode="url" autocomplete="url" spellcheck="false"
                 placeholder="linkedin.com/in/your-name" aria-describedby="li-err" required>
-              <p class="err" id="li-err" role="alert" aria-live="polite"></p>
+              <button class="btn big" type="submit" id="step1-go">Audit my LinkedIn <i>→</i></button>
+            </div>
+            <p class="err" id="li-err" role="alert" aria-live="polite"></p>
+            <p class="hint audit-micro">FREE &middot; NO LOGIN &middot; READY IN ~5 MIN</p>
+          </form>
+
+          <!-- STEP 2: Smooth progressive card (Email -> Optional Deal Math -> [Post-call if ?mode=call]) -->
+          <form id="audit-form" class="details sheet audit-form" hidden novalidate>
+            <div class="who">
+              <span class="in">in</span>
+              <b id="li-show"></b>
+              <button type="button" id="li-change">Change</button>
             </div>
 
-            <div class="af-row">
-              <label class="qt" for="email">Where should we send your audit?</label>
-              <input id="email" name="email" class="field l" type="email" autocomplete="email" spellcheck="false"
-                placeholder="you@agency.com" aria-describedby="email-err" required>
-              <p class="err" id="email-err" role="alert" aria-live="polite"></p>
+            <div class="qbar">
+              <button type="button" class="back" id="a-back" hidden><i aria-hidden="true">←</i> Back</button>
+              <ol class="pips" id="a-pips" aria-hidden="true"><li class="now"></li><li></li></ol>
+              <span class="count" id="a-count">1 OF 2</span>
             </div>
-          </div>
 
-          <div class="af-split">
-            <div class="af-row">
-              <label class="qt" for="deal_value">Average client value <span>(optional, USD)</span></label>
-              <input id="deal_value" name="deal_value_usd" class="field l" type="text" inputmode="numeric"
-                placeholder="e.g. 24000">
-              <p class="sub">Monthly retainer × average months kept (or one-off deal).</p>
-            </div>
-            <div class="af-row">
-              <label class="qt" for="close_rate">Close rate on booked calls <span>(optional, %)</span></label>
-              <input id="close_rate" name="close_rate_pct" class="field l" type="text" inputmode="decimal"
-                placeholder="e.g. 25">
-              <p class="sub">Booked calls that sign (including no-shows).</p>
-            </div>
-          </div>
-
-          <p class="af-note">Leave client value and close rate blank to get your buyer-engager count only. Add both to unlock the full dollar range.</p>
-
-          <details class="af-more" id="call-details" hidden>
-            <summary id="call-summary">Optional: add your current LinkedIn numbers (for post-call audits)</summary>
-            <div class="af-split">
-              <div class="af-row">
-                <label class="qt" for="calls_mo">LinkedIn calls / month today</label>
-                <input id="calls_mo" name="linkedin_calls_per_month" class="field l" type="text" inputmode="decimal" placeholder="e.g. 2">
+            <div class="qstage">
+              <!-- Slide 0: Email -->
+              <div class="qs" data-astep="0" tabindex="-1">
+                <label class="qt" for="email">Where should we send your audit?</label>
+                <input id="email" name="email" class="field l" type="email" autocomplete="email" spellcheck="false"
+                  placeholder="you@agency.com" aria-describedby="email-err" required>
+                <p class="err" id="email-err" role="alert" aria-live="polite"></p>
+                <p class="sub">Opens live on screen + emailed to you with a PDF copy.</p>
+                <div class="nextrow">
+                  <button class="btn" type="button" id="a-next0">Next <i>→</i></button>
+                </div>
               </div>
-              <div class="af-row">
-                <label class="qt" for="annual_rev">Annual revenue <span>(USD, sanity guard)</span></label>
-                <input id="annual_rev" name="annual_revenue_usd" class="field l" type="text" inputmode="numeric" placeholder="e.g. 1200000">
-              </div>
-            </div>
-            <div class="af-split">
-              <div class="af-row">
-                <label class="qt" for="outreach_status">Do you message LinkedIn engagers today?</label>
-                <select id="outreach_status" name="outreach_status" class="field l">
-                  <option value="">Select...</option>
-                  <option value="no">No</option>
-                  <option value="sometimes">Sometimes, by hand</option>
-                  <option value="process">Yes, a set process</option>
-                </select>
-              </div>
-              <div class="af-row">
-                <label class="qt" for="cc_email">CC your sales lead <span>(optional email)</span></label>
-                <input id="cc_email" name="cc_email" class="field l" type="email" placeholder="sales@agency.com">
-                <p class="err" id="cc-err" role="alert"></p>
-              </div>
-            </div>
-          </details>
 
-          <p class="consent">Your audit opens live on screen and goes to your email. You'll also get Ivan's LinkedIn notes now and then, with one-click unsubscribe.</p>
-          <div class="go">
-            <button class="btn" type="submit" id="audit-go">Run my Revenue Audit <i>→</i></button>
-          </div>
-          <p class="err" id="send-err" role="alert" aria-live="polite"></p>
-        </form>
+              <!-- Slide 1: Deal math (optional) -->
+              <div class="qs" data-astep="1" hidden tabindex="-1">
+                <p class="qt">Unlock the dollar math <span>(optional)</span></p>
+                <div class="af-split">
+                  <div class="af-row">
+                    <label class="af-lbl" for="deal_value">AVERAGE CLIENT VALUE (USD)</label>
+                    <input id="deal_value" name="deal_value_usd" class="field l" type="text" inputmode="numeric" placeholder="e.g. 24000">
+                    <p class="sub">Monthly retainer &times; avg months kept.</p>
+                  </div>
+                  <div class="af-row">
+                    <label class="af-lbl" for="close_rate">CLOSE RATE ON CALLS (%)</label>
+                    <input id="close_rate" name="close_rate_pct" class="field l" type="text" inputmode="decimal" placeholder="e.g. 25">
+                    <p class="sub">Booked calls that sign.</p>
+                  </div>
+                </div>
+
+                <!-- Post-call extra fields (only unhidden when ?mode=call) -->
+                <div id="call-fields" hidden>
+                  <div class="af-split" style="margin-top:14px">
+                    <div class="af-row">
+                      <label class="af-lbl" for="calls_mo">LINKEDIN CALLS / MO TODAY</label>
+                      <input id="calls_mo" name="linkedin_calls_per_month" class="field l" type="text" inputmode="decimal" placeholder="e.g. 2">
+                    </div>
+                    <div class="af-row">
+                      <label class="af-lbl" for="annual_rev">ANNUAL REVENUE (USD)</label>
+                      <input id="annual_rev" name="annual_revenue_usd" class="field l" type="text" inputmode="numeric" placeholder="e.g. 1200000">
+                    </div>
+                  </div>
+                  <div class="af-split" style="margin-top:14px">
+                    <div class="af-row">
+                      <label class="af-lbl" for="outreach_status">MESSAGE ENGAGERS TODAY?</label>
+                      <select id="outreach_status" name="outreach_status" class="field l">
+                        <option value="">Select...</option>
+                        <option value="no">No</option>
+                        <option value="sometimes">Sometimes, by hand</option>
+                        <option value="process">Yes, a set process</option>
+                      </select>
+                    </div>
+                    <div class="af-row">
+                      <label class="af-lbl" for="cc_email">CC YOUR SALES LEAD (OPTIONAL)</label>
+                      <input id="cc_email" name="cc_email" class="field l" type="email" placeholder="sales@agency.com">
+                      <p class="err" id="cc-err" role="alert"></p>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="consent">You'll also get Ivan's LinkedIn notes now and then, with one-click unsubscribe.</p>
+                <div class="go">
+                  <button class="btn" type="submit" id="audit-go">Run my Revenue Audit <i>→</i></button>
+                  <button class="skip" type="button" id="a-skip">Skip &mdash; count buyers only</button>
+                </div>
+                <p class="err" id="send-err" role="alert" aria-live="polite"></p>
+              </div>
+            </div>
+          </form>
+        </div>
       </div>
 
-      <aside class="sheet audit-side" aria-label="What the audit measures">
-        <p class="mono">WHAT YOU GET IN 5–8 MINUTES</p>
-        <h2>Zero fluff. Your real engagers and our measured rates.</h2>
-        <ol class="audit-what">
-          <li><b>60-day buyer count</b><span>Every original post from the last 60 days (up to 30 posts), engagers deduplicated and checked against who actually buys from you.</span></li>
-          <li><b>3 named buyers</b><span>Up to 3 real buyers who liked or commented on your posts recently, commenters first.</span></li>
-          <li><b>Dollar range from real cohorts</b><span>Calculated strictly from our measured warm-engager reply and booking rates (never industry averages), rounded down to the nearest $1,000.</span></li>
-          <li><b>Full 0–100 Revenue Line Score</b><span>Includes the complete profile markup, post breakdown, competitor buyer check, and 90-day fix list.</span></li>
-        </ol>
-        <p class="audit-foot">No LinkedIn login required. Free. Capped daily to protect data quality.</p>
+      <!-- RIGHT: Live Animated Audit Scanner Card (replays real anonymized 30-post agency founder audit) -->
+      <aside class="preview aprev sheet rv sheetin" id="audit-preview" style="--d:.22s" aria-label="Live example of a 60-day LinkedIn Revenue Audit">
+        <div class="top">
+          <span class="ap-av" aria-hidden="true">AF</span>
+          <div class="nm">
+            <b>Agency Founder &middot; 30K Followers</b>
+            <span>REAL 30-POST AUDIT SAMPLE</span>
+          </div>
+          <span class="live"><i></i><em id="ap-status">SCANNING</em></span>
+        </div>
+
+        <div class="feed" aria-hidden="true">
+          <ol id="ap-feed"></ol>
+        </div>
+
+        <div class="ap-metrics" id="ap-metrics">
+          <div class="ap-big">
+            <b id="ap-count">0</b>
+            <span>REAL BUYERS<small>OF 503 ENGAGERS</small></span>
+          </div>
+          <div class="ap-bar-wrap">
+            <div class="ap-bar-lbl"><span>BUYER DENSITY</span><em id="ap-pct">0%</em></div>
+            <div class="bar" id="ap-bar"><i style="--w:.22"></i></div>
+          </div>
+        </div>
+
+        <ul class="ap-buyers" id="ap-buyers" aria-hidden="true">
+          <li><span>MP</span><div><b>Agency Founder &middot; $1M/mo target</b><small>Commented + liked 2 posts</small></div><em>BUYER</em></li>
+          <li><span>DS</span><div><b>Co-Founder &middot; 14 yrs building</b><small>Commented on pipeline post</small></div><em>BUYER</em></li>
+          <li><span>RA</span><div><b>CEO &middot; Ecommerce Agency</b><small>Commented + liked last week</small></div><em>BUYER</em></li>
+        </ul>
+
+        <div class="ap-rev" id="ap-rev">
+          <div><small>YEAR 1 WARM FOLLOW-UP</small><b>Measured cohort rates</b></div>
+          <strong id="ap-val">$61K&ndash;$84K<em>/YR</em></strong>
+        </div>
       </aside>
     </div>
   </div>
 </section>
+
+<!-- ============ BAND 1: BIG NUMBERS ============ -->
+<section class="band" id="how">
+  <div class="wrap">
+    <p class="audit-kicker rv">ZERO GUESSWORK. ZERO BENCHMARK FLUFF.</p>
+    <h2 class="disp rv">WE DON'T GUESS.<br>WE COUNT.</h2>
+    <div class="reads">
+      <div class="rv"><div class="n">60<small>DAYS</small></div><p><b>Your real posts.</b> Every original post from the last 60 days (up to 30 posts), reactions and comments read.</p></div>
+      <div class="rv" style="--d:.06s"><div class="n">3<small>NAMED</small></div><p><b>Real buyers in your likes.</b> Deduplicated and filtered from peers, naming 3 commenters ready to message.</p></div>
+      <div class="rv" style="--d:.12s"><div class="n">4,173<small>INVITES</small></div><p><b>Measured cohort rates.</b> Dollar math comes strictly from our live warm-engager reply and booking rates.</p></div>
+      <div class="rv" style="--d:.18s"><div class="n">100<small>PTS</small></div><p><b>Full Revenue Line Score.</b> Also includes your profile markup, competitor buyers, and 90-day fix list.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BAND 2: WHAT YOU GET + PROOF ============ -->
+<section class="band" id="inside">
+  <div class="wrap">
+    <p class="audit-kicker rv">INSIDE YOUR REPORT</p>
+    <h2 class="disp rv">THREE NUMBERS THAT<br>END THE GUESSING.</h2>
+    <div class="pillars3">
+      <article class="sheet rv sheetin">
+        <p class="mono ap-card-num">01 / AUDIENCE</p>
+        <h3>BUYER COUNT</h3>
+        <p>Find out if your content pulls real decision-makers or just agency peers clapping for peers.</p>
+        <ul><li>Up to 30 original posts read</li><li>Every engager deduplicated</li><li>ICP buyers vs noise split</li></ul>
+      </article>
+      <article class="sheet rv sheetin" style="--d:.08s">
+        <p class="mono ap-card-num">02 / PROOF</p>
+        <h3>NAMED BUYERS</h3>
+        <p>See up to 3 actual buyers already sitting in your recent likes and comments, commenters first.</p>
+        <ul><li>Real names &amp; headlines</li><li>Direct LinkedIn links</li><li>Plus buyers engaging competitors</li></ul>
+      </article>
+      <article class="sheet rv sheetin" style="--d:.16s">
+        <p class="mono ap-card-num">03 / PIPELINE</p>
+        <h3>DOLLAR MATH</h3>
+        <p>Plain Year-1 revenue range at your deal size and close rate, rounded down to the nearest $1,000.</p>
+        <ul><li>Own-engager warm follow-up</li><li>Market outreach ceiling</li><li>Exact break-even clients/yr</li></ul>
+      </article>
+    </div>
+
+    <div class="proof">
+      <a class="kyle sheet rv sheetin" href="/case/kyle-hunt/">
+        <img src="/assets/img/av-kyle.webp" alt="Kyle Hunt" width="72" height="72" loading="lazy">
+        <div><b>$30k to $80k a month</b><span>Kyle Hunt, across the 90 days we ran his LinkedIn</span></div>
+      </a>
+      <div class="rv" style="--d:.1s">
+        <p class="flow">Content gets real buyers into your notifications. Warm follow-up turns them into booked calls.</p>
+        <a class="link" href="/case/kyle-hunt/">Read Kyle's case ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BAND 3: IVAN + FINAL CTA ============ -->
+<section class="band" id="why">
+  <div class="wrap note-ivan">
+    <figure class="sheet rv sheetin"><img src="/ivan-portrait-400.webp" alt="Ivan Manfredi" width="400" height="536" loading="lazy"><figcaption>Ivan Manfredi</figcaption></figure>
+    <div>
+      <p class="audit-kicker rv">BUILT ON 630+ AUDITS</p>
+      <h2 class="disp rv">MOST FOUNDERS HAVE<br>A COUNTING PROBLEM.</h2>
+      <p class="body rv" style="--d:.08s">Across 630+ LinkedIn audits we ran this year, half the founders had real buyers sitting in their likes without a single message. The other half had big views and under 3% buyers.</p>
+      <p class="body rv" style="--d:.14s">This audit tells you which camp you're in, names the buyers, and shows the exact math in 5 minutes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="again">
+  <div class="wrap">
+    <h2 class="disp rv">COUNT YOUR BUYERS.</h2>
+    <div class="ctas rv" style="--d:.1s">
+      <a class="btn big" href="#top" id="audit-to-top">Paste your LinkedIn <i>↑</i></a>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
