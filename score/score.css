@@ -765,29 +765,33 @@ html.print .hscore, html.print .pf-art { position: static; }
 }
 
 /* ================= LINKEDIN REVENUE AUDIT (/score/audit/ + #revenue-audit) ================= */
-.audit-kicker { font: 600 12px/1 "IMMono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--redt); margin-bottom: 12px; }
-.audit-land .s-hero { align-items: flex-start; }
+.audit-kicker { font: 600 12px/1 "IMMono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--redt); margin-bottom: 10px; }
+.audit-land .s-hero { align-items: flex-start; min-height: 0; padding: clamp(20px, 3vh, 44px) 0 clamp(44px, 6vh, 72px); }
 .audit-land .s-hero .grid { align-items: start; }
-.audit-land .s-hero h1 { font-size: clamp(44px, 5.4vw, 78px); }
-.audit-form { margin-top: 28px; display: flex; flex-direction: column; gap: 18px; }
+.audit-land .s-hero h1 { font-size: clamp(34px, 4.6vw, 68px); }
+.audit-land .s-hero .lede { margin-top: 14px; font-size: clamp(17.5px, 1.28vw, 20.5px); }
+.audit-form { margin-top: 20px; padding: clamp(20px, 2vw, 28px); display: flex; flex-direction: column; gap: 13px; }
 .audit-form .af-row { display: flex; flex-direction: column; }
-.audit-form .af-row .qt { display: block; font: 700 16px/1.25 "IMSans", sans-serif; color: var(--ink); margin: 0 0 8px; }
-.audit-form .af-row .qt span { font-weight: 500; font-size: 14px; color: #7a7e83; }
-.audit-form .af-row .sub { font-size: 13px; color: #6b7075; margin-top: 6px; line-height: 1.35; }
-.audit-form .af-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.audit-form .af-note { font-size: 14px; color: #4a4e53; background: #F0EDE7; padding: 12px 14px; border-radius: 10px; line-height: 1.4; }
+.audit-form .af-row .qt { display: block; font: 700 15.5px/1.25 "IMSans", sans-serif; color: var(--ink); margin: 0 0 6px; }
+.audit-form .af-row .qt span { font-weight: 500; font-size: 13.5px; color: #7a7e83; }
+.audit-form .af-row .sub { font-size: 12.5px; color: #6b7075; margin-top: 5px; line-height: 1.35; }
+.audit-form .field.l { padding: 13px 14px; font-size: 16.5px; }
+.audit-form .af-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.audit-form .af-note { font-size: 13.5px; color: #4a4e53; background: #F0EDE7; padding: 10px 13px; border-radius: 10px; line-height: 1.4; }
+.audit-form .consent { margin-top: 2px; font-size: 13.5px; }
+.audit-form .go { margin-top: 4px; }
 .audit-form .af-more { border-top: 1px solid var(--line); padding-top: 14px; }
 .audit-form .af-more summary { font: 600 15px/1.3 "IMSans", sans-serif; color: var(--ink); cursor: pointer; margin-bottom: 14px; }
 .audit-form .af-more .af-split + .af-split { margin-top: 14px; }
-.audit-side { padding: clamp(24px, 2.6vw, 34px); position: sticky; top: 100px; }
+.audit-side { padding: clamp(22px, 2.4vw, 32px); position: sticky; top: 96px; }
 .audit-side .mono { font: 600 12px/1 "IMMono", monospace; letter-spacing: .1em; color: var(--red); margin-bottom: 10px; }
-.audit-side h2 { font: 800 28px/1.1 "IMDisplay", sans-serif; letter-spacing: -.025em; color: var(--ink); margin-bottom: 20px; }
-.audit-what { list-style: none; counter-reset: aw; display: flex; flex-direction: column; gap: 16px; }
+.audit-side h2 { font: 800 26px/1.1 "IMDisplay", sans-serif; letter-spacing: -.025em; color: var(--ink); margin-bottom: 18px; }
+.audit-what { list-style: none; counter-reset: aw; display: flex; flex-direction: column; gap: 15px; }
 .audit-what li { counter-increment: aw; padding-left: 34px; position: relative; }
 .audit-what li::before { content: counter(aw); position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 7px; background: var(--ink); color: var(--tx); font: 700 13px/24px "IMMono", monospace; text-align: center; }
 .audit-what li b { display: block; font-size: 16px; color: var(--ink); margin-bottom: 2px; }
 .audit-what li span { font-size: 14.5px; line-height: 1.45; color: #4a4e53; }
-.audit-foot { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: #6b7075; }
+.audit-foot { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: #6b7075; }
 
 .audit-band .audit-card { padding: 30px; }
 .audit-band .audit-card h2 { color: var(--ink); margin-bottom: 10px; }
@@ -810,6 +814,8 @@ html.print .hscore, html.print .pf-art { position: static; }
 .audit-cta p { font-size: 20px; color: var(--tx); }
 
 @media (max-width: 720px) {
+  .audit-land .s-hero { padding-top: 28px; }
   .audit-form .af-split { grid-template-columns: 1fr; }
-  .audit-side { position: static; }
+  .audit-form .go .btn, .audit-cta .btn { width: 100%; justify-content: space-between; font-size: 16.5px; padding: 15px 16px 15px 18px; gap: 12px; white-space: normal; text-align: left; }
+  .audit-side { position: relative; top: auto; }
 }

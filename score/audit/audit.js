@@ -25,7 +25,7 @@
     if (preEmail && email) email.value = preEmail;
     if (isCall) {
       const det = $('#call-details');
-      if (det) det.open = true;
+      if (det) { det.hidden = false; det.open = true; }
       const h1 = $('#audit-h1');
       if (h1) h1.innerHTML = '<span class="ln">Your LinkedIn</span><span class="ln"><span class="swipe">Revenue Audit</span></span><span class="ln">intake.</span>';
       const lede = $('#audit-lede');

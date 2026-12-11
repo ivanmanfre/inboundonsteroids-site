@@ -49,18 +49,20 @@
         <p class="lede rv" style="--d:.12s" id="audit-lede">Paste your LinkedIn profile. We check every original post from the last 60 days, separate actual buyers from agency peers and noise, and run plain math on what following them up is worth at your numbers.</p>
 
         <form id="audit-form" class="details sheet rv sheetin audit-form" style="--d:.2s" novalidate>
-          <div class="af-row">
-            <label class="qt" for="li">Your LinkedIn profile link</label>
-            <input id="li" name="linkedin_url" class="field l" type="url" inputmode="url" autocomplete="url" spellcheck="false"
-              placeholder="linkedin.com/in/your-name" aria-describedby="li-err" required>
-            <p class="err" id="li-err" role="alert" aria-live="polite"></p>
-          </div>
+          <div class="af-split">
+            <div class="af-row">
+              <label class="qt" for="li">Your LinkedIn profile link</label>
+              <input id="li" name="linkedin_url" class="field l" type="url" inputmode="url" autocomplete="url" spellcheck="false"
+                placeholder="linkedin.com/in/your-name" aria-describedby="li-err" required>
+              <p class="err" id="li-err" role="alert" aria-live="polite"></p>
+            </div>
 
-          <div class="af-row">
-            <label class="qt" for="email">Where should we send your audit?</label>
-            <input id="email" name="email" class="field l" type="email" autocomplete="email" spellcheck="false"
-              placeholder="you@agency.com" aria-describedby="email-err" required>
-            <p class="err" id="email-err" role="alert" aria-live="polite"></p>
+            <div class="af-row">
+              <label class="qt" for="email">Where should we send your audit?</label>
+              <input id="email" name="email" class="field l" type="email" autocomplete="email" spellcheck="false"
+                placeholder="you@agency.com" aria-describedby="email-err" required>
+              <p class="err" id="email-err" role="alert" aria-live="polite"></p>
+            </div>
           </div>
 
           <div class="af-split">
@@ -80,7 +82,7 @@
 
           <p class="af-note">Leave client value and close rate blank to get your buyer-engager count only. Add both to unlock the full dollar range.</p>
 
-          <details class="af-more" id="call-details">
+          <details class="af-more" id="call-details" hidden>
             <summary id="call-summary">Optional: add your current LinkedIn numbers (for post-call audits)</summary>
             <div class="af-split">
               <div class="af-row">
@@ -112,13 +114,13 @@
 
           <p class="consent">Your audit opens live on screen and goes to your email. You'll also get Ivan's LinkedIn notes now and then, with one-click unsubscribe.</p>
           <div class="go">
-            <button class="btn big" type="submit" id="audit-go">Run my Revenue Audit <i>→</i></button>
+            <button class="btn" type="submit" id="audit-go">Run my Revenue Audit <i>→</i></button>
           </div>
           <p class="err" id="send-err" role="alert" aria-live="polite"></p>
         </form>
       </div>
 
-      <aside class="sheet rv sheetin audit-side" style="--d:.26s" aria-label="What the audit measures">
+      <aside class="sheet audit-side" aria-label="What the audit measures">
         <p class="mono">WHAT YOU GET IN 5–8 MINUTES</p>
         <h2>Zero fluff. Your real engagers and our measured rates.</h2>
         <ol class="audit-what">

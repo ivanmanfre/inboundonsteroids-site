@@ -867,7 +867,7 @@
     ctx.cited = new Set(R.PILLARS.flatMap((p) => (narrative && narrative.pillars && Array.isArray(narrative.pillars[p.id]) ? narrative.pillars[p.id] : []).flatMap((it) => (it && it.fact_ids) || [])));
     ctx.weak = weakest(scores, by);
     ctx.hot = new Set(narrative && Array.isArray(narrative.headline_fact_ids) && narrative.headline ? narrative.headline_fact_ids : (ctx.weak ? [ctx.weak] : []));
-    if (subject.name) document.title = `${subject.name}: Revenue Line Score`;
+    if (subject.name) document.title = `${subject.name}: ${data.kind === 'audit_lm' || data.kind === 'audit_call' ? 'LinkedIn Revenue Audit' : 'Revenue Line Score'}`;
     sim.scores = scores;
     sim.rows = simRows(ctx);
     sim.on = new Set([...sim.on].filter((k) => sim.rows.some((r) => r.key === k)));
