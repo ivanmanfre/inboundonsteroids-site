@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /shared/
+Disallow: /client/
+Disallow: /proposal/
+Disallow: /audit/
 
 Sitemap: https://inboundonsteroids.com/sitemap.xml
