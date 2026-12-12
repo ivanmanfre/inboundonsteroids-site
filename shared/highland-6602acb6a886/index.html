@@ -11,87 +11,53 @@
 <link rel="preload" href="../../assets/fonts/GeistV.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../site.css">
 <script>document.documentElement.className = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'rm' : 'js';</script>
-<style id="highland-2026-12-12">
-.hl-sec{padding:clamp(80px,10vw,150px) 0 0}
-.hl-hero{padding:clamp(120px,13vw,170px) 0 0}
-.hl-hero .disp{font-size:clamp(44px,6.4vw,104px);line-height:.92;max-width:11.5em}
-.hl-hero .lede{margin-top:30px}
-.hl-hero .note{margin-top:22px;max-width:40em}
-.facts{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
-.facts span{border:1px solid var(--hair);border-radius:999px;padding:8px 16px;font-size:16px;color:var(--tx);background:rgba(255,255,255,.02)}
-.facts b{font:600 13px/1 "IMMono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--redt);margin-right:10px}
-.hl-sec .disp{font-size:clamp(40px,5.4vw,84px)}
-.hl-sec .head .body{margin-top:24px}
-.parts{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
-.part{padding:clamp(26px,3vw,40px);border:1px solid var(--hair);border-radius:18px;background:rgba(255,255,255,.02);min-width:0}
-.part .mono{color:var(--redt)}
-.part h3{margin-top:14px;font:800 clamp(28px,2.6vw,38px)/1.02 "IMDisplay";letter-spacing:-.03em}
-.part p{margin-top:14px;font-size:clamp(18px,1.34vw,20px);line-height:1.55;color:var(--tx2)}
-.svc{margin-top:clamp(40px,5vw,70px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(30px,3vw,46px) clamp(20px,2.6vw,40px)}
-.svc div{border-top:2px solid var(--red);padding-top:22px;min-width:0}
-.svc h3{font-size:21px;font-weight:600;line-height:1.25;color:var(--tx)}
-.svc p{margin-top:10px;font-size:18px;line-height:1.55;color:var(--tx2)}
-.src{margin-top:clamp(36px,4vw,56px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,70px);align-items:start}
-.src-groups{display:grid;gap:34px;min-width:0}
-.src-group{min-width:0}
-.src-group .mono{color:var(--redt);display:block;margin-bottom:10px}
-.src ul{list-style:none;display:grid;gap:0}
-.src li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;padding:14px 0;border-bottom:1px solid var(--hair);font-size:clamp(17.5px,1.3vw,19.5px);line-height:1.45;color:var(--tx)}
-.src li:last-child{border-bottom:0}
-.src li::before{content:"→";color:var(--redt);font-weight:600}
-.src .sheet{padding:clamp(24px,2.6vw,34px)}
-.src .sheet .k{font:600 12.5px/1 "IMMono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#8a8e93}
-.src .sheet b{display:block;margin-top:12px;font:800 28px/1.05 "IMDisplay";letter-spacing:-.03em;color:var(--ink)}
-.src .sheet p{margin-top:12px;font-size:17.5px;line-height:1.5;color:#3d4146}
-.price{margin-top:clamp(36px,4vw,56px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,44px);align-items:start}
-.price .sheet{padding:clamp(26px,3vw,42px)}
-.ptab{width:100%;border-collapse:collapse}
-.ptab td{padding:18px 0;border-bottom:1px solid var(--line);font-size:clamp(18px,1.4vw,21px);color:var(--ink);vertical-align:baseline}
-.ptab tr:last-child td{border-bottom:0}
-.ptab td.v{text-align:right;white-space:nowrap;padding-left:16px;font:800 clamp(26px,2.4vw,36px)/1 "IMDisplay";letter-spacing:-.03em}
-.ptab td.v small{font:500 15px/1 "IMSans";letter-spacing:0;color:#6b7075;margin-left:4px}
-.ptab .tag{display:inline-block;margin-left:10px;font:600 11.5px/1 "IMMono",monospace;letter-spacing:.07em;text-transform:uppercase;color:#fff;background:var(--red);padding:6px 9px;border-radius:999px;vertical-align:3px}
-.incl{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);font-size:17px;line-height:1.5;color:#3d4146}
-.margin{padding:clamp(26px,3vw,38px);border:1px solid var(--hair);border-radius:18px;background:rgba(255,255,255,.02)}
-.margin .mono{color:var(--redt)}
-.margin .big{margin-top:16px;font:800 clamp(46px,5vw,76px)/.94 "IMDisplay";letter-spacing:-.04em;color:var(--tx)}
-.margin p{margin-top:16px;font-size:18px;line-height:1.5;color:var(--tx2)}
-.math{margin-top:clamp(36px,4vw,56px);max-width:900px;padding:clamp(26px,3vw,42px)}
-.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px 24px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.mrow:first-child{padding-top:0}
-.mrow:last-child{padding-bottom:0;border-bottom:0}
-.mrow h3{font-size:21px;line-height:1.2;color:var(--ink)}
-.mrow p{font-size:18px;line-height:1.5;color:#3d4146}
-.terms{margin-top:clamp(36px,4vw,56px);max-width:1080px}
-.term{display:grid;grid-template-columns:260px minmax(0,1fr);gap:10px 30px;padding:24px 0;border-bottom:1px solid var(--hair)}
-.term:last-child{border-bottom:0}
-.term b{font:800 clamp(24px,2vw,28px)/1.08 "IMDisplay";letter-spacing:-.03em;color:var(--tx)}
-.term p{font-size:clamp(18px,1.34vw,20px);line-height:1.55;color:var(--tx2)}
-.term p strong{color:var(--tx);font-weight:600}
-.rules{margin-top:clamp(36px,4vw,56px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,3vw,44px) clamp(20px,2.6vw,40px)}
-.rules div{border-top:1px solid var(--hair);padding-top:22px;min-width:0}
-.rules h4{font-size:20px;font-weight:600;line-height:1.25;color:var(--tx)}
-.rules p{margin-top:8px;font-size:17.5px;line-height:1.5;color:var(--tx2)}
-.steps{list-style:none;margin-top:clamp(36px,4vw,56px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,30px)}
-.steps li{border-top:1px solid var(--hair);padding-top:22px;min-width:0}
-.steps .n{font:800 clamp(34px,3vw,48px)/1 "IMDisplay";letter-spacing:-.04em;color:var(--redt)}
-.steps h3{margin-top:14px;font-size:21px;font-weight:600;line-height:1.25}
-.steps p{margin-top:8px;font-size:18px;line-height:1.5;color:var(--tx2)}
-.hl-end{padding-bottom:clamp(90px,10vw,150px)}
-@media (max-width:980px){
-  .svc,.rules{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .src,.price{grid-template-columns:minmax(0,1fr)}
+<style id="highland-short">
+#top{max-width:1100px;padding-top:clamp(98px,9vw,132px);padding-bottom:90px;--tx2:#c9c3b7;--redt:#fa805f}
+#top [id]{scroll-margin-top:96px}
+#top section{margin-top:clamp(48px,5vw,76px)}
+#top h1{font-size:clamp(40px,6.6vw,84px);line-height:.96;max-width:12em;margin:20px 0}
+#top h2{font-size:clamp(30px,4vw,48px);line-height:1.04;margin-bottom:24px}
+#top h3,.part h2{font:800 clamp(23px,2.1vw,28px)/1.12 "IMDisplay",sans-serif;letter-spacing:-.025em;text-wrap:balance}
+#top .part h2{font-size:clamp(25px,2.55vw,32px);margin:12px 0 0}
+#top .mono{color:var(--redt)}
+#top .lede{max-width:64ch;font-size:clamp(19px,1.6vw,22px)}
+.parts,.src-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.parts{margin-top:32px}
+.part,.src-box{padding:clamp(22px,2.3vw,32px);border:1px solid var(--hair);border-radius:16px;background:rgba(26,24,22,.94)}
+#top p:not(.lede){color:var(--tx2);font-size:clamp(18px,1.35vw,20px);line-height:1.5;max-width:72ch}
+#top p+p,#top h3+p,#top .part p{margin-top:12px}
+#top p strong{color:var(--tx)}
+#top .sheet{padding:clamp(22px,2.8vw,36px);--tx2:#424548;--tx:var(--ink)}
+#top .sheet p{max-width:none}
+.src-split+.sheet{margin-top:20px}
+#top table{width:100%;border-collapse:collapse;font-size:clamp(17px,1.4vw,20px)}
+#top td,#top th{padding:14px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:500;vertical-align:baseline}
+#top td.price{font:800 clamp(22px,2.2vw,29px)/1.1 "IMDisplay",sans-serif;text-align:right;white-space:nowrap;letter-spacing:-.025em;padding-left:8px}
+.pill{display:inline-block;margin-left:10px;font:500 13px/1.3 "IMSans",sans-serif;color:white;background:var(--red);padding:4px 10px;border-radius:20px;vertical-align:middle}
+#top .incl{margin-top:18px;font-size:17px}
+#top .example{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
+#top details p{padding-bottom:18px;margin-top:0}
+#top .swipe::before{left:0;right:0}
+#top summary{font-size:clamp(18px,1.7vw,22px);padding:20px 9px 20px 0}
+#top summary:focus-visible{outline:2px solid var(--redt);outline-offset:3px}
+#top .mono+h2{margin-top:12px}
+@media(max-width:700px){
+ .parts,.src-split{grid-template-columns:1fr;gap:14px}
+ .nav .mark .for{display:none}
+ .pill{display:block;width:fit-content;margin:6px 0 0;font-size:12px}
+ #top .sheet{padding:18px}
+ #top .part{padding:18px}
+ #top .mono{font-size:12px}
+ #top h1{margin:12px 0 16px}
+ .parts{margin-top:20px}
+ #top td.price{font-size:clamp(17px,5vw,22px)}
+ #top th{font-size:16px}
 }
-@media (max-width:680px){
-  .parts,.svc,.rules,.steps{grid-template-columns:minmax(0,1fr)}
-  .term,.mrow{grid-template-columns:minmax(0,1fr)}
-  .ptab .tag{display:block;width:fit-content;margin:6px 0 0}
-  .price .sheet{padding:18px}
-  .ptab td.v{padding-left:6px;font-size:clamp(20px,5.6vw,26px)}
-  .ptab td.v small{font-size:13px}
-  .margin .big{font-size:clamp(36px,10vw,46px)}
-  .nav nav{display:none}
-  .nav .mark .for{display:none}
+@media print{
+ .nav,.room,.grain,#thread,summary i{display:none}
+ #top{padding:0}
+ #top details::details-content{content-visibility:visible}
+ #top .sheet,.part,.src-box,details{break-inside:avoid}
 }
 </style>
 </head>
@@ -101,11 +67,11 @@
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="mark" href="#top" aria-label="InboundOnSteroids">inbound<b>on</b>steroids <span class="for">for Highland</span></a>
-    <nav>
-      <a class="t" href="#service">The service</a>
+    <nav aria-label="Proposal">
       <a class="t" href="#prices">Partner prices</a>
-      <a class="t" href="#account">Don's account</a>
-      <a class="t" href="#rules">Ground rules</a>
+      <a class="t" href="#sources">Finding buyers</a>
+      <a class="t" href="#service">The service</a>
+      <a class="t" href="#rules">Terms</a>
     </nav>
   </div>
 </header>
@@ -113,192 +79,102 @@
 <svg id="thread" aria-hidden="true"><path class="glow" id="tg"/><path id="tl"/><g id="th"><circle r="16" fill="url(#hg)"/><circle r="4.5" fill="#F06A45"/></g>
   <defs><radialGradient id="hg"><stop offset="0" stop-color="#E5502F" stop-opacity=".75"/><stop offset="1" stop-color="#E5502F" stop-opacity="0"/></radialGradient></defs></svg>
 
-<main id="top">
+<main class="wrap" id="top">
+<header class="hl-hero">
+<span class="mono">Highland · Proposal for Don Morrow</span>
+<h1 class="disp on">LinkedIn outreach for security <span class="swipe">integrators</span></h1>
+<p class="lede">I’d start with your LinkedIn account. When an integrator asks how it works, you can show them how we booked that meeting.</p>
+<div class="parts">
+<div class="part">
+<span class="mono">Highland resells outreach</span>
+<h2>From $2,500 per month</h2>
+<p>You set the price. I run delivery under Highland’s name for a fixed fee per client, with no commission on outreach sales.</p>
+</div>
+<div class="part" id="account">
+<span class="mono">Your LinkedIn account</span>
+<h2>$1,000 a month</h2>
+<p>I handle outreach, replies and content with your team. If one of our leads buys another Highland service, I’m proposing 20% of what you collect.</p>
+</div>
+</div>
+</header>
+<i class="tp" aria-hidden="true" data-x=".015"></i>
 
-<section class="hl-hero">
-  <div class="wrap">
-    <span class="mono" data-in>For Highland Tech · December 2026</span>
-    <div class="seam"><h1 class="disp">LinkedIn outreach for <span class="swipe">security integrators.</span></h1></div>
-    <p class="lede" data-in style="--d:.2s">Highland sells the service under its own name and handles billing. I work directly with each integrator as Highland’s outreach specialist.</p>
-    <div class="facts" data-in style="--d:.3s">
-      <span><b>Target launch</b>February 2027</span>
-      <span><b>Buyer</b>Security integrators</span>
-      <span><b>Channel</b>LinkedIn</span>
-    </div>
-    <p class="note" data-in style="--d:.35s">Prepared by Ivan Manfredi for Don Morrow, after our call on 7 December.</p>
-    <i class="tp" data-x=".02" data-mx=".025" style="margin-top:40px"></i>
-  </div>
-</section>
-
-<section class="hl-sec">
-  <div class="wrap">
-    <span class="mono" data-in>The deal</span>
-    <div class="seam"><h2 class="disp">How the two parts <span class="swipe">fit together.</span></h2></div>
-    <div class="parts">
-      <div class="part" data-in>
-        <span class="mono">Part A</span>
-        <h3>Highland sells it</h3>
-        <p>Outreach becomes one of Highland's ready-made offers. Integrators buy it from Highland. I set it up and run delivery under a Highland email, and Highland pays me a fixed monthly partner price per client.</p>
-      </div>
-      <div class="part" data-in style="--d:.08s">
-        <span class="mono">Part B</span>
-        <h3>I run Don's own account</h3>
-        <p>I’d start with Don’s LinkedIn account and sell the outreach service first. When an integrator asks how it works, Don can walk them through how we booked that very meeting.</p>
-      </div>
-    </div>
-    <i class="tp" data-x=".97" data-mx=".96" style="margin-top:30px"></i>
-  </div>
-</section>
-
-<section class="hl-sec" id="service">
-  <div class="wrap">
-    <div class="head">
-      <span class="mono" data-in>The service</span>
-      <div class="seam"><h2 class="disp">What each <span class="swipe">client gets.</span></h2></div>
-      <p class="body" data-in>We agree on who to reach and how the client wants to sound. I run the day-to-day work and the client takes the calls.</p>
-    </div>
-    <div class="svc">
-      <div data-in><h3>Leads that already show interest</h3><p>I look for recent comments on relevant posts and discussions around industry events. I check the person’s role, company and location against the client’s criteria before reaching out.</p></div>
-      <div data-in style="--d:.06s"><h3>Outreach from real accounts</h3><p>We use the owner’s or a salesperson’s LinkedIn account. I send a connection request and follow up with a short message when they accept.</p></div>
-      <div data-in style="--d:.12s"><h3>A sales asset for every prospect</h3><p>I offer something useful before asking for a call. For Highland, I’d put together a LinkedIn plan for each integrator. For an integrator, we’d build a resource around a decision their buyer needs to make.</p></div>
-      <div data-in><h3>Replies handled</h3><p>AI drafts every reply in the client's voice. Every reply is reviewed and approved by a human before it goes out. Booked calls land straight on the client's calendar.</p></div>
-      <div data-in style="--d:.06s"><h3>Content that keeps the profile alive</h3><p>A few posts a week, written from the client's real projects and calls and shaped by what performs in their market. A prospect who clicks through sees an active company with real work behind it.</p></div>
-      <div data-in style="--d:.12s"><h3>A weekly update</h3><p>Highland’s report covers invitations, acceptances and replies. It shows which meetings took place and what we changed that week.</p></div>
-    </div>
-    <i class="tp" data-x=".03" data-mx=".03" style="margin-top:30px"></i>
-  </div>
-</section>
-
-<section class="hl-sec" id="sources">
-  <div class="wrap">
-    <div class="head">
-      <span class="mono" data-in>The approach</span>
-      <div class="seam"><h2 class="disp">Where the leads <span class="swipe">come from.</span></h2></div>
-      <p class="body" data-in>Highland wants to reach integrators. Each integrator has its own buyers and service area. Every week we check which sources led to qualified meetings for each account.</p>
-    </div>
-    <div class="src">
-      <div class="src-groups" data-in>
-        <div class="src-group">
-          <span class="mono">Part A · For integrator clients (finding their end-user buyers)</span>
-          <ul>
-            <li>Corporate and physical security directors, facility managers, commercial property managers, and ops leaders in each client's target verticals (CRE, healthcare, logistics, campuses, data centers)</li>
-            <li>People engaging with posts on physical security, access control, surveillance, compliance, and facility operations</li>
-            <li>Posts and discussions around buyer-heavy events like ASIS / GSX and vertical trade shows</li>
-            <li>People reacting to the client's own posts, profile viewers, and the client's own warm lists</li>
-          </ul>
-        </div>
-        <div class="src-group">
-          <span class="mono">Part B · For Highland's account (finding security integrators)</span>
-          <ul>
-            <li>Integrator owners, VPs of sales, and executives engaging with security trade media (SIA, SDM, Security Business) and manufacturer pages</li>
-            <li>Posts, speakers, and public exhibitor lists around ISC West, GSX, and industry events</li>
-            <li>Don’s past contacts, podcast guests and event invitees, for Highland’s account only</li>
-          </ul>
-        </div>
-      </div>
-      <div class="sheet" data-in="sheet" style="--d:.2s">
-        <span class="k">Campaign example</span>
-        <b>An office portfolio changes hands</b>
-        <p>Say an integrator works with office buildings. A property manager in their area posts about taking over three buildings, each with its own security maintenance contract.</p>
-        <p>I’d offer a one-page comparison of the contracts, with space for renewal dates, monthly costs and who handles service calls. The integrator could also publish a post on what to ask vendors before a renewal.</p>
-        <p>If the manager has a renewal coming up, I’d ask whether they want to compare options with the integrator. The sales team takes it from there.</p>
-      </div>
-    </div>
-    <i class="tp" data-x=".97" data-mx=".96" style="margin-top:30px"></i>
-  </div>
-</section>
-
-<section class="hl-sec" id="prices">
-  <div class="wrap">
-    <div class="head">
-      <span class="mono" data-in>Partner prices</span>
-      <div class="seam"><h2 class="disp">What Highland <span class="swipe">pays me.</span></h2></div>
-      <p class="body" data-in>Highland sets the price for each client. My monthly fees for one and two accounts match my standard rates. The partner discount starts at three accounts.</p>
-    </div>
-    <div class="price">
-      <div class="sheet" data-in="sheet">
-        <table class="ptab">
+<section id="prices">
+<h2 class="disp">What Highland pays per client</h2>
+<div class="sheet">
+<div class="table-scroll">
+        <table aria-label="Monthly partner prices per integrator">
           <tbody>
-            <tr><td>1 LinkedIn account</td><td class="v">$2,500<small>/mo</small></td></tr>
-            <tr><td>2 accounts <span class="tag">Recommended</span></td><td class="v">$4,000<small>/mo</small></td></tr>
-            <tr><td>3 accounts</td><td class="v">$5,000<small>/mo</small></td></tr>
-            <tr><td>Each extra account</td><td class="v">+$1,000<small>/mo</small></td></tr>
+            <tr><th scope="row">1 LinkedIn account</th><td class="price">$2,500 / mo</td></tr>
+            <tr><th scope="row">2 accounts <span class="pill">Recommended</span></th><td class="price">$4,000 / mo</td></tr>
+            <tr><th scope="row">3 accounts</th><td class="price">$5,000 / mo</td></tr>
+            <tr><th scope="row">Each extra account</th><td class="price">+ $1,000 / mo</td></tr>
           </tbody>
         </table>
-        <p class="incl">Every package includes setup, lead finding, outreach, custom sales assets, replies, content, and the weekly update. No setup fee.</p>
       </div>
-      <div class="margin" data-in style="--d:.15s">
-        <span class="mono">Two-account example</span>
-        <div class="big">$4,000/mo</div>
-        <p>If Highland charges $8,000 a month for two accounts and pays me $4,000, Highland keeps $4,000 per month before its own costs.</p>
-      </div>
-    </div>
-    <i class="tp" data-x=".03" data-mx=".03" style="margin-top:30px"></i>
-  </div>
+<p class="incl">Setup is included. The three-month minimum applies to each integrator and to your own account. I bill monthly in advance.</p>
+<p class="example">If you charge $8,000 a month for two accounts and pay me $4,000, Highland keeps <strong>$4,000 a month</strong> before its own costs.</p>
+</div>
 </section>
+<i class="tp" aria-hidden="true" data-x=".022"></i>
 
-<section class="hl-sec">
-  <div class="wrap">
-    <div class="head">
-      <span class="mono" data-in>The first 90 days</span>
-      <div class="seam"><h2 class="disp">What we <span class="swipe">measure.</span></h2></div>
-      <p class="body" data-in>With two accounts, we could aim for 5 to 8 qualified meetings a month in total. That’s a working estimate. We’ll check how many buyers we can reach in the integrator’s area before setting a target.</p>
-    </div>
-    <div class="sheet math" data-in="sheet">
-      <div class="mrow"><h3>Qualified meetings held</h3><p>A buyer in the agreed market takes the call and confirms a need the integrator can help with. We track bookings and no-shows separately.</p></div>
-      <div class="mrow"><h3>Open opportunities</h3><p>We count a project in the pipeline once the sales team confirms the scope and agrees on a next step with the buyer, such as a site visit. The team estimates the project value.</p></div>
-      <div class="mrow"><h3>Closed business</h3><p>The integrator reports what it won and the actual deal value. At 90 days we review meetings and open projects together, then follow up on deals still in progress.</p></div>
-    </div>
-    <i class="tp" data-x=".97" data-mx=".96" style="margin-top:30px"></i>
-  </div>
+<section id="sources">
+<h2 class="disp">How I’d find buyers</h2>
+<div class="src-split">
+<div class="src-box">
+<h3>For Highland</h3>
+<p>Before launch, I’d check how many integrator owners and sales directors we can reach through industry events and LinkedIn discussions. I’d start with people who recently asked how to win commercial accounts.</p>
+<p>I’d use your podcast guests, event contacts and existing network only for Highland.</p>
+</div>
+<div class="src-box">
+<h3>For each integrator</h3>
+<p>During onboarding, we choose a service and define the territory and buyer. I research the events and online discussions where those buyers are active.</p>
+<p>A hospital facilities director and an office property manager may follow different publications and attend different events.</p>
+</div>
+</div>
+<div class="sheet">
+<h3>Example · A property manager takes over three offices</h3>
+<p>If the manager posts about the handover, I’d offer a worksheet to compare maintenance costs and renewal dates across the buildings. The integrator could share a post on what to ask vendors before renewing.</p>
+<p>If a contract is coming up for renewal, I’d ask whether the manager wants to discuss options with the integrator.</p>
+</div>
 </section>
+<i class="tp" aria-hidden="true" data-x=".015"></i>
 
-<section class="hl-sec" id="account">
-  <div class="wrap">
-    <div class="head">
-      <span class="mono" data-in>Part B</span>
-      <div class="seam"><h2 class="disp">Running <span class="swipe">Don's account.</span></h2></div>
-    </div>
-    <div class="terms">
-      <div class="term" data-in><b>Monthly base</b><p><strong>$1,000 a month</strong> for Don's account (3-month minimum). Covers lead finding, outreach, replies, and content day to day. A second Highland team account can be added later at +$1,000/mo.</p></div>
-      <div class="term" data-in><b>Content coordination</b><p>We coordinate posting with Highland's existing content workflow so we build on what's already working without doubling up.</p></div>
-      <div class="term" data-in><b>Client buys outreach</b><p>I'm paid my <strong>partner price</strong> for that client, the same as the table above. Nothing extra on top.</p></div>
-      <div class="term" data-in><b>Other Highland sales</b><p>For other Highland services sold to a lead we bring in, Highland pays me <strong>20% of the revenue it collects</strong>. For a one-off project, that applies to each payment as it comes in. For recurring work, it applies to payments collected during the first 12 months of service.</p></div>
-      <div class="term" data-in><b>What counts</b><p>Before launch, we exclude current clients and active deals. We keep a shared list of leads our outreach brings in. A deal counts if it closes within 6 months of the latest booked meeting or outreach contact. If we stop running Don’s account, that window ends no later than 6 months after we stop. Highland updates the list monthly and pays commission within 14 days of each payment it receives.</p></div>
-      <div class="term" data-in><b>April event</b><p>Highland handles the event invitations separately. Don pauses other automated messages while I run his account. If he needs the account for invitations, we agree on dates and pause my outreach.</p></div>
-    </div>
-    <i class="tp" data-x=".03" data-mx=".03" style="margin-top:30px"></i>
-  </div>
+<section id="service">
+<h2 class="disp">What I handle each week</h2>
+<p>I find buyers and send messages from the owner’s or a salesperson’s LinkedIn account. Before asking for a call, I offer something useful. For Highland, I’d send each integrator a LinkedIn plan with sample buyers and post ideas.</p>
+<p>I review each AI-drafted reply before sending and book calls on the client’s calendar. I write a few posts a week based on real client work.</p>
+<p>Highland’s weekly report covers invitations, acceptances, replies and meetings held. We’ll see which sources led to qualified calls.</p>
 </section>
+<i class="tp" aria-hidden="true" data-x=".022"></i>
 
-<section class="hl-sec" id="rules">
-  <div class="wrap">
-    <span class="mono" data-in>Ground rules</span>
-    <div class="seam"><h2 class="disp">How we work <span class="swipe">together.</span></h2></div>
-    <div class="rules">
-      <div data-in><h4>Working with the client</h4><p>Don handles sales, billing and the client relationship. I join onboarding and work directly with the client by email or Slack under Highland’s name.</p></div>
-      <div data-in style="--d:.05s"><h4>Highland's name on everything</h4><p>A Highland email for me, forms on Highland's site, and Highland's brand on every report.</p></div>
-      <div data-in style="--d:.1s"><h4>3-month minimum, billed upfront</h4><p>Per client, billed upfront monthly. After month 3, month-to-month with 30 days' notice.</p></div>
-      <div data-in><h4>Paid every month</h4><p>Highland pays me for every active client, whether or not that client has paid Highland yet.</p></div>
-      <div data-in style="--d:.05s"><h4>Each other's clients stay off limits</h4><p>Neither of us works directly with the other's clients outside this deal.</p></div>
-      <div data-in style="--d:.1s"><h4>The system stays with me</h4><p>Highland gets every result, report, and booked meeting. The workflows stay on my side. We start with 2 to 3 clients so each one gets full attention.</p></div>
-    </div>
-    <i class="tp" data-x=".97" data-mx=".96" style="margin-top:30px"></i>
-  </div>
+<section id="results">
+<h2 class="disp">The first 90 days for an integrator</h2>
+<p>Across two accounts, <strong>5 to 8 qualified meetings a month</strong> is a working estimate. We’ll check how many buyers we can reach in the client’s territory before setting a target.</p>
+<p>A qualified meeting counts when a buyer who fits the agreed criteria attends and confirms a need. We add a project to the pipeline once the sales team confirms the scope and agrees on a next step with the buyer. We track the team’s estimate and any closed revenue separately.</p>
 </section>
+<i class="tp" aria-hidden="true" data-x=".015"></i>
 
-<section class="hl-sec hl-end">
-  <div class="wrap">
-    <span class="mono" data-in>Timeline</span>
-    <div class="seam"><h2 class="disp">From here to <span class="swipe">February.</span></h2></div>
-    <ol class="steps" data-in>
-      <li><span class="n">Dec</span><h3>Review the offer</h3><p>We compare notes on the partnership and what Highland wants to offer integrators.</p></li>
-      <li><span class="n">Jan</span><h3>Agree on terms</h3><p>When Don’s available, we can settle pricing and agree on what counts as a qualified meeting.</p></li>
-      <li><span class="n">Feb</span><h3>Target launch</h3><p>If the timing works for Don, we’ll start with his account and bring on the first integrator when they sign.</p></li>
-    </ol>
-  </div>
+<section id="rules">
+<h2 class="disp">Working together</h2>
+<div>
+<details><summary>Which deals earn the 20% commission?<i aria-hidden="true"></i></summary>
+<p>We exclude existing clients and active deals, then keep a shared list of leads our outreach brings in. On other Highland services, the commission is 20% of each payment you receive. For recurring services, this covers the first 12 months of service.</p>
+<p>Deals qualify if they close within six months of the latest booked meeting or outreach contact. That window ends at most six months after we stop running your account. Highland updates the list monthly and pays within 14 days of collecting each payment.</p></details>
+<details><summary>Who handles clients and billing?<i aria-hidden="true"></i></summary>
+<p>You own the client relationship. I join onboarding and work directly with clients by Slack or Highland email. We use Highland’s forms and branding. We’d start with two or three clients.</p>
+<p>Highland pays the monthly fee for each active client even if their payment is late. After month three, the arrangement runs month to month with 30 days’ notice. Neither of us works directly with the other’s clients outside this partnership. You receive all reports, results and booked meetings. I keep the workflows.</p></details>
+<details><summary>What about a second Highland account or the April event?<i aria-hidden="true"></i></summary>
+<p>A second Highland account costs an additional $1,000 a month. Your team handles event invitations separately. You pause other automated messages on your account while I run outreach. We can pause my outreach on agreed dates for invitations.</p></details>
+</div>
 </section>
+<i class="tp" aria-hidden="true" data-x=".022"></i>
 
+<section id="next">
+<span class="mono">Target launch · February 2027</span>
+<h2 class="disp">Next steps</h2>
+<p>Send me your rough offer when you have it. We can check the numbers together and settle the terms in January if you’re available. If February works, we’ll start with your account and onboard the first integrator when they sign.</p>
+</section>
 </main>
 
 <footer>
