@@ -37,6 +37,7 @@
     const v = k && PORTRAITS[k]; if (!v) return;
     const cut = document.querySelector(sel + ' [data-cut]'), img = cut.querySelector('img');
     img.src = `assets/img/${v.src}-1100.webp`; img.srcset = `assets/img/${v.src}-640.webp 640w, assets/img/${v.src}-1100.webp 1100w`;
+    cut.removeAttribute("data-desk");
     Object.assign(cut.dataset, { ratio: v.ratio, headx: v.headx, headw: v.headw });
   });
 
@@ -71,7 +72,11 @@
       const lastRight = o.x + last.offsetWidth;
       let left = lastRight - fs * (mobile() ? .12 : -.02) - hx * w;
       left = clamp(left, camW * .25, camW - w * (mobile() ? .8 : .62));
-      const top = baseline - capH * .28;
+      // Leave room for the headline and copy beside the seated portrait.
+      const desk = sec.classList.contains('hero') && cut.hasAttribute('data-desk');
+      if (desk && !mobile()) left = Math.max(388, left + w * .22);
+      else if (desk && innerWidth >= 560) left += w * .18;
+      const top = baseline - capH * .28 - (desk ? w * .075 : 0);
       const hBottom = offs(h, cam).y + h.offsetHeight;
       // how much of him shows below the type
       let showBelow;
@@ -80,7 +85,7 @@
         copy.style.maxWidth = '';
         if (mobile()) { showBelow = Math.max(w * ratio * .55, w * hw * 2.2); copy.style.marginTop = Math.max(0, top + showBelow - hBottom - 30) + 'px'; }
         else {
-          copy.style.maxWidth = clamp(left - 40, 420, 640) + 'px';
+          copy.style.maxWidth = clamp(left - 10, 368, 640) + 'px';
           const stageBottom = cam.offsetHeight + copy.offsetHeight + 40;
           showBelow = stageBottom - top;
         }
@@ -270,4 +275,31 @@
   const hrs = $('#hrs');
   if (hrs) hrs.addEventListener('input', () => { $('#hrsO').textContent = hrs.value; $('#hrsT').textContent = hrs.value * 4; });
 
+
+  // Both panels follow the same client. Keep the chosen button in view as their heights change.
+  const sheet = $('#printbox');
+  if (sheet) {
+    $$('.proofTab').forEach(button => button.addEventListener('click', () => {
+      const start = button.getBoundingClientRect().top;
+      $$('.proofTab').forEach(tab => tab.setAttribute('aria-pressed', tab.dataset.show === button.dataset.show));
+      $$('.proofCard').forEach(card => { card.hidden = card.dataset.case !== button.dataset.show; });
+      window.scrollBy({top: button.getBoundingClientRect().top - start, behavior: 'instant'});
+      buildThread();
+    }));
+    $$('[data-open]').forEach(button => button.addEventListener('click', () => {
+      const image = $('img', sheet);
+      image.src = button.dataset.open;
+      image.alt = button.getAttribute('aria-label');
+      sheet.showModal();
+      sheet.scrollTop = 0;
+    }));
+    sheet.addEventListener('click', event => { if (event.target === sheet) sheet.close(); });
+    const conversations = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('play');
+        conversations.unobserve(entry.target);
+      }
+    }), {threshold: .28});
+    $$('.convo').forEach(card => conversations.observe(card));
+  }
 })();
