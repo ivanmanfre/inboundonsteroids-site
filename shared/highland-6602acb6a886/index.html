@@ -1,191 +1,443 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" id="top">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0F0E0D">
+<meta name="theme-color" content="#141311">
 <meta name="robots" content="noindex,nofollow">
 <title>Highland Outreach Partnership</title>
 <meta name="description" content="How Highland Tech and Inbound on Steroids would sell and run LinkedIn outreach for security integrators.">
 <link rel="preload" href="../../assets/fonts/Brico.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/GeistV.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../site.css">
-<script>document.documentElement.className = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'rm' : 'js';</script>
-<style id="highland-short">
-#top{max-width:1100px;padding-top:clamp(98px,9vw,132px);padding-bottom:90px;--tx2:#c9c3b7;--redt:#fa805f}
-#top [id]{scroll-margin-top:96px}
-#top section{margin-top:clamp(48px,5vw,76px)}
-#top h1{font-size:clamp(40px,6.6vw,84px);line-height:.96;max-width:12em;margin:20px 0}
-#top h2{font-size:clamp(30px,4vw,48px);line-height:1.04;margin-bottom:24px}
-#top h3,.part h2{font:800 clamp(23px,2.1vw,28px)/1.12 "IMDisplay",sans-serif;letter-spacing:-.025em;text-wrap:balance}
-#top .part h2{font-size:clamp(25px,2.55vw,32px);margin:12px 0 0}
-#top .mono{color:var(--redt)}
-#top .lede{max-width:64ch;font-size:clamp(19px,1.6vw,22px)}
-.parts,.src-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.parts{margin-top:32px}
-.part,.src-box{padding:clamp(22px,2.3vw,32px);border:1px solid var(--hair);border-radius:16px;background:rgba(26,24,22,.94)}
-#top p:not(.lede){color:var(--tx2);font-size:clamp(18px,1.35vw,20px);line-height:1.5;max-width:72ch}
-#top p+p,#top h3+p,#top .part p{margin-top:12px}
-#top p strong{color:var(--tx)}
-#top .sheet{padding:clamp(22px,2.8vw,36px);--tx2:#424548;--tx:var(--ink)}
-#top .sheet p{max-width:none}
-.src-split+.sheet{margin-top:20px}
-#top table{width:100%;border-collapse:collapse;font-size:clamp(17px,1.4vw,20px)}
-#top td,#top th{padding:14px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:500;vertical-align:baseline}
-#top td.price{font:800 clamp(22px,2.2vw,29px)/1.1 "IMDisplay",sans-serif;text-align:right;white-space:nowrap;letter-spacing:-.025em;padding-left:8px}
-.pill{display:inline-block;margin-left:10px;font:500 13px/1.3 "IMSans",sans-serif;color:white;background:var(--red);padding:4px 10px;border-radius:20px;vertical-align:middle}
-#top .incl{margin-top:18px;font-size:17px}
-#top .example{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
-#top details p{padding-bottom:18px;margin-top:0}
-#top .swipe::before{left:0;right:0}
-#top summary{font-size:clamp(18px,1.7vw,22px);padding:20px 9px 20px 0}
-#top summary:focus-visible{outline:2px solid var(--redt);outline-offset:3px}
-#top .mono+h2{margin-top:12px}
-@media(max-width:700px){
- .parts,.src-split{grid-template-columns:1fr;gap:14px}
- .nav .mark .for{display:none}
- .pill{display:block;width:fit-content;margin:6px 0 0;font-size:12px}
- #top .sheet{padding:18px}
- #top .part{padding:18px}
- #top .mono{font-size:12px}
- #top h1{margin:12px 0 16px}
- .parts{margin-top:20px}
- #top td.price{font-size:clamp(17px,5vw,22px)}
- #top th{font-size:16px}
+<style>
+@font-face{font-family:Brico;src:url(../../assets/fonts/Brico.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Geist;src:url(../../assets/fonts/GeistV.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  color-scheme:dark;
+  --bg:#141311;--paper:#f9f7f1;--ink:#221f1c;--text:#f7f4ed;--muted:#c5c1b9;
+  --hair:#ffffff24;--line:#271b121e;--accent:#ff845e;--brick:#b53717;
+  --display:Brico,Geist,sans-serif;
 }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:430 16px/1.53 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{color:inherit;font:inherit}
+button,summary{cursor:pointer}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+::selection{background:#ffbb9c;color:var(--ink)}
+.wrap{width:min(1024px,100% - 88px);margin-inline:auto}
+header{position:sticky;top:0;z-index:5;background:#141311f7;border-bottom:1px solid var(--hair);backdrop-filter:blur(14px)}
+header .wrap,.brand,nav,footer .wrap,.print{display:flex;align-items:center}
+header .wrap{height:60px;justify-content:space-between}
+.brand{font:800 21px/1 var(--display);letter-spacing:-.045em}
+.brand b{color:#f06a43}
+.brand span{margin-left:17px;padding-left:17px;border-left:1px solid #ffffff3d;font:520 14px/1.25 Geist;letter-spacing:-.015em;color:var(--muted)}
+nav{gap:26px;font-size:14px;color:var(--muted)}
+nav a:hover,nav a[aria-current]{color:var(--accent)}
+.print{gap:7px;background:transparent;border:1px solid #ffffff36;border-radius:8px;padding:6px 12px;color:var(--text)}
+.print:hover{background:#ffffff0d}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.print .icon{width:16px;height:16px}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.1;letter-spacing:-.025em}
+h1{font-size:clamp(38px,4.2vw,52px);line-height:1.01;margin:16px 0;letter-spacing:-.023em}
+h2{font-size:30px;margin-bottom:22px}
+h3{font-size:21px}
+small,.small{font-size:14px;line-height:1.45}
+strong{font-weight:630}
+.intro{display:grid;grid-template-columns:55fr 45fr;align-items:center;padding:20px 0 22px;position:relative}
+.intro:before{content:"";position:absolute;inset:0 0 -18% 32%;background:radial-gradient(closest-side,#af4e2026,transparent);pointer-events:none}
+.intro-copy{position:relative;z-index:1}
+.intro p{max-width:51ch;color:#dbd6cd;font-size:17px}
+.byline{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px}
+.byline::before{content:"";display:block;width:26px;height:2px;background:var(--accent)}
+.campus{width:100%;height:auto;display:block;position:relative}
+#prices{position:relative;background:var(--paper);color:var(--ink);border-radius:16px;color-scheme:light;box-shadow:0 10px 26px #0001}
+.columns{display:grid;grid-template-columns:1fr 1fr}
+.fees{padding:24px 0}
+.fees article{padding:0 32px}
+.fees article+article{border-left:1px solid var(--line)}
+.fees h2{display:flex;gap:10px;align-items:center;font-size:23px;margin:0 0 10px}
+.fees .icon{color:var(--brick)}
+.fees p{color:#534f48;font-size:15.5px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:550}
+td,th{vertical-align:baseline}
+.rates{margin-top:12px;font-size:15px}
+.rates tr+tr{border-top:1px solid var(--line)}
+.rates td,.rates th{padding:7px 0}
+.rates td{text-align:right;font-size:16px;font-weight:675;white-space:nowrap;letter-spacing:-.015em}
+.rates td span{font-size:13px;font-weight:480;color:#635f55}
+.rec{font-size:12px;color:#913115;font-weight:620;line-height:1.4;background:#f6e5d9;display:inline-block;border-radius:5px;margin-left:8px;padding:2px 6px;vertical-align:1px}
+.ownrate{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.ownrate strong{display:block;font:800 24px/1.15 var(--display);letter-spacing:-.02em;margin-bottom:4px}
+.ownrate span{font:515 15px/1.3 Geist;letter-spacing:0}
+.math{background:#eeeae2;display:grid;align-items:center;grid-template-columns:1fr auto auto auto auto auto;gap:26px;padding:15px 32px;border-block:1px solid var(--line)}
+.math h3{font-size:18px;margin-bottom:3px}
+.math small,.math label:not(.edit){display:block;color:#575249;font-size:13px;line-height:1.4}
+.math .calc{display:grid;gap:4px;align-content:center}
+.math output,.math .cost,.edit{font-size:21px;font-weight:680;line-height:1.35;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.edit{cursor:text;display:flex;align-items:center;padding:2px 8px;gap:1px;border-radius:7px;background:#fffdf9;border:1px solid #c7c0b3;line-height:1.3}
+.edit:focus-within{outline:2px solid var(--brick);outline-offset:2px}
+.edit input{width:6.7ch;min-width:0;background:none;border:0;outline:0;letter-spacing:inherit}
+.edit .icon{pointer-events:none;width:14px;height:14px;color:#726657}
+.math output{color:var(--brick)}
+.math .op{font-size:21px;color:#726b60;margin-top:20px}
+.billing{padding:13px 32px;font-size:14px;color:#514c45}
+.block{padding-top:48px}
+.compare{table-layout:fixed;text-align:left}
+.compare tr{border-bottom:1px solid var(--hair)}
+.compare :is(th,td){padding:13px 26px 13px 0;vertical-align:top}
+.compare tr>:last-child{padding-left:12px;padding-right:0}
+.compare thead th{padding-top:0;font:800 20px/1.2 var(--display);letter-spacing:-.02em;color:var(--text)}
+.compare th:first-child{width:16%;font-size:14px;color:var(--accent)}
+.compare td{color:#ddd9d2;font-size:15.5px}
+.example{display:grid;grid-template-columns:1fr 2.4fr;align-items:center;gap:30px;padding:23px 26px;margin-top:24px;border-radius:12px;background:#23211e;border-left:3px solid #e66c46}
+.example small{display:block;color:var(--accent);margin-bottom:6px;font-weight:560}
+.example p,.work dd,details p,.next p{color:var(--muted)}
+.work{gap:64px}
+#service,#results{scroll-margin-top:20px}
+.work h2{font-size:27px;margin-bottom:18px}
+.work dl{display:grid;gap:15px}
+.work dl>div{padding-left:34px;position:relative}
+.work dt{font-weight:620;margin-bottom:2px}
+.work .icon{position:absolute;left:0;top:2px;color:var(--accent)}
+.work dd{font-size:15.5px}
+.estimate{display:flex;align-items:center;gap:15px;margin-bottom:17px}
+.estimate b{font:800 31px/1.1 var(--display);letter-spacing:-.03em;white-space:nowrap;color:var(--accent)}
+.estimate span{font-size:15px;line-height:1.36;max-width:27ch}
+summary{list-style:none;padding:17px 0;display:flex;align-items:center;justify-content:space-between;gap:18px;font-size:17px;font-weight:560}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:400 23px/1 Geist;color:var(--accent);flex:none}
+details[open] summary:after{content:"−"}
+details{border-top:1px solid var(--hair)}
+details:last-child{border-bottom:1px solid var(--hair)}
+details p{max-width:75ch;font-size:15.5px;margin-bottom:10px}
+details p:last-child{margin-bottom:22px}
+details strong{color:var(--text)}
+.next{display:flex;gap:38px;align-items:center;padding:40px 0 44px}
+.next h2{font-size:24px;margin:0;flex:none}
+.next h2 small{display:block;font:520 14px/1.3 Geist;letter-spacing:0;color:var(--accent);margin-bottom:5px}
+.next p{max-width:65ch}
+footer{border-top:1px solid var(--hair)}
+footer .wrap{justify-content:space-between;padding-block:22px;font-size:14px;color:var(--muted)}
+footer a:hover{color:var(--accent)}
+@media screen and (max-width:940px){
+  .wrap{width:calc(100% - 56px)}
+  .fees article{padding:0 22px}
+  .math{padding:18px 22px;gap:15px}
+  .billing{padding-inline:22px}
+  .work{gap:32px}
+  .brand span{display:none}
+  .intro p{font-size:16px}
+  .rec{font-size:11px}
+}
+@media screen and (max-width:760px){
+  .wrap{width:calc(100% - 36px)}
+  nav a{display:none}
+  header .wrap{height:52px}
+  .print{padding:5px 9px;font-size:13px}
+  .intro{padding:28px 0;display:block}
+  .intro-copy{max-width:75%}
+  .campus{position:absolute;right:0;top:18px;width:36%}
+  h1{font-size:clamp(32px,5.3vw,39px);max-width:15ch;margin:12px 0}
+  h2{font-size:25px;margin-bottom:16px}
+  .columns{grid-template-columns:1fr}
+  .fees{padding:20px}
+  .fees article{padding:0}
+  .fees h2{font-size:21px}
+  .fees article+article{border-left:0;border-top:1px solid var(--line);margin-top:14px;padding-top:20px}
+  .ownrate{display:grid;grid-template-columns:minmax(90px,25%) 1fr;gap:10px;margin-top:12px;padding-top:12px}
+  .ownrate span{display:block;font-size:13px;margin-top:4px}
+  .ownrate strong{font-size:21px}
+  .math{grid-template-columns:1fr auto 1fr auto 1.15fr;padding:16px 20px;gap:10px}
+  .math>div:first-child{grid-column:1/-1}
+  .math .cost,.math output,.edit{font-size:18px}
+  .math .op{font-size:16px}
+  .edit{padding:3px 4px;max-width:110px}
+  .edit input{width:6.7ch}\n  .edit{max-width:126px}
+  .billing{padding:14px 20px}
+  .block{padding-top:36px}
+  .compare,.compare tbody,.compare tr,.compare td,.compare th{display:block;width:100%}
+  .compare thead{display:none}
+  .compare tr{padding:13px 0;display:grid;gap:9px}
+  .compare tr:first-child{padding-top:0}
+  .compare tr>:is(th,td),.compare tr>:last-child{padding:0;width:100%}
+  .compare th:first-child{width:auto;padding:0}
+  .compare td{display:grid;grid-template-columns:99px 1fr;gap:8px}
+  .compare td:before{content:attr(data-for);color:var(--text);font-weight:570}
+  .example{grid-template-columns:1fr;gap:10px;padding:18px 20px}
+  .example h3{font-size:19px}
+  .work{gap:34px}
+  .work h2{font-size:24px}
+  .estimate span{max-width:none}
+  .next{display:grid;gap:12px;padding:32px 0}
+  .next h2 small{display:inline;margin-right:8px}
+  summary{font-size:16px}
+}
+@media screen and (max-width:560px){
+  .intro-copy{max-width:100%}
+  .intro h1{max-width:56%;font-size:clamp(27px,7.4vw,36px);line-height:1.04;text-wrap:balance}
+  .intro br{display:none}
+  .campus{top:54px;width:45%}
+  .byline{font-size:13px;gap:8px}
+  .byline:before{width:18px}
+  .math{grid-template-columns:1fr;gap:9px}
+  .math .calc{display:flex;align-items:center;justify-content:space-between;min-height:30px}
+  .math small,.math label:not(.edit){font-size:14px}
+  .math .op{display:none}
+  .math .calc:last-child{border-top:1px solid var(--line);padding-top:10px}
+  .rec{display:block;width:fit-content;margin:4px 0 0}
+  .fees p,.compare td,.work dd,details p{font-size:15px}
+  .rates th{font-size:14px}
+  footer .wrap{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{
- .nav,.room,.grain,#thread,summary i{display:none}
- #top{padding:0}
- #top details::details-content{content-visibility:visible}
- #top .sheet,.part,.src-box,details{break-inside:avoid}
+  @page{margin:13mm}
+  :root{--text:#171513;--muted:#3a3836;--hair:#bbb;--accent:#913115;--bg:white}
+  body{font-size:10pt}
+  .wrap{width:100%}
+  header{position:static;background:white}
+  header .wrap{height:38px}
+  nav,.campus,.intro:before,footer a,.edit .icon,summary:after{display:none}
+  .intro{display:block;padding:18px 0}
+  h1{font-size:28pt}
+  .intro p,.compare td,.example p{color:#333}
+  .columns{grid-template-columns:1fr 1fr}
+  .block{padding-top:24px}
+  #prices,.example,.math{background:white;border:1px solid #ccc;box-shadow:none}
+  .fees article{padding-inline:14px}
+  .math{gap:12px}
+  #prices,.example,.work,details,.next,tr{break-inside:avoid}
+  h2,h3{break-after:avoid}
+  details::details-content{content-visibility:visible}
+  summary{padding:9px 0}
+  .intro{padding:14px 0}
+  .intro p{font-size:11pt;max-width:none}
+  h1{font-size:26pt;margin:7px 0}
+  h1 br{display:none}
+  h2,.work h2{font-size:17pt;margin-bottom:12px}
+  .fees{padding:16px 0}
+  .fees h2,.compare thead th,.example h3{font-size:13pt}
+  .rates th,.rates td,.compare :is(th,td){padding-block:6px}
+  .ownrate strong{font-size:15pt}
+  .rates,.rates td,.fees p,.compare td,.work dd,details p,.estimate span,.next p,.billing{font-size:10pt;line-height:1.4}
+  .math,.billing{padding:10px 14px}
+  .math>div:first-child small{display:none}
+  .math .cost,.edit,.math output{font-size:13pt}
+  .example{margin-top:12px;padding:13px 15px;gap:14px}
+  .work{break-before:page;gap:32px;padding-top:0}
+  .work dl{gap:10px}
+  .work dt{font-size:11pt}
+  .estimate{margin-bottom:10px}
+  .estimate b{font-size:18pt}
+  summary{font-size:11pt;padding:7px 0}
+  details p{margin-bottom:5px;max-width:none}
+  details p:last-child{margin-bottom:10px}
+  .next,footer .wrap{padding:16px 0}
+  .next h2{font-size:15pt}
+  .compare th:first-child{width:18%}
+  #rules{padding-top:18px}
+  .brand span{display:inline}
+  .rec{font-size:8pt}
+  .byline{font-size:10pt}
 }
 </style>
 </head>
 <body>
-<div class="room" aria-hidden="true"><div class="pool p1"></div><div class="pool p2"></div><div class="vig"></div></div>
-<div class="grain" aria-hidden="true"></div>
-<header class="nav" id="nav">
+<header>
   <div class="wrap">
-    <a class="mark" href="#top" aria-label="InboundOnSteroids">inbound<b>on</b>steroids <span class="for">for Highland</span></a>
+    <a class="brand" href="#top">inbound<b>on</b>steroids<span>Highland Tech</span></a>
     <nav aria-label="Proposal">
-      <a class="t" href="#prices">Partner prices</a>
-      <a class="t" href="#sources">Finding buyers</a>
-      <a class="t" href="#service">The service</a>
-      <a class="t" href="#rules">Terms</a>
+      <a href="#prices">Pricing</a><a href="#sources">Buyers</a><a href="#service">Delivery</a><a href="#rules">Terms</a>
+      <button class="print" type="button" onclick="window.print()"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg> Print</button>
     </nav>
   </div>
 </header>
+<main class="wrap">
+  <div class="intro">
+    <div class="intro-copy">
+      <div class="byline">Prepared for Don Morrow at Highland Tech</div>
+      <h1>LinkedIn outreach for<br> security integrators</h1>
+      <p>I’d start with your LinkedIn account. When an integrator asks how it works, you can show them how we booked that meeting.</p>
+    </div>
+    <svg class="campus" viewBox="0 0 460 260" aria-hidden="true" fill="none" stroke-linejoin="round">
+  <defs>
+    <pattern id="grid" width="56" height="28" patternUnits="userSpaceOnUse"><path d="M0 0 56 28M0 28 56 0" stroke="#fbb58b" stroke-width=".6" opacity=".29"/></pattern>
+    <radialGradient id="fade"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+    <mask id="fading"><ellipse cx="227" cy="155" rx="235" ry="104" fill="url(#fade)"/></mask>
+    <linearGradient id="wall" x1="0" x2="0.9" y1="0" y2="1"><stop stop-color="#544137"/><stop offset="1" stop-color="#241e1a"/></linearGradient>
+    <pattern id="lights" width="10" height="11" patternUnits="userSpaceOnUse"><path fill="#d2a27e" opacity=".4" d="M1 1h7v7H1z"/><path d="M0 10.5H10" stroke="#efb489" opacity=".45" stroke-width=".6"/></pattern>
+    <g id="tower" stroke="#e0b499" stroke-width=".95">
+      <path d="M-70 35v121l54 27 70-35V27" fill="#211e1c"/>
+      <path d="M-70 35l54 27v121l-54-27z" fill="url(#wall)"/>
+      <g transform="matrix(1 -.5 0 1 -16 62)">
+        <path d="M0 0h70v110H0z" fill="url(#lights)" stroke="none" opacity=".68"/>
+        <path d="M11 12h7v7h-7zM51 34h7v7h-7zM31 56h7v7h-7zM41 56h7v7h-7zM11 89h7v7h-7z" stroke="none" fill="#ff9262"/>
+        <path d="M0 110h70m-60 0v11m10 0v-11m30 0v11m10 0v-11" opacity=".73"/>
+      </g>
+      <g transform="matrix(1 .5 0 1 -68 36)">
+        <path d="M0 0h50v110H0z" fill="url(#lights)" stroke="none"/>
+        <path d="M21 12h7v7h-7zM1 45h7v7H1zM11 45h7v7h-7zM31 78h7v7h-7zM11 100h7v7h-7z" stroke="none" fill="#ffb88c"/>
+        <path d="M0 110h50m-40 0v11m10 0v-11m10 0v11m10 0v-11" opacity=".7"/>
+      </g>
+      <path d="M0 0l54 27-70 35-54-27z" fill="#70584a"/>
+      <path d="M0 5l44 22-60 30-44-22z" fill="#43352c" stroke-width=".7"/>
+      <path d="M-33 25v8l17 8 29-14v-8" fill="#2d251e"/>
+      <path d="M-33 25l29-14 17 8-29 14z" fill="#70584a"/>
+      <path d="M-16 33v8" />
+    </g>
+    <g id="pin"><circle r="9" fill="#ed5423" opacity=".19"/><circle r="4.3" fill="#ff6738" stroke="#ffb58c" stroke-width="1"/><circle r="1.7" fill="#fff5df"/></g>
+  </defs>
+  <g mask="url(#fading)">
+    <path d="M0 32h460v228H0z" fill="url(#grid)"/>
+    <path d="m-20 142 267-133m-225 148 250-125m-50 227 250-125M80 130l240 120M42 130l240 120M274 65l200 100" stroke="#d4aa8d" opacity=".65"/>
+  </g>
+  <g fill="#28201a" stroke="#a47a5f" stroke-width=".8">
+    <path d="M137 142l103-51 88 44-103 52z"/><path d="M259 182l93-46 66 33-93 46z"/><path d="M49 176l83-41 107 53-83 42z"/>
+  </g>
+  <path d="M27 137l34-17 162 81 146-73 61 30" stroke="#ff7850" stroke-width="1.6"/>
+  <use href="#tower" transform="translate(243 9) scale(.99 .915)"/>
+  <use href="#tower" transform="translate(345 83) scale(.83 .65)"/>
+  <use href="#tower" transform="translate(146 101) scale(1.09 .66)"/>
+  <path d="M34 198l22-11 110 55 58-29 44 22 161-81" stroke="#ff784c" stroke-width="1.6"/>
+  <use href="#pin" x="56" y="187"/><use href="#pin" x="224" y="213"/><use href="#pin" x="410" y="148.5"/><use href="#pin" x="329" y="204"/>
+</svg>
+  </div>
 
-<svg id="thread" aria-hidden="true"><path class="glow" id="tg"/><path id="tl"/><g id="th"><circle r="16" fill="url(#hg)"/><circle r="4.5" fill="#F06A45"/></g>
-  <defs><radialGradient id="hg"><stop offset="0" stop-color="#E5502F" stop-opacity=".75"/><stop offset="1" stop-color="#E5502F" stop-opacity="0"/></radialGradient></defs></svg>
-
-<main class="wrap" id="top">
-<header class="hl-hero">
-<span class="mono">Highland · Proposal for Don Morrow</span>
-<h1 class="disp on">LinkedIn outreach for security <span class="swipe">integrators</span></h1>
-<p class="lede">I’d start with your LinkedIn account. When an integrator asks how it works, you can show them how we booked that meeting.</p>
-<div class="parts">
-<div class="part">
-<span class="mono">Highland resells outreach</span>
-<h2>From $2,500 per month</h2>
-<p>You set the price. I run delivery under Highland’s name for a fixed fee per client, with no commission on outreach sales.</p>
-</div>
-<div class="part" id="account">
-<span class="mono">Your LinkedIn account</span>
-<h2>$1,000 a month</h2>
-<p>I handle outreach, replies and content with your team. If one of our leads buys another Highland service, I’m proposing 20% of what you collect.</p>
-</div>
-</div>
-</header>
-<i class="tp" aria-hidden="true" data-x=".015"></i>
-
-<section id="prices">
-<h2 class="disp">What Highland pays per client</h2>
-<div class="sheet">
-<div class="table-scroll">
-        <table aria-label="Monthly partner prices per integrator">
+  <section id="prices" aria-label="Proposed monthly fees">
+    <div class="columns fees">
+      <article>
+        <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V4h10v17M15 10h5v11M8 8h1m2 0h1M8 12h1m2 0h1M9 21v-5h2v5"/></svg> Highland resells outreach</h2>
+        <p>You set the price. I deliver under Highland’s name for a fixed monthly fee per client. No commission on outreach sales.</p>
+        <table class="rates" aria-label="Monthly partner fees per integrator">
           <tbody>
-            <tr><th scope="row">1 LinkedIn account</th><td class="price">$2,500 / mo</td></tr>
-            <tr><th scope="row">2 accounts <span class="pill">Recommended</span></th><td class="price">$4,000 / mo</td></tr>
-            <tr><th scope="row">3 accounts</th><td class="price">$5,000 / mo</td></tr>
-            <tr><th scope="row">Each extra account</th><td class="price">+ $1,000 / mo</td></tr>
+            <tr><th scope="row">1 LinkedIn account</th><td>$2,500 <span>/ mo</span></td></tr>
+            <tr><th scope="row">2 accounts <span class="rec">Recommended</span></th><td>$4,000 <span>/ mo</span></td></tr>
+            <tr><th scope="row">3 accounts</th><td>$5,000 <span>/ mo</span></td></tr>
+            <tr><th scope="row">Each extra account</th><td>+ $1,000 <span>/ mo</span></td></tr>
           </tbody>
         </table>
+      </article>
+      <article id="account">
+        <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21a8 7 0 0 1 16 0Z"/></svg> Your LinkedIn account</h2>
+        <p>I’d run outreach and handle replies. I’d also write posts and coordinate publishing with your team.</p>
+        <div class="ownrate">
+          <strong>$1,000 <span>/ month</span></strong>
+          <p>Add a second Highland account for $1,000 a month.</p>
+        </div>
+        <div class="ownrate">
+          <strong>20% <span>on other services</span></strong>
+          <p>If one of our leads buys another Highland service, I’d earn 20% of what you collect.</p>
+        </div>
+      </article>
+    </div>
+    <div class="math" role="group" aria-label="Monthly resale example">
+      <div><h3>Two-account example</h3><small>Try your own monthly price.</small></div>
+      <div class="calc">
+        <label for="retail">You charge</label>
+        <label class="edit" for="retail">$<input id="retail" inputmode="numeric" value="8,000" maxlength="7" aria-label="Monthly resale price in US dollars" autocomplete="off"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4"/></svg></label>
       </div>
-<p class="incl">Setup is included. The three-month minimum applies to each integrator and to your own account. I bill monthly in advance.</p>
-<p class="example">If you charge $8,000 a month for two accounts and pay me $4,000, Highland keeps <strong>$4,000 a month</strong> before its own costs.</p>
-</div>
-</section>
-<i class="tp" aria-hidden="true" data-x=".022"></i>
+      <span class="op" aria-hidden="true">−</span>
+      <div class="calc"><small>Partner fee</small><span class="cost">$4,000</span></div>
+      <span class="op" aria-hidden="true">=</span>
+      <div class="calc"><small>Highland keeps before costs</small><output for="retail" aria-live="polite" id="kept">$4,000</output></div>
+    </div>
+    <p class="billing">Setup included. Your account and each integrator have a three-month minimum, billed monthly in advance.</p>
+  </section>
 
-<section id="sources">
-<h2 class="disp">How I’d find buyers</h2>
-<div class="src-split">
-<div class="src-box">
-<h3>For Highland</h3>
-<p>Before launch, I’d check how many integrator owners and sales directors we can reach through industry events and LinkedIn discussions. I’d start with people who recently asked how to win commercial accounts.</p>
-<p>I’d use your podcast guests, event contacts and existing network only for Highland.</p>
-</div>
-<div class="src-box">
-<h3>For each integrator</h3>
-<p>During onboarding, we choose a service and define the territory and buyer. I research the events and online discussions where those buyers are active.</p>
-<p>A hospital facilities director and an office property manager may follow different publications and attend different events.</p>
-</div>
-</div>
-<div class="sheet">
-<h3>Example · A property manager takes over three offices</h3>
-<p>If the manager posts about the handover, I’d offer a worksheet to compare maintenance costs and renewal dates across the buildings. The integrator could share a post on what to ask vendors before renewing.</p>
-<p>If a contract is coming up for renewal, I’d ask whether the manager wants to discuss options with the integrator.</p>
-</div>
-</section>
-<i class="tp" aria-hidden="true" data-x=".015"></i>
+  <section id="sources" class="block">
+    <h2>How I’d find buyers</h2>
+    <table class="compare" aria-label="How sourcing differs for Highland and its clients">
+      <thead><tr><th scope="col"></th><th scope="col">For Highland</th><th scope="col">For each integrator</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Who</th><td data-for="Highland">Owners and sales directors at security integrators.</td><td data-for="Integrator">Buyers in the client’s territory, such as hospital facilities directors or office property managers.</td></tr>
+        <tr><th scope="row">Where I’d look</th><td data-for="Highland">Before launch, I’d check trade events and LinkedIn discussions. Your podcast guests and event contacts stay with Highland.</td><td data-for="Integrator">At onboarding, we pick a service and a buyer. I research the events and online discussions those buyers follow.</td></tr>
+        <tr><th scope="row">When to reach out</th><td data-for="Highland">An owner asks how to win more commercial accounts.</td><td data-for="Integrator">A property manager announces they’re taking over three office buildings.</td></tr>
+      </tbody>
+    </table>
+    <aside class="example">
+      <div><small>Example for an integrator</small><h3>Office contract renewals</h3></div>
+      <p>I’d offer the manager a worksheet to compare maintenance costs and renewal dates across the buildings. If a contract expires soon, I’d offer a call with the integrator to review options.</p>
+    </aside>
+  </section>
 
-<section id="service">
-<h2 class="disp">What I handle each week</h2>
-<p>I find buyers and send messages from the owner’s or a salesperson’s LinkedIn account. Before asking for a call, I offer something useful. For Highland, I’d send each integrator a LinkedIn plan with sample buyers and post ideas.</p>
-<p>I review each AI-drafted reply before sending and book calls on the client’s calendar. I write a few posts a week based on real client work.</p>
-<p>Highland’s weekly report covers invitations, acceptances, replies and meetings held. We’ll see which sources led to qualified calls.</p>
-</section>
-<i class="tp" aria-hidden="true" data-x=".022"></i>
-
-<section id="results">
-<h2 class="disp">The first 90 days for an integrator</h2>
-<p>Across two accounts, <strong>5 to 8 qualified meetings a month</strong> is a working estimate. We’ll check how many buyers we can reach in the client’s territory before setting a target.</p>
-<p>A qualified meeting counts when a buyer who fits the agreed criteria attends and confirms a need. We add a project to the pipeline once the sales team confirms the scope and agrees on a next step with the buyer. We track the team’s estimate and any closed revenue separately.</p>
-</section>
-<i class="tp" aria-hidden="true" data-x=".015"></i>
-
-<section id="rules">
-<h2 class="disp">Working together</h2>
-<div>
-<details><summary>Which deals earn the 20% commission?<i aria-hidden="true"></i></summary>
-<p>We exclude existing clients and active deals, then keep a shared list of leads our outreach brings in. On other Highland services, the commission is 20% of each payment you receive. For recurring services, this covers the first 12 months of service.</p>
-<p>Deals qualify if they close within six months of the latest booked meeting or outreach contact. That window ends at most six months after we stop running your account. Highland updates the list monthly and pays within 14 days of collecting each payment.</p></details>
-<details><summary>Who handles clients and billing?<i aria-hidden="true"></i></summary>
-<p>You own the client relationship. I join onboarding and work directly with clients by Slack or Highland email. We use Highland’s forms and branding. We’d start with two or three clients.</p>
-<p>Highland pays the monthly fee for each active client even if their payment is late. After month three, the arrangement runs month to month with 30 days’ notice. Neither of us works directly with the other’s clients outside this partnership. You receive all reports, results and booked meetings. I keep the workflows.</p></details>
-<details><summary>What about a second Highland account or the April event?<i aria-hidden="true"></i></summary>
-<p>A second Highland account costs an additional $1,000 a month. Your team handles event invitations separately. You pause other automated messages on your account while I run outreach. We can pause my outreach on agreed dates for invitations.</p></details>
-</div>
-</section>
-<i class="tp" aria-hidden="true" data-x=".022"></i>
-
-<section id="next">
-<span class="mono">Target launch · February 2027</span>
-<h2 class="disp">Next steps</h2>
-<p>Send me your rough offer when you have it. We can check the numbers together and settle the terms in January if you’re available. If February works, we’ll start with your account and onboard the first integrator when they sign.</p>
-</section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <a class="mark" href="#top">inbound<b>on</b>steroids</a>
-    <p>Prepared for Highland Tech, December 2026.</p>
-    <span>Ivan Manfredi</span>
+  <div class="columns block work">
+    <section id="service">
+      <h2>What I handle each week</h2>
+      <dl>
+        <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l20-7-7 20-4-9zM11 13 22 2"/></svg> Outreach</dt><dd>I message buyers from the owner’s or salesperson’s account. For Highland, I’d offer each integrator a LinkedIn plan with sample buyers and post ideas.</dd></div>
+        <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H9l-5 4zM8 9h8m-8 4h4"/></svg> Replies and content</dt><dd>I review each AI-drafted reply, book calls and write a few posts a week based on the client’s work.</dd></div>
+        <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM9 12h6m-6 4h6M14 3v5h5"/></svg> Weekly report</dt><dd>I report on invites, acceptances and replies, and show which sources led to qualified meetings.</dd></div>
+      </dl>
+    </section>
+    <section id="results">
+      <h2>An integrator’s first 90 days</h2>
+      <div class="estimate"><b>5 to 8</b><span>qualified meetings a month across two accounts, as a working estimate</span></div>
+      <dl>
+        <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM8 12l3 3 5-6"/></svg> How we qualify a meeting</dt><dd>We’ll check audience size before setting a target. We count calls where the right buyer attends and confirms a need.</dd></div>
+        <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 17v-6m5 6V7m5 10v-4"/></svg> Sales pipeline</dt><dd>A project counts once the sales team confirms the scope and agrees on a next step with the buyer. We track estimated value and closed revenue separately.</dd></div>
+      </dl>
+    </section>
   </div>
-</footer>
 
-<script src="../../site.js" defer></script>
+  <section id="rules" class="block">
+    <h2>Working together</h2>
+    <details>
+      <summary>Which deals earn the 20% commission?</summary>
+      <p><strong>Eligible leads.</strong> We keep a shared list of leads our outreach brings in. We exclude existing clients and active deals.</p>
+      <p><strong>Payments.</strong> For other Highland services, I earn 20% of each payment you collect. For recurring work, this covers the first 12 months of service.</p>
+      <p><strong>Timing.</strong> A deal qualifies if it closes within six months of the latest booked meeting or outreach contact. The window ends at most six months after we stop running your account.</p>
+      <p>Highland updates the list monthly and pays commission within 14 days of receiving each payment.</p>
+    </details>
+    <details>
+      <summary>Who works with the clients?</summary>
+      <p>You own the relationship and bill the client. I join onboarding and work directly with clients on Slack or through a Highland email. We use Highland’s forms and branding.</p>
+      <p>We’d start with two or three integrators. Neither of us works directly with the other’s clients outside this partnership.</p>
+      <p>You get the reports, results and booked meetings. I keep the workflows.</p>
+    </details>
+    <details>
+      <summary>How do billing and renewals work?</summary>
+      <p>Highland pays the monthly fee in advance for every active client, even if the client pays late. After three months, terms are month to month with 30 days’ notice.</p>
+    </details>
+    <details>
+      <summary>How do we handle your April event?</summary>
+      <p>Your team handles invitations separately. You pause other automated messages while I run outreach. We can agree on dates to pause my outreach for invitations.</p>
+    </details>
+  </section>
+  <section id="next" class="next">
+    <h2><small>Target launch</small>February 2027</h2>
+    <p>Send me your rough offer when you have it. We can check the numbers together in January. If February works, we’ll start with your account and add the first integrator when they sign.</p>
+  </section>
+</main>
+<footer><div class="wrap"><span>Ivan Manfredi · December 2026</span><a href="#top">Back to top ↑</a></div></footer>
+<script>
+  const retail = document.querySelector('#retail');
+  const kept = document.querySelector('#kept');
+  const dollars = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD', maximumFractionDigits:0});
+  function calculate() {
+    const raw = retail.value.trim();
+    const valid = /^(?:\d{1,6}|\d{1,3},\d{3})$/.test(raw);
+    const value = Number(raw.replace(',', ''));
+    retail.setAttribute('aria-invalid', String(!valid));
+    kept.value = valid ? dollars.format(value - 4000) : 'Enter a price';
+    return valid ? value : null;
+  }
+  retail.addEventListener('focus', () => retail.select());
+  retail.addEventListener('input', calculate);
+  retail.addEventListener('blur', () => {
+    const value = calculate();
+    if(value !== null) retail.value = value.toLocaleString('en-US');
+  });
+  calculate();
+  let openAtPrint;
+  window.addEventListener('beforeprint', () => {
+    openAtPrint = [...document.querySelectorAll('details:not([open])')];
+    openAtPrint.forEach(el => el.open = true);
+  });
+  window.addEventListener('afterprint', () => openAtPrint?.forEach(el => el.open = false));
+</script>
 <script>(function(){try{var L=localStorage,S=sessionStorage;if(/[?&]me=1/.test(location.search))L.setItem('ios_me','1');if(L.getItem('ios_me')||S.getItem('ios_po_highland-partner'))return;S.setItem('ios_po_highland-partner','1');var v=L.getItem('ios_v');if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);L.setItem('ios_v',v)}fetch('https://n8n.ivanmanfredi.com/webhook/page-open?p=highland-partner&v='+v+'&r='+encodeURIComponent(document.referrer||''),{mode:'no-cors',keepalive:true})}catch(e){}})();</script>
 </body>
 </html>
