@@ -29,17 +29,14 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var
 ::selection{background:#ffbb9c;color:var(--ink)}
 .wrap{width:min(1024px,100% - 88px);margin-inline:auto}
 header{position:sticky;top:0;z-index:5;background:#141311f7;border-bottom:1px solid var(--hair);backdrop-filter:blur(14px)}
-header .wrap,.brand,nav,footer .wrap,.print{display:flex;align-items:center}
+header .wrap,.brand,nav,footer .wrap{display:flex;align-items:center}
 header .wrap{height:60px;justify-content:space-between}
 .brand{font:800 21px/1 var(--display);letter-spacing:-.045em}
 .brand b{color:#f06a43}
 .brand span{margin-left:17px;padding-left:17px;border-left:1px solid #ffffff3d;font:520 14px/1.25 Geist;letter-spacing:-.015em;color:var(--muted)}
 nav{gap:26px;font-size:14px;color:var(--muted)}
 nav a:hover,nav a[aria-current]{color:var(--accent)}
-.print{gap:7px;background:transparent;border:1px solid #ffffff36;border-radius:8px;padding:6px 12px;color:var(--text)}
-.print:hover{background:#ffffff0d}
 .icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.print .icon{width:16px;height:16px}
 h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.1;letter-spacing:-.025em}
 h1{font-size:clamp(38px,4.2vw,52px);line-height:1.01;margin:16px 0;letter-spacing:-.023em}
 h2{font-size:30px;margin-bottom:22px}
@@ -86,6 +83,8 @@ td,th{vertical-align:baseline}
 .math .op{font-size:21px;color:#726b60;margin-top:20px}
 .billing{padding:13px 32px;font-size:14px;color:#514c45}
 .block{padding-top:48px}
+#sources h2{margin-bottom:10px}
+.research{max-width:79ch;color:var(--muted);font-size:16px;margin-bottom:20px}
 .compare{table-layout:fixed;text-align:left}
 .compare tr{border-bottom:1px solid var(--hair)}
 .compare :is(th,td){padding:13px 26px 13px 0;vertical-align:top}
@@ -135,9 +134,8 @@ footer a:hover{color:var(--accent)}
 }
 @media screen and (max-width:760px){
   .wrap{width:calc(100% - 36px)}
-  nav a{display:none}
+  nav{display:none}
   header .wrap{height:52px}
-  .print{padding:5px 9px;font-size:13px}
   .intro{padding:28px 0;display:block}
   .intro-copy{max-width:75%}
   .campus{position:absolute;right:0;top:18px;width:36%}
@@ -231,22 +229,46 @@ footer a:hover{color:var(--accent)}
   .example{margin-top:12px;padding:13px 15px;gap:14px}
   .work{break-before:page;gap:32px;padding-top:0}
   #economics p{font-size:10pt;line-height:1.35;color:#333}
-  #economics{padding:10px 14px}
-  #rules{padding-top:16px}
-  .work dl{gap:10px}
+
   .work dt{font-size:11pt}
   .estimate{margin-bottom:10px}
   .estimate b{font-size:18pt}
-  summary{font-size:11pt;padding:7px 0}
+  summary{font-size:11pt;padding:5px 0}
   details p{margin-bottom:5px;max-width:none}
   details p:last-child{margin-bottom:10px}
-  .next,footer .wrap{padding:10px 0}
+
   details p{line-height:1.3}
   details p:last-child{margin-bottom:7px}
-  .work dl{gap:7px}
+
   .next h2{font-size:15pt}
   .compare th:first-child{width:18%}
-  #rules{padding-top:18px}
+  #sources h2{margin-bottom:6px}
+  .research{font-size:10pt;line-height:1.35;color:#333;max-width:none;margin-bottom:8px}
+  #sources .example p{font-size:10pt;line-height:1.4;color:#333}
+  #sources .example{padding:10px 14px;margin-top:10px}
+  .work dd{line-height:1.29}
+  .compare td,.fees p,.compare th:first-child{line-height:1.32}
+  .fees{padding-block:12px}
+  .work{gap:22px}
+
+  #rules{padding-top:12px}
+
+  .next,footer .wrap{padding:8px 0}
+  .work dt{font-size:10.5pt;line-height:1.25}
+  .work h2{margin-bottom:10px}
+  .compare :is(th,td){padding-block:5px}
+  .ownrate{padding-top:8px;margin-top:8px}
+  .next p{max-width:none}
+  #rules details p{line-height:1.26;margin-bottom:4px}
+
+  #rules h2{margin-bottom:6px}
+
+  #economics{margin-top:8px;padding:8px 14px}
+  .work dl{gap:7px}
+  .work dl>div{padding-left:27px}
+  .next{gap:22px}
+  footer .wrap{padding:7px 0;font-size:9pt}
+
   .brand span{display:inline}
   .rec{font-size:8pt}
   .byline{font-size:10pt}
@@ -259,7 +281,6 @@ footer a:hover{color:var(--accent)}
     <a class="brand" href="#top">inbound<b>on</b>steroids<span>Highland Tech</span></a>
     <nav aria-label="Proposal">
       <a href="#prices">Pricing</a><a href="#sources">Buyers</a><a href="#service">Delivery</a><a href="#rules">Terms</a>
-      <button class="print" type="button" onclick="window.print()"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg> Print</button>
     </nav>
   </div>
 </header>
@@ -330,7 +351,7 @@ footer a:hover{color:var(--accent)}
       </article>
       <article id="account">
         <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21a8 7 0 0 1 16 0Z"/></svg> Outreach for Highland</h2>
-        <p>We find integrators and book calls for you. We also write posts and work with your team on publishing.</p>
+        <p>We write posts with your team and book calls. We can send integrators a plan with local buyers and sample posts upfront.</p>
         <div class="ownrate">
           <strong>$1,000 <span>/ month</span></strong>
           <p>We start with your profile. We can add a second at no extra cost if there’s enough demand.</p>
@@ -357,17 +378,18 @@ footer a:hover{color:var(--accent)}
 
   <section id="sources" class="block">
     <h2>How we find buyers</h2>
-    <table class="compare" aria-label="How sourcing differs for Highland and its clients">
+    <p class="research">For Highland and each integrator, we use three paid databases to check who makes buying decisions and which competitors serve the same market.</p>
+    <table class="compare" aria-label="How we find buyers for Highland and its clients">
       <thead><tr><th scope="col"></th><th scope="col">For Highland</th><th scope="col">For each integrator</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Who</th><td data-for="Highland">Owners and sales directors at security integrators.</td><td data-for="Integrator">Buyers in the client’s territory, such as hospital facilities directors or office property managers.</td></tr>
-        <tr><th scope="row">Where we look</th><td data-for="Highland">We check who’s been commenting on LinkedIn posts about sales. We only use your podcast and event contacts for Highland.</td><td data-for="Integrator">We pick one service and territory with the client, then check which events and LinkedIn discussions their buyers follow.</td></tr>
-        <tr><th scope="row">When to reach out</th><td data-for="Highland">An owner just asked how to win more commercial accounts. We reach out while it’s fresh.</td><td data-for="Integrator">A property manager posts about taking over three office buildings.</td></tr>
+        <tr><th scope="row">Who</th><td data-for="Highland">Owners and sales directors at security integrators.</td><td data-for="Integrator">Facilities directors or property managers in the integrator’s service area.</td></tr>
+        <tr><th scope="row">Recent signals</th><td data-for="Highland">An integrator just opened a branch or its owner asked peers how to win hospital contracts.</td><td data-for="Integrator">A property manager took over three offices this week or a hospital just invited bids for a maintenance contract.</td></tr>
+        <tr><th scope="row">Existing network</th><td data-for="Highland">We look for introductions through your connections, podcast guests and event contacts. We use them only for Highland.</td><td data-for="Integrator">We check who already knows the buyer and revisit past conversations when a new project comes up.</td></tr>
       </tbody>
     </table>
     <aside class="example">
-      <div><small>Example for an integrator</small><h3>Office security contracts</h3></div>
-      <p>We’d send the manager a worksheet to compare security maintenance costs and renewal dates across all three buildings. If a contract’s up soon, we’d ask if they want to talk to the integrator.</p>
+      <div><small>Example for an integrator</small><h3>Three new offices</h3></div>
+      <p>We’d offer the manager a worksheet to compare renewal dates and suggest a call if a contract is up soon. The integrator’s advice on that call could become a post on switching providers.</p>
     </aside>
   </section>
 
@@ -375,16 +397,18 @@ footer a:hover{color:var(--accent)}
     <section id="service">
       <h2>What we handle each week</h2>
       <dl>
-        <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l20-7-7 20-4-9zM11 13 22 2"/></svg> Outreach</dt><dd>We use the owner’s or salesperson’s profile. Before the call, we can send a plan with local buyers and sample posts in the integrator’s voice.</dd></div>
-        <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H9l-5 4zM8 9h8m-8 4h4"/></svg> Replies and content</dt><dd>We approve every AI-drafted reply before it goes out. We book calls and write a few posts a week.</dd></div>
-        <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM9 12h6m-6 4h6M14 3v5h5"/></svg> Weekly report</dt><dd>We track invites, acceptances and replies. You’ll see which posts or events led to calls whenever we can trace them.</dd></div>
+        <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l20-7-7 20-4-9zM11 13 22 2"/></svg> Full SDR support</dt><dd>We find buyers, reach out from the team’s profiles and follow up. We handle replies, qualify buyers and book calls with notes for sales.</dd></div>
+        <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H5v18h14V8zM14 3v5h5M9 12h6M9 16h4"/></svg> Posts from real calls</dt><dd>We look for questions buyers keep asking on sales calls. With transcripts the founder or owner shares, we turn their answers into a few posts a week in their own words.</dd></div>
+        <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6"/></svg> Industry conversations</dt><dd>We look for topics in podcasts, trade events and competitors’ top posts. We answer questions in the comments to stay in touch with existing connections.</dd></div>
+        <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3 6 21M18 3l-4 18M3 9h18M3 15h18"/></svg> Shared Slack channel</dt><dd>We share drafts and flag leads that need your input. We approve every AI-drafted reply before it goes out.</dd></div>
       </dl>
     </section>
     <section id="results">
       <h2>An integrator’s first 90 days</h2>
       <div class="estimate"><b>5 to 8</b><span>qualified meetings a month across two profiles (estimate)</span></div>
       <dl>
-        <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM8 12l3 3 5-6"/></svg> How we qualify a meeting</dt><dd>We check how many buyers we can reach before setting a target. We count calls where the right buyer attends and confirms a need.</dd></div>
+        <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM8 12l3 3 5-6"/></svg> How we qualify a meeting</dt><dd>We check audience size before setting a target. We count calls where the right buyer attends and confirms a need.</dd></div>
+        <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM9 12h6m-6 4h6M14 3v5h5"/></svg> Weekly report</dt><dd>We track invites, acceptances and replies. We show which posts or events led to calls when we can trace them.</dd></div>
         <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 17v-6m5 6V7m5 10v-4"/></svg> What we review after 90 days</dt><dd>Say two buyers agree on scope and next steps for projects worth $30,000 each. That’s $60,000 in pipeline. We track closed sales separately.</dd></div>
       </dl>
     </section>
