@@ -273,57 +273,6 @@ footer a:hover{color:var(--accent)}
   .rec{font-size:8pt}
   .byline{font-size:10pt}
 }
-
-#example{display:grid;grid-template-columns:1fr 1.16fr;align-items:center;gap:clamp(28px,5vw,68px);padding-block:42px;border-bottom:1px solid var(--hair)}
-#example h2{margin:9px 0 14px;text-wrap:balance}
-.case-copy p{color:var(--muted);font-size:15.5px;line-height:1.55;margin-bottom:12px}
-.case-copy small,.case-copy a{color:var(--accent);font-weight:550}
-.case-copy a{display:inline-block;font-size:14px;padding-block:5px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ff845e80}
-.case-copy a:hover{text-decoration-color:currentColor}
-.proof{min-width:0}
-.choices{display:flex;gap:3px;margin-bottom:12px;align-items:center;justify-content:space-between;padding:4px;border-radius:12px;border:1px solid var(--hair);background:#201f1d}
-.choices button{flex:1;cursor:pointer;background:transparent;border:0;border-radius:8px;font-size:14px;font-weight:560;padding:8px 0;color:var(--muted);white-space:nowrap}
-.choices button:hover{color:white;background:#ffffff0b}
-.choices button[aria-pressed=true]{color:var(--ink);background:var(--paper)}
-.zoom-proof{display:grid;align-items:center;justify-items:center;aspect-ratio:16/9;width:100%;border:0;background:transparent;cursor:zoom-in;border-radius:14px}
-.zoom-proof img{grid-area:1/1;display:block;width:100%;height:auto;border-radius:13px}
-.zoom-proof img[hidden]{display:none}
-.zoom-proof img:last-child{width:71.96%}
-.zoom-proof:hover{outline:1px solid var(--hair);outline-offset:4px}
-.proof figcaption{text-align:center;font-size:13px;color:var(--muted);margin-top:8px}
-#viewer{margin:auto;max-width:96vw;max-height:95dvh;width:fit-content;background:#211f1d;color:var(--text);border:1px solid var(--hair);border-radius:16px}
-#viewer::backdrop{background:#090806dc}
-#viewer form{display:flex;justify-content:space-between;align-items:center;padding:8px 12px 8px 18px;font-size:15px;gap:20px}
-#viewer button{border:0;background:#ffffff12;border-radius:8px;padding:8px 14px;font-size:14px}
-#viewer img{display:block;max-height:calc(95dvh - 60px);max-width:94vw;width:auto;height:auto}
-#viewer div{overflow:auto;max-height:calc(95dvh - 60px)}
-#viewer form strong{margin-right:auto}
-#viewer form{gap:8px}
-#viewer div.large img{max-width:none;max-height:none;width:max(880px,115vw)}
-body:has(#viewer[open]){overflow:hidden}
-@media screen and (max-width:760px){
-  #example{grid-template-columns:1fr;gap:15px;padding-block:30px}
-  .case-copy p{font-size:15px;margin-bottom:9px}
-  .choices button{font-size:clamp(12px,3.55vw,14px)}
-  .proof{width:min(100%,520px);justify-self:center}
-  #viewer div{width:94vw}
-}
-@media print{
-  .intro{padding-block:8px}
-  #sources{padding-top:13px}
-  .fees{padding-block:8px}
-  .rates th,.rates td{padding-block:4px}
-  #sources .example{margin-top:7px;padding-block:7px}
-  .math,.billing{padding-block:7px}
-  #example{display:flex;align-items:center;padding:7px 0;gap:16px;break-inside:avoid}
-  #example h2{font-size:13pt;margin:0 0 4px}
-  .case-copy p{font-size:9.5pt;line-height:1.3;margin:0}
-  .case-copy p+p,.case-copy small,.choices,.proof figcaption,#viewer{display:none}
-  .case-copy a{font-size:9pt;padding:2px 0}
-  #example .proof{width:145px;flex-shrink:0}
-  .zoom-proof img{display:none}
-  .zoom-proof img:first-child{display:block;width:100%;border-radius:4px}
-}
 </style>
 </head>
 <body>
@@ -331,7 +280,7 @@ body:has(#viewer[open]){overflow:hidden}
   <div class="wrap">
     <a class="brand" href="#top">inbound<b>on</b>steroids<span>Highland Tech</span></a>
     <nav aria-label="Proposal">
-      <a href="#prices">Pricing</a><a href="#example">Example</a><a href="#sources">Buyers</a><a href="#service">Delivery</a><a href="#rules">Terms</a>
+      <a href="#prices">Pricing</a><a href="#sources">Buyers</a><a href="#service">Delivery</a><a href="#rules">Terms</a>
     </nav>
   </div>
 </header>
@@ -427,33 +376,6 @@ body:has(#viewer[open]){overflow:hidden}
     <p class="billing">Setup is included. Highland and each client start with three months, paid monthly in advance.</p>
   </section>
 
-  <section id="example" aria-labelledby="case-title">
-    <div class="case-copy">
-      <small>Client example · ARCH</small>
-      <h2 id="case-title">How we booked a call with Pixel Federation</h2>
-      <p>We sent the studio an audit showing which creators were covering their game. They read it and asked for a call.</p>
-      <p>For Highland, we’d show an integrator a few local buyers and why we’d reach out to each one this week.</p>
-      <a href="https://inboundonsteroids.com/case/arch/" target="_blank" rel="noopener noreferrer">Read the ARCH case study ↗</a>
-    </div>
-    <figure class="proof">
-      <div class="choices" role="group" aria-label="ARCH example">
-        <button type="button" aria-pressed="true" aria-controls="reply-proof">LinkedIn reply</button>
-        <button type="button" aria-pressed="false" aria-controls="audit-proof">Audit</button>
-        <button type="button" aria-pressed="false" aria-controls="brief-proof">Call brief</button>
-      </div>
-      <button class="zoom-proof" type="button" aria-haspopup="dialog" aria-label="Enlarge LinkedIn reply">
-        <img id="reply-proof" width="1000" height="542" src="arch-conversation.png" alt="Pixel Federation replied, “hey finally checked, actually interesting, how about a call next week?” The call was booked for September 28, 2026.">
-        <img id="audit-proof" hidden width="1200" height="675" src="../../case/arch/assets/trainstation.webp" alt="The audit ARCH sent to Pixel Federation about creators covering TrainStation 3.">
-        <img id="brief-proof" hidden width="1200" height="938" src="../../case/arch/assets/arch-brief.webp" alt="The redacted ARCH meeting brief with the studio’s background, the audit and what led to the call.">
-      </button>
-      <figcaption aria-live="polite">LinkedIn excerpt and booking details · Tap to enlarge</figcaption>
-    </figure>
-    <dialog id="viewer" aria-labelledby="viewer-label">
-      <form method="dialog"><strong id="viewer-label"></strong><button type="button" id="enlarge" aria-pressed="false">Zoom in</button><button type="submit" autofocus>Close</button></form>
-      <div></div>
-    </dialog>
-  </section>
-
   <section id="sources" class="block">
     <h2>How we find buyers</h2>
     <p class="research">For Highland and each integrator, we use three paid databases to check who makes buying decisions and which competitors serve the same market.</p>
@@ -528,41 +450,6 @@ body:has(#viewer[open]){overflow:hidden}
 </main>
 <footer><div class="wrap"><span>Inbound on Steroids · December 2026</span><a href="#top">Back to top ↑</a></div></footer>
 <script>
-  const choices = document.querySelectorAll('.choices button');
-  const zoom = document.querySelector('.zoom-proof');
-  const viewer = document.querySelector('#viewer');
-  const captions = ['LinkedIn excerpt and booking details', 'The audit we sent', 'The meeting brief with the buyer’s name removed'];
-  choices.forEach((choice, index) => {
-    choice.addEventListener('click', () => {
-      choices.forEach(item => {
-        item.setAttribute('aria-pressed', String(item === choice));
-        document.getElementById(item.getAttribute('aria-controls')).hidden = item !== choice;
-      });
-      zoom.setAttribute('aria-label', 'Enlarge ' + choice.textContent);
-      document.querySelector('.proof figcaption').textContent = captions[index] + ' · Tap to enlarge';
-    });
-  });
-  const enlarge = document.querySelector('#enlarge');
-  function setZoom(large) {
-    const frame = viewer.querySelector('div');
-    frame.classList.toggle('large', large);
-    enlarge.setAttribute('aria-pressed', String(large));
-    enlarge.textContent = large ? 'Fit image' : 'Zoom in';
-    frame.scrollTo(0, 0);
-  }
-  enlarge.addEventListener('click', () => setZoom(enlarge.getAttribute('aria-pressed') !== 'true'));
-  zoom.addEventListener('click', () => {
-    const image = zoom.querySelector('img:not([hidden])').cloneNode();
-    image.removeAttribute('id');
-    document.querySelector('#viewer-label').textContent = document.querySelector('.choices [aria-pressed=true]').textContent;
-    const frame = viewer.querySelector('div');
-    frame.replaceChildren(image);
-    setZoom(false);
-    viewer.showModal();
-  });
-  viewer.addEventListener('click', event => {
-    if (event.target === viewer) viewer.close();
-  });
   const retail = document.querySelector('#retail');
   const kept = document.querySelector('#kept');
   const dollars = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD', maximumFractionDigits:0});
