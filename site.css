@@ -569,3 +569,27 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:370px){.hero .btn.big{font-size:17px;padding:20px;gap:14px}.nav .mark{font-size:16px}.nav nav .btn{font-size:13px;white-space:nowrap;gap:5px;padding:10px}.nav nav .btn i{width:24px;height:24px}}
 @media(min-width:861px) and (max-width:980px){.hero .copy .lede{font-size:18px}}
 @media(min-width:861px) and (max-width:1020px){.hero .tag.flip{display:none}}
+
+/* One-page pre-call example */
+#call-brief {scroll-margin-top:48px}
+#call-brief .disp {font-size:clamp(38px,4vw,65px)}
+#call-brief .text .body {margin-top:20px}
+.briefNotes {margin-top:26px;border-bottom:1px solid var(--hair)}
+.briefNotes details {border-top:1px solid var(--hair)}
+.briefNotes summary {display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;list-style:none;padding:15px 0;font:580 clamp(16px,1.27vw,20px)/1.4 IMSans}
+.briefNotes summary::-webkit-details-marker {display:none}
+.briefNotes summary::after {content:"+";font:480 24px/1 IMSans;color:var(--redt)}
+.briefNotes details[open] summary::after {content:"−"}
+.briefNotes p {font:450 17px/1.53 IMSans;padding:0 12px 19px 0;color:var(--tx2)}
+.briefPreview {display:block;width:100%;border:1px solid var(--hair);border-radius:16px;overflow:hidden;background:var(--lifted);box-shadow:var(--shadow-soft);color:var(--tx);cursor:zoom-in}
+.briefPreview img {width:100%;height:auto}
+.briefPreview span {display:flex;justify-content:space-between;align-items:center;padding:16px 21px;font:580 17px/1.3 IMSans}
+.briefPreview i {font:500 22px/1 IMSans;color:var(--redt)}
+.briefPreview:hover span {background:#ffffff08}
+#call-brief figcaption {color:var(--tx2);font:450 15px/1.45 IMSans;margin:14px 6px 0}
+#call-brief :focus-visible {outline:2px solid var(--redt);outline-offset:4px}
+@media(max-width:700px){
+  #printbox:has(img[src$="arch-brief.webp"]) img {min-width:780px}
+  #printbox:has(img[src$="arch-brief.webp"]) form {position:sticky;top:10px;left:0;height:0;z-index:2}
+  #printbox:has(img[src$="arch-brief.webp"]) button {position:absolute;top:0;right:0}
+}
