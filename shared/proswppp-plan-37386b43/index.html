@@ -26,8 +26,9 @@
   --bubble:#1B2C38; --ph:#9FD3F2; --ph-bg:#1E3D52; --edit:#3A3215; color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--body)}
-.wrap{max-width:760px;margin:0 auto;padding:32px 16px 120px;display:flex;flex-direction:column;gap:28px}
+body{height:100vh;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body)}
+.wrap>*{flex-shrink:0}
+.wrap{overflow:auto;scroll-padding-block:20px;padding:32px max(16px,calc((100% - 728px)/2));display:flex;flex-direction:column;gap:28px}
 h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
 h1{font-size:clamp(30px,6vw,40px);font-weight:800}
 h2{font-size:28px;font-weight:800}
@@ -50,56 +51,87 @@ p{margin:0}
 .q{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .q label{display:flex;gap:6px;align-items:center;background:var(--bubble);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:600}
 textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;background:var(--bubble);color:var(--ink)}
-.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 16px;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
+.bar{background:var(--card);border-top:1px solid var(--line);padding:12px 16px;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
 button{font:700 17px var(--display);letter-spacing:.03em;border:0;border-radius:12px;padding:12px 22px;cursor:pointer;background:var(--blue);color:#fff}
 button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);font-size:15px;padding:10px 16px}
 #status{font-weight:600;color:var(--green);min-height:1.2em}
 @media (max-width:520px){.step{grid-template-columns:1fr;gap:4px}.when{padding-top:0}}
 .connect{align-self:flex-start;display:inline-block;font:700 17px var(--display);letter-spacing:.03em;border-radius:12px;padding:12px 22px;background:var(--blue);color:#fff;text-decoration:none}
 .connect:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.bid-paths{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.bid-paths>div{padding:12px 16px}.bid-paths>div:first-child{background:var(--green-soft);border-inline-start:4px solid var(--green)}
-.bid-paths dt{font-weight:700}.bid-paths dd{margin:3px 0 0;display:flex;align-items:baseline;gap:4px 9px;flex-wrap:wrap}
-.bid-paths .next::before{content:"→" / "";margin-right:9px;color:var(--muted)}
-@media(max-width:520px){.bid-paths dd{flex-direction:column}.bid-paths .next::before{content:"↓" / ""}}
-.alternate-copy summary{color:var(--blue);cursor:pointer;font-weight:600}.alternate-copy[open] summary{margin-bottom:10px}
+[hidden]{display:none!important}
+#bid-review{background:linear-gradient(112deg,#123650,#125475);color:#fff;border:0;gap:12px}
+#bid-review small{color:#b4f1de;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+#bid-review strong{font:700 23px/1.2 var(--display)}
+#bid-review p{font-size:16px;line-height:1.55}
+.bid-choice{border:0;padding:0;margin:0;min-width:0}
+.bid-choice legend{font-weight:700;padding:0;margin-bottom:8px}
+.q label{border-radius:10px;font-size:15px;min-height:44px}
+.q label:has(:checked){background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}
+.q input{accent-color:var(--blue);margin:0 3px 0 0}
+.bid-choice output{display:block;color:var(--muted);font-size:15px;margin-top:8px}
+.rule{border-top:1px solid var(--line);padding-top:14px}
+#prior summary{cursor:pointer;color:var(--blue);font-weight:600}
+#prior p{white-space:pre-line;font-size:15px;margin-top:10px}
+.bubble,.step,.card,#prior{min-width:0;overflow-wrap:anywhere}
+.bubble .ph{white-space:normal}
+#status{font-size:14px}
+.bar{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+@media(max-width:520px){.card{padding:16px}.q{gap:6px}.q label{padding:7px 10px}.wrap{padding-top:20px}.bar{gap:6px}.when small{display:inline;margin-left:8px}}
 </style>
 </head>
 <body>
-<main class="wrap">
+<main class="wrap" tabindex="0" aria-label="Review drafts">
   <header style="display:flex;flex-direction:column;gap:10px">
     <h1>Bid invites + LinkedIn</h1>
-    <p class="tip">Tap any message to edit it. Your changes save automatically and Ivan sees them.</p>
+    <p class="tip">Tap a draft to edit it. Ivan can see your saved changes. Saving here never sends an email or starts a sequence.</p>
   </header>
 
   <section style="display:flex;flex-direction:column;gap:14px" aria-labelledby="bid">
     <h2 id="bid">1. Bid invites</h2>
-    <dl class="bid-paths" aria-label="Bid follow-up by customer type">
-      <div><dt>Existing customer</dt><dd><strong>1 email after the bid</strong><span class="next">Your team follows up personally</span></dd></div>
-      <div><dt>New customer</dt><dd><span>Email 1 after the bid</span><span class="next" id="bid-step-two">Email 2 around week 4</span><span class="next" id="bid-step-three">Email 3 around week 6</span></dd></div>
-    </dl>
+    <div class="card" id="bid-review">
+      <small>Proposed schedule · Sending off</small>
+      <strong>Each project gets its own email thread.</strong>
+      <p>We wait at least <b>48 hours</b> between bid emails to the same person, including follow-ups. If two projects are due Monday, one can go Monday and the other Wednesday at the earliest.</p>
+      <p>When someone replies, automated follow-ups stop across all their projects. Your team takes over in Pipedrive.</p>
+    </div>
     <ul class="chips">
-      <li>Nothing before the bid date</li>
-      <li>Max 1 email per company a day</li>
-      <li>Nobody twice in 3 days</li>
-      <li>Reply = out of everything</li>
+      <li>After the bid date</li>
+      <li>Weekdays only</li>
+      <li>One bid email per company per day</li>
     </ul>
     <div class="card">
-      <h3>Email 1 for everyone</h3>
-      <div class="step"><div class="when">Email 1<small>after the bid</small></div><div class="bubble" contenteditable="true" data-id="Bid email 1, v2"><span class="ph">{first name}</span>, did y'all win this <span class="ph">{project}</span> over in <span class="ph">{city}</span>?<br><br>You should have a bid from us on the <span class="ph">{state term}</span>.<br><br>If everything looks good on it, just let us know how quick you need it.<br><br>We appreciate it.<br><br>Regards,<br><span class="ph">{sender name}</span><br>Pro SWPPP, LLC<br>www.ProSWPPP.com</div></div>
-      <details class="alternate-copy"><summary>Alternate wording for Email 1</summary>
-      <div class="step"><div class="when">Email 1</div><div class="bubble" contenteditable="true" data-id="Bid email 1, several bids, v2"><span class="ph">{first name}</span>, did y'all win any of these?<br><br><span class="ph">{project 1}</span>, <span class="ph">{project 2}</span>, <span class="ph">{project 3}</span>.<br><br>You should have a bid from us on each one.<br><br>If everything looks good on them, just let us know how quick you need them.<br><br>We appreciate it.<br><br>Regards,<br><span class="ph">{sender name}</span><br>Pro SWPPP, LLC<br>www.ProSWPPP.com</div></div>
-      </details>
-      <h3>Follow-ups for new customers only</h3>
-      <div class="step"><div class="when">Email 2<small>~4 weeks after the bid</small></div><div class="bubble" contenteditable="true" data-id="Bid email 2, v2"><span class="ph">{first name}</span>, checking back on this <span class="ph">{project}</span> over in <span class="ph">{city}</span>.<br><br>If it went your way, we can have the <span class="ph">{state term}</span> ready before you mobilize.<br><br>Regards,<br><span class="ph">{sender name}</span><br>Pro SWPPP, LLC<br>www.ProSWPPP.com</div></div>
-      <div class="step"><div class="when">Email 3<small>~6 weeks after the bid</small></div><div class="bubble" contenteditable="true" data-id="Bid email 3, v2"><span class="ph">{first name}</span>, last one on this <span class="ph">{project}</span>.<br><br>If you won it, let's get the <span class="ph">{state term}</span> going. If not, we'll get 'em on the next one.<br><br>Regards,<br><span class="ph">{sender name}</span><br>Pro SWPPP, LLC<br>www.ProSWPPP.com</div></div>
+      <h3>Existing customers</h3>
+      <p>One email per project. Your team handles any further follow-up in Pipedrive.</p>
+      <h3 class="rule">New leads</h3>
+      <p>Choose how many emails to send <b>per project</b> if the lead hasn’t replied. You can choose a shorter sequence for people with several projects.</p>
+      <fieldset class="bid-choice rule" disabled>
+        <legend>One project</legend>
+        <div class="q">
+          <label><input type="radio" name="count" value="1 email only">First email only</label>
+          <label><input type="radio" name="count" value="2 emails (drop email 3)">+ 1 follow-up</label>
+          <label><input type="radio" name="count" value="3 emails">+ 2 follow-ups</label>
+        </div>
+        <output id="count-summary" aria-live="polite">Awaiting your choice</output>
+      </fieldset>
+      <fieldset class="bid-choice rule" disabled>
+        <legend>Several projects</legend>
+        <div class="q">
+          <label><input type="radio" name="multiple" value="1 email only">First email only</label>
+          <label><input type="radio" name="multiple" value="2 emails (drop email 3)">+ 1 follow-up</label>
+          <label><input type="radio" name="multiple" value="3 emails">+ 2 follow-ups</label>
+        </div>
+        <output id="multiple-summary" aria-live="polite">Awaiting your choice</output>
+      </fieldset>
+    </div>
+    <div class="card">
+      <h3>Review the drafts</h3>
+      <details id="prior" hidden><summary>Your saved version of Email 1</summary><p></p></details>
+      <div class="step"><div class="when">Email 1<small>after the bid</small></div><div class="bubble" contenteditable="false" data-id="Bid email 1, v2"><span class="ph">{first name}</span>, did y'all win this <span class="ph">{project}</span> over in <span class="ph">{city}</span>?<br><br>You should have a bid from us on the <span class="ph">{state term}</span>.<br><br>If everything looks good on it, just let us know how quick you need it.<br><br>We appreciate it.<br><br>Regards,<br><span class="ph">{sender name}</span><br>Pro SWPPP, LLC<br>www.ProSWPPP.com</div></div>
+      <h3>Optional follow-ups for new leads</h3>
+      <p class="muted" style="font-size:15px">Review both drafts below. Your choices above determine which ones to include. Each reply stays in the original project thread.</p>
+      <div class="step"><div class="when">Email 2<small>~4 weeks after the bid</small></div><div class="bubble" contenteditable="false" data-id="Bid email 2, v2"><span class="ph">{first name}</span>, checking back on this <span class="ph">{project}</span> over in <span class="ph">{city}</span>.<br><br>If it went your way, we can have the <span class="ph">{state term}</span> ready before you mobilize.<br><br>Regards,<br><span class="ph">{sender name}</span><br>Pro SWPPP, LLC<br>www.ProSWPPP.com</div></div>
+      <div class="step"><div class="when">Email 3<small>~6 weeks after the bid</small></div><div class="bubble" contenteditable="false" data-id="Bid email 3, v2"><span class="ph">{first name}</span>, last one on this <span class="ph">{project}</span>.<br><br>If you won it, let's get the <span class="ph">{state term}</span> going. If not, we'll get 'em on the next one.<br><br>Regards,<br><span class="ph">{sender name}</span><br>Pro SWPPP, LLC<br>www.ProSWPPP.com</div></div>
       <p class="muted" style="font-size:15px">Built from your rewrite of Email 1. <span class="ph">{state term}</span> is the state's own name from your list: CBMPP in Alabama, ES&amp;PC Plan in Georgia, SWPPP in Texas. <span class="ph">{city}</span> and the state come from the end of the project name ("7-Eleven - Florence, SC") or from a City and a State column on the bid sheet. A row with neither skips the city and says SWPPP. The subject is the project name plus the state term, like "UTMB CLC Parking Lot SWPPP". Each sender signs with their own name.</p>
-      <div class="q" role="radiogroup" aria-label="How many emails for new customers?">
-        <b>How many emails for new customers?</b>
-        <label><input type="radio" name="count" value="3 emails"> 3</label>
-        <label><input type="radio" name="count" value="2 emails (drop email 3)"> 2</label>
-        <label><input type="radio" name="count" value="1 email only"> Just 1</label>
-      </div>
     </div>
   </section>
 
@@ -110,32 +142,32 @@ button.ghost{background:transparent;color:var(--muted);border:1px solid var(--li
 
     <div class="card">
       <h3>A. New in the seat (last 6 months)</h3>
-      <div class="step"><div class="when">Message 1<small>they accept</small></div><div class="bubble" contenteditable="true" data-id="LinkedIn A, message 1">Hey <span class="ph">{first name}</span>, appreciate the connection. Congrats on the new seat at <span class="ph">{company}</span>. Who got stuck with the SWPPPs over there?</div></div>
-      <div class="step"><div class="when">Message 2<small>3 days later</small></div><div class="bubble" contenteditable="true" data-id="LinkedIn A, message 2">Hey <span class="ph">{first name}</span>, new guy always gets handed the sub list and the stormwater binder nobody wants. Happy to take the binder off your hands.</div></div>
-      <div class="step"><div class="when">Message 3<small>7 days later</small></div><div class="bubble" contenteditable="true" data-id="LinkedIn A, message 3">Hey <span class="ph">{first name}</span>, last one, I promise 😄 If a SWPPP ever lands on your desk, I'm the guy who actually picks up the phone.</div></div>
+      <div class="step"><div class="when">Message 1<small>they accept</small></div><div class="bubble" contenteditable="false" data-id="LinkedIn A, message 1">Hey <span class="ph">{first name}</span>, appreciate the connection. Congrats on the new seat at <span class="ph">{company}</span>. Who got stuck with the SWPPPs over there?</div></div>
+      <div class="step"><div class="when">Message 2<small>3 days later</small></div><div class="bubble" contenteditable="false" data-id="LinkedIn A, message 2">Hey <span class="ph">{first name}</span>, new guy always gets handed the sub list and the stormwater binder nobody wants. Happy to take the binder off your hands.</div></div>
+      <div class="step"><div class="when">Message 3<small>7 days later</small></div><div class="bubble" contenteditable="false" data-id="LinkedIn A, message 3">Hey <span class="ph">{first name}</span>, last one, I promise 😄 If a SWPPP ever lands on your desk, I'm the guy who actually picks up the phone.</div></div>
     </div>
 
     <div class="card">
       <h3>B. Your old contacts who moved</h3>
-      <div class="step"><div class="when">Message 1<small>they accept</small></div><div class="bubble" contenteditable="true" data-id="LinkedIn B, message 1">Hey <span class="ph">{first name}</span>, saw you jumped to <span class="ph">{new company}</span>. Congrats man. Doing SWPPPs at <span class="ph">{old company}</span> hasn't been the same without you. Who's handling stormwater over there?</div></div>
-      <div class="step"><div class="when">Message 2<small>4 days later</small></div><div class="bubble" contenteditable="true" data-id="LinkedIn B, message 2">Hey <span class="ph">{first name}</span>, if <span class="ph">{new company}</span> has anything coming up, send it my way. Same turnaround as the old days, just a new letterhead.</div></div>
+      <div class="step"><div class="when">Message 1<small>they accept</small></div><div class="bubble" contenteditable="false" data-id="LinkedIn B, message 1">Hey <span class="ph">{first name}</span>, saw you jumped to <span class="ph">{new company}</span>. Congrats man. Doing SWPPPs at <span class="ph">{old company}</span> hasn't been the same without you. Who's handling stormwater over there?</div></div>
+      <div class="step"><div class="when">Message 2<small>4 days later</small></div><div class="bubble" contenteditable="false" data-id="LinkedIn B, message 2">Hey <span class="ph">{first name}</span>, if <span class="ph">{new company}</span> has anything coming up, send it my way. Same turnaround as the old days, just a new letterhead.</div></div>
     </div>
 
     <div class="card">
       <h3>C. Whoever replaced them</h3>
-      <div class="step"><div class="when">Message 1<small>they accept</small></div><div class="bubble" contenteditable="true" data-id="LinkedIn C, message 1">Hey <span class="ph">{first name}</span>, appreciate the connection. We've done <span class="ph">{company}</span>'s SWPPPs for a while, so I figured I should say hi to the new precon boss.</div></div>
-      <div class="step"><div class="when">Message 2<small>4 days later</small></div><div class="bubble" contenteditable="true" data-id="LinkedIn C, message 2">Hey <span class="ph">{first name}</span>, anything on your desk that needs a SWPPP? Happy to bid it. Way cheaper than a stop-work order.</div></div>
+      <div class="step"><div class="when">Message 1<small>they accept</small></div><div class="bubble" contenteditable="false" data-id="LinkedIn C, message 1">Hey <span class="ph">{first name}</span>, appreciate the connection. We've done <span class="ph">{company}</span>'s SWPPPs for a while, so I figured I should say hi to the new precon boss.</div></div>
+      <div class="step"><div class="when">Message 2<small>4 days later</small></div><div class="bubble" contenteditable="false" data-id="LinkedIn C, message 2">Hey <span class="ph">{first name}</span>, anything on your desk that needs a SWPPP? Happy to bid it. Way cheaper than a stop-work order.</div></div>
     </div>
 
     <div class="card">
       <h3>D. People posting about stormwater or permits</h3>
-      <div class="step"><div class="when">Message 1<small>they accept</small></div><div class="bubble" contenteditable="true" data-id="LinkedIn D, message 1">Hey <span class="ph">{first name}</span>, saw your post about <span class="ph">{topic}</span>. <span class="ph">{one line about it}</span> Always nice to find another stormwater nerd.</div></div>
+      <div class="step"><div class="when">Message 1<small>they accept</small></div><div class="bubble" contenteditable="false" data-id="LinkedIn D, message 1">Hey <span class="ph">{first name}</span>, saw your post about <span class="ph">{topic}</span>. <span class="ph">{one line about it}</span> Always nice to find another stormwater nerd.</div></div>
       <p class="muted" style="font-size:15px">Each one is written for their post, and you see it before it goes. Then they get A's messages 2 and 3.</p>
     </div>
 
     <div class="card">
       <h3>InMail, if they don't accept in 2 weeks</h3>
-      <div class="step"><div class="when">InMail<small>day 14</small></div><div class="bubble" contenteditable="true" data-id="LinkedIn InMail"><div class="subj">Subject: SWPPPs at <span class="ph">{company}</span></div>Hey <span class="ph">{first name}</span>, congrats on the new role. I'm Derek, I run ProSWPPP. We write SWPPPs for GCs in <span class="ph">{state}</span> and we actually answer the phone. Worth 10 minutes?</div></div>
+      <div class="step"><div class="when">InMail<small>day 14</small></div><div class="bubble" contenteditable="false" data-id="LinkedIn InMail"><div class="subj">Subject: SWPPPs at <span class="ph">{company}</span></div>Hey <span class="ph">{first name}</span>, congrats on the new role. I'm Derek, I run ProSWPPP. We write SWPPPs for GCs in <span class="ph">{state}</span> and we actually answer the phone. Worth 10 minutes?</div></div>
     </div>
   </section>
 
@@ -143,8 +175,8 @@ button.ghost{background:transparent;color:var(--muted);border:1px solid var(--li
 </main>
 
 <div class="bar">
-  <span id="status" role="status" aria-live="polite">Changes save automatically</span>
-  <button id="reset" class="ghost" type="button">Undo my edits</button>
+  <span id="status" role="status" aria-live="polite">Loading saved edits…</span>
+  <button disabled id="reset" class="ghost" type="button">Undo draft edits this visit</button>
 </div>
 
 <script>
@@ -156,7 +188,13 @@ button.ghost{background:transparent;color:var(--muted);border:1px solid var(--li
   var status=document.getElementById('status');
   var bubbles=[].slice.call(document.querySelectorAll('.bubble[contenteditable]'));
   var notes=document.getElementById('notes');
-  var radios=[].slice.call(document.querySelectorAll('input[name=count]'));
+  var radios=Array.from(document.querySelectorAll('.bid-choice input'));
+  var reset=document.getElementById('reset');
+  var keys={count:'__count',multiple:'__count_multiple'};
+  var retry=document.createElement('button');
+  retry.type='button';
+  retry.hidden=true;
+  status.after(retry);
   function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
   function render(t){return esc(t).replace(/\{[^{}\n]{1,40}\}/g,function(m){return '<span class="ph">'+m+'</span>';}).replace(/\n/g,'<br>');}
   function text(b){
@@ -166,38 +204,106 @@ button.ghost{background:transparent;color:var(--muted);border:1px solid var(--li
     try{return b.innerText.replace(/\u00a0/g,' ').trim();}
     finally{if(closed)closed.open=false;}
   }
-  bubbles.forEach(function(b){b.dataset.orig=b.innerHTML;b.dataset.origText=text(b);});
-  function mark(b){b.classList.toggle('changed',text(b)!==b.dataset.origText);}
+  // Wait for saved drafts before allowing edits. Keep the original rewrite separate from v2.
+  bubbles.forEach(function(b){b.contentEditable='false';});
   function say(t){status.textContent=t;}
   function showBidPath(){
-    var selected=radios.find(function(r){return r.checked;});
-    var count=selected?parseInt(selected.value,10):3;
-    document.getElementById('bid-step-two').hidden=count<2;
-    document.getElementById('bid-step-three').hidden=count<3;
+    Object.keys(keys).forEach(function(name){
+      var selected=radios.find(function(r){return r.name===name && r.checked;});
+      var n=selected?parseInt(selected.value,10):0;
+      var line='Awaiting your choice';
+      if(n){
+        line=n===1?'Email 1 only':n===2?'Emails 1 and 2':'Emails 1, 2 and 3';
+        if(name==='multiple')line+=' per project. With 7 projects, up to '+(7*n)+' emails in total.';
+      }
+      document.getElementById(name+'-summary').textContent=line;
+    });
   }
-  var timers={};
-  function put(key,body){
-    return fetch(SB+'shared_page_edits_save',{method:'POST',headers:H,
-      body:JSON.stringify({p_slug:SLUG,p_item_key:key,p_body:body})}).then(function(r){return r.ok;}).catch(function(){return false;});
+  var pending=new Map(), saving=false;
+  function refreshReset(){
+    reset.disabled=!bubbles.some(function(b){return b.classList.contains('changed');});
   }
+  function mark(b){
+    b.classList.toggle('changed',text(b)!==b.dataset.origText);
+    refreshReset();
+  }
+  // Serialize writes so that a slow response cannot restore an older draft.
+  async function flush(){
+    if(saving || !pending.size)return;
+    saving=true;
+    retry.hidden=true;
+    say('Saving…');
+    try{
+      while(pending.size){
+        var [key,body]=pending.entries().next().value;
+        var response=await fetch(SB+'shared_page_edits_save',{method:'POST',headers:H,
+          body:JSON.stringify({p_slug:SLUG,p_item_key:key,p_body:body})});
+        if(!response.ok)throw Error();
+        if(pending.get(key)===body)pending.delete(key);
+      }
+      say('Saved for review');
+    }catch(e){
+      say('Changes still pending');
+      retry.textContent='Retry save';
+      retry.onclick=flush;
+      retry.hidden=false;
+    }finally{saving=false;}
+  }
+  var timer;
   function save(key,body){
-    say('Saving...');
-    clearTimeout(timers[key]);
-    timers[key]=setTimeout(function(){put(key,body).then(function(ok){say(ok?'Saved \u2713':'Not saved, check your connection');});},700);
+    pending.set(key,body);
+    say('Saving…');
+    clearTimeout(timer);
+    timer=setTimeout(flush,350);
   }
-  fetch(SB+'shared_page_edits_load',{method:'POST',headers:H,body:JSON.stringify({p_slug:SLUG})}).then(function(r){return r.ok?r.json():[];}).then(function(rows){
-    var m={};(rows||[]).forEach(function(r){m[r.item_key]=r.body;});
-    bubbles.forEach(function(b){var v=m[b.dataset.id];if(v&&v!==b.dataset.origText){b.innerHTML=render(v);}mark(b);});
-    if(notes&&m.__notes)notes.value=m.__notes;
-    radios.forEach(function(r){if(m.__count===r.value)r.checked=true;});
-    showBidPath();
-  }).catch(function(){});
-  bubbles.forEach(function(b){b.addEventListener('input',function(){mark(b);save(b.dataset.id,text(b));});});
-  if(notes)notes.addEventListener('input',function(){save('__notes',notes.value);});
-  radios.forEach(function(r){r.addEventListener('change',function(){showBidPath();save('__count',r.value);});});
-  document.getElementById('reset').addEventListener('click',function(){
-    bubbles.forEach(function(b){if(text(b)!==b.dataset.origText){clearTimeout(timers[b.dataset.id]);b.innerHTML=b.dataset.orig;mark(b);put(b.dataset.id,b.dataset.origText);}});
-    say('Back to the original \u2713');
+  window.addEventListener('beforeunload',function(e){
+    if(pending.size){e.preventDefault();e.returnValue='';}
+  });
+  async function load(){
+    retry.hidden=true;
+    say('Loading saved edits…');
+    try{
+      var response=await fetch(SB+'shared_page_edits_load',{method:'POST',headers:H,body:JSON.stringify({p_slug:SLUG})});
+      if(!response.ok)throw Error();
+      var rows=await response.json();
+      if(!Array.isArray(rows))throw Error();
+      var m=Object.create(null);
+      rows.forEach(function(r){m[r.item_key]=r.body;});
+      if(m['Bid email 1']){
+        var prior=document.getElementById('prior');
+        prior.querySelector('p').textContent=m['Bid email 1'];
+        prior.hidden=false;
+      }
+      bubbles.forEach(function(b){
+        if(typeof m[b.dataset.id]==='string')b.innerHTML=render(m[b.dataset.id]);
+        b.dataset.orig=b.innerHTML;
+        b.dataset.origText=text(b);
+        b.contentEditable='true';
+        b.addEventListener('input',function(){mark(b);save(b.dataset.id,text(b));});
+      });
+      if(notes)notes.value=m.__notes||'';
+      radios.forEach(function(r){
+        r.checked=m[keys[r.name]]===r.value;
+        r.addEventListener('change',function(){showBidPath();save(keys[r.name],r.value);});
+      });
+      document.querySelectorAll('.bid-choice').forEach(function(f){f.disabled=false;});
+      showBidPath();
+      say('Changes save automatically');
+    }catch(e){
+      say('Couldn’t load saved edits');
+      retry.textContent='Retry load';
+      retry.onclick=load;
+      retry.hidden=false;
+    }
+  }
+  load();
+  reset.addEventListener('click',function(){
+    bubbles.forEach(function(b){
+      if(!b.classList.contains('changed'))return;
+      b.innerHTML=b.dataset.orig;
+      mark(b);
+      save(b.dataset.id,b.dataset.origText);
+    });
   });
 })();
 </script>
