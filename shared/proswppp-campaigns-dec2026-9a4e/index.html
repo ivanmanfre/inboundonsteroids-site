@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Pro SWPPP — December Campaign Drafts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#F4F7F9; --card:#FFFFFF; --ink:#16334A; --muted:#5A7182; --line:#D8E3EA;
+  --blue:#126B9C; --blue-soft:#E6F1F8; --green:#23704F; --green-soft:#E4F2EA;
+  --bubble:#F7FAFC; --ph:#0E5E8C; --ph-bg:#DDEEF8; --edit:#FFF8E2;
+  --stage:#EEF3F7; --mail-bg:#FFFFFF; --mail-ink:#2B3844; --mail-border:#DCE5EC;
+  --display:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1A22; --card:#16242F; --ink:#E3EDF3; --muted:#9AB0BF; --line:#2A3C49;
+  --blue:#5DB2E3; --blue-soft:#183447; --green:#6CCB9D; --green-soft:#173427;
+  --bubble:#1B2C38; --ph:#9FD3F2; --ph-bg:#1E3D52; --edit:#3A3215;
+  --stage:#12202B; --mail-bg:#FFFFFF; --mail-ink:#2B3844; --mail-border:#2E4352;
+  color-scheme:dark;
+}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  height:100vh; height:100dvh;
+  display:grid; grid-template-rows:minmax(0,1fr) auto;
+  background:var(--bg); color:var(--ink);
+  font:16.5px/1.55 var(--body);
+}
+.wrap>*{flex-shrink:0}
+.wrap{
+  overflow:auto; scroll-padding-block:20px;
+  padding:28px max(16px,calc((100% - 728px)/2)) 36px;
+  display:flex; flex-direction:column; gap:26px;
+}
+h1,h2{font-family:var(--display); line-height:1.1; margin:0; text-wrap:balance}
+h1{font-size:clamp(30px,6vw,40px); font-weight:800}
+h2{font-size:26px; font-weight:800}
+p{margin:0}
+.muted{color:var(--muted)}
+.tip{
+  background:var(--blue-soft); border-radius:12px;
+  padding:12px 16px; font-weight:600; font-size:15.5px;
+}
+.card{
+  background:var(--card); border:1px solid var(--line);
+  border-radius:16px; overflow:hidden;
+  display:flex; flex-direction:column;
+}
+.card-head{
+  padding:18px 20px 14px;
+  display:flex; flex-direction:column; gap:10px;
+  border-bottom:1px solid var(--line);
+}
+.chips{display:flex; flex-wrap:wrap; gap:7px; list-style:none; padding:0; margin:0}
+.chips li{
+  background:var(--blue-soft); color:var(--blue);
+  border-radius:999px; padding:4px 11px;
+  font-size:13.5px; font-weight:600;
+}
+.chips li.ok{background:var(--green-soft); color:var(--green)}
+.subj-wrap{
+  display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;
+  font-size:14.5px; color:var(--muted);
+}
+.subj-label{font-weight:700; text-transform:uppercase; font-size:12px; letter-spacing:.05em}
+.subj-edit{
+  flex:1; min-width:200px;
+  background:var(--bubble); border:1px solid var(--line); border-radius:10px;
+  padding:7px 12px; color:var(--ink); font-weight:600; font-size:15px;
+  outline:none; cursor:text; transition:background .15s,border-color .15s;
+  overflow-wrap:anywhere;
+}
+.subj-edit:hover,.mail-body:hover{border-color:var(--blue)}
+.subj-edit:focus,.mail-body:focus{border-color:var(--blue); box-shadow:0 0 0 3px var(--blue-soft)}
+.subj-edit.changed,.mail-body.changed{background:var(--edit)!important}
+.stage{
+  background:var(--stage);
+  padding:18px;
+}
+.mail-shell{
+  max-width:600px; margin:0 auto;
+  background:var(--mail-bg); color:var(--mail-ink);
+  border:1px solid var(--mail-border); border-radius:10px;
+  padding:22px 24px;
+  box-shadow:0 2px 10px rgba(15,26,34,.05);
+}
+.mail-body{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:15.5px; line-height:1.62; color:#2B3844;
+  border:1px solid transparent; border-radius:8px;
+  padding:8px 10px; margin:-8px -10px;
+  outline:none; cursor:text; transition:background .15s,border-color .15s;
+  overflow-wrap:anywhere;
+}
+.mail-body.changed{color:#16334A}
+.mail-foot{
+  max-width:600px; margin:12px auto 0; text-align:center;
+  font:12px/1.5 Arial,sans-serif; color:var(--muted);
+}
+.ph{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:13px; background:#DDEEF8; color:#0E5E8C;
+  border-radius:5px; padding:1px 5px; font-weight:600;
+}
+.card-foot{
+  padding:16px 20px; border-top:1px solid var(--line);
+  display:flex; flex-direction:column; gap:12px;
+}
+.note-line{font-size:14px; color:var(--muted)}
+.notes-input{
+  width:100%; min-height:54px; resize:vertical;
+  border:1px solid var(--line); border-radius:10px;
+  padding:9px 12px; font:14.5px/1.45 var(--body);
+  background:var(--bubble); color:var(--ink);
+}
+.notes-input:focus{outline:none; border-color:var(--blue); box-shadow:0 0 0 3px var(--blue-soft)}
+.approve-row{
+  display:flex; flex-wrap:wrap; align-items:center;
+  justify-content:space-between; gap:10px;
+}
+.approve-meta{font-size:14px; font-weight:600; color:var(--muted)}
+.approve-meta.done{color:var(--green)}
+button{
+  font:700 16px var(--display); letter-spacing:.03em;
+  border:0; border-radius:11px; padding:11px 20px;
+  cursor:pointer; background:var(--blue); color:#fff;
+  transition:opacity .15s,transform .1s;
+}
+button:disabled{opacity:.5; cursor:default}
+button.approved{background:var(--green); color:#fff}
+button.ghost{
+  background:transparent; color:var(--muted);
+  border:1px solid var(--line); font-size:14.5px; padding:9px 15px;
+}
+.bar{
+  background:var(--card); border-top:1px solid var(--line);
+  padding:11px 16px calc(11px + env(safe-area-inset-bottom));
+  display:flex; gap:12px; justify-content:center; align-items:center; flex-wrap:wrap;
+}
+#status{font-size:14px; font-weight:600; color:var(--green); min-height:1.2em}
+[hidden]{display:none!important}
+@media(max-width:540px){
+  .wrap{padding-top:18px; gap:20px}
+  .card-head,.card-foot{padding:14px 15px}
+  .stage{padding:12px}
+  .mail-shell{padding:16px 15px}
+  .approve-row{flex-direction:column; align-items:stretch}
+  .approve-row button{width:100%}
+}
+</style>
+</head>
+<body>
+<main class="wrap" tabindex="0" aria-label="Campaign drafts for approval">
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <h1>Pro SWPPP · December Campaigns</h1>
+    <p class="tip">Tap any subject or email to edit wording directly. Everything saves automatically for Ivan. Approving here never sends an email on its own.</p>
+  </header>
+
+  <section class="card" aria-labelledby="c1">
+    <div class="card-head">
+      <h2 id="c1">1. TXR050000 Industrial Permit Renewal</h2>
+      <ul class="chips">
+        <li>Brevo + .co mailboxes</li>
+        <li class="ok">No discount · Reply-only</li>
+        <li>Feb 9, 2027 TCEQ deadline</li>
+      </ul>
+      <div class="subj-wrap">
+        <span class="subj-label">Subject</span>
+        <div class="subj-edit editable" contenteditable="false" data-id="TXR050000 subject"><span class="ph">{permit}</span> Texas industrial stormwater renewal</div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="mail-shell">
+        <div class="mail-body editable" contenteditable="false" data-id="TXR050000 body"><span class="ph">{first name}</span>,<br><br>It's just Derek with Pro SWPPP.<br><br>TCEQ extended the Texas industrial stormwater permit (TXR050000) renewal deadline to February 9, 2027 since a lot of companies ran into issues renewing while TCEQ was down.<br><br>Did <span class="ph">{operator}</span> already get <span class="ph">{permit}</span> renewed, or do you still need help getting it done before the deadline?<br><br>We can handle the whole renewal start to finish... the updated SWPPP, the filings, all of it.<br><br>Want us to take it from here? Just reply and we'll get started.<br><br>We appreciate your business.<br><br>Regards,<br>Derek E. Chinners - Founder<br>Pro SWPPP, LLC</div>
+      </div>
+      <div class="mail-foot">
+        Pro SWPPP, LLC · 17904 W Lake Houston Pkwy, STE 303, Atascocita, TX 77346 · Unsubscribe<br>
+        On the .co mailboxes this uses each mailbox's sender name &amp; signature.
+      </div>
+    </div>
+    <div class="card-foot">
+      <p class="note-line">Already-renewed permits and No Exposure (TXRNE) accounts are filtered out before anything sends, and Brevo + .co are deduped so nobody gets hit twice.</p>
+      <textarea class="notes-input" data-note="__notes_txr05" placeholder="Optional note for Ivan on this email…"></textarea>
+      <div class="approve-row">
+        <span class="approve-meta" data-approve-status="__approve_txr05">Awaiting approval</span>
+        <button type="button" disabled data-approve="__approve_txr05" data-label="Approve Renewal Email">Approve Renewal Email</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="c2">
+    <div class="card-head">
+      <h2 id="c2">2. Christmas Email (Existing Customers)</h2>
+      <ul class="chips">
+        <li>Brevo · Existing customers</li>
+        <li class="ok">$100 referral bonus</li>
+        <li>Jan 5 Q1 check-in already queued</li>
+      </ul>
+      <div class="subj-wrap">
+        <span class="subj-label">Subject</span>
+        <div class="subj-edit editable" contenteditable="false" data-id="Christmas subject">Merry Christmas from Pro SWPPP!</div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="mail-shell">
+        <div class="mail-body editable" contenteditable="false" data-id="Christmas body"><span class="ph">{first name}</span>,<br><br>It's just Derek with Pro SWPPP.<br><br>We just want to thank you for being a loyal customer of Pro SWPPP and wish you a Merry Christmas and Happy New Year!<br><br>And... Who else do you know that needs a SWPPP heading into 2027? Take advantage of our $100 referral bonus... and that includes additional PM's in your own company that haven't heard of us.<br><br>We appreciate your business.<br><br>Regards,<br>Derek E. Chinners - Founder<br>Pro SWPPP, LLC</div>
+      </div>
+      <div class="mail-foot">
+        Pro SWPPP, LLC - 17904 W Lake Houston Pkwy, STE 303, Atascocita, TX 77346 · Unsubscribe
+      </div>
+    </div>
+    <div class="card-foot">
+      <p class="note-line">Matches the Easter &amp; July 4th customer Brevo emails. The Q1 2027 customer check-in is already queued in Brevo for January 5.</p>
+      <textarea class="notes-input" data-note="__notes_christmas" placeholder="Optional note for Ivan on this email…"></textarea>
+      <div class="approve-row">
+        <span class="approve-meta" data-approve-status="__approve_christmas">Awaiting approval</span>
+        <button type="button" disabled data-approve="__approve_christmas" data-label="Approve Christmas Email">Approve Christmas Email</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="bar">
+  <span id="status" role="status" aria-live="polite">Loading saved edits…</span>
+  <button disabled id="reset" class="ghost" type="button">Undo text edits this visit</button>
+</div>
+
+<script>
+(function(){
+  var SB="https://bjbvqvzbzczjbatgmccb.supabase.co/rest/v1/rpc/";
+  var ANON="sb_publishable_Q-kfisfhqxXV5xiIhCduMQ_QSIflf4h";
+  var SLUG="proswppp-campaigns-dec2026-9a4e";
+  var H={"apikey":ANON,"Authorization":"Bearer "+ANON,"Content-Type":"application/json"};
+  var status=document.getElementById('status');
+  var editables=[].slice.call(document.querySelectorAll('.editable'));
+  var notes=[].slice.call(document.querySelectorAll('[data-note]'));
+  var approveBtns=[].slice.call(document.querySelectorAll('[data-approve]'));
+  var reset=document.getElementById('reset');
+  var retry=document.createElement('button');
+  retry.type='button';
+  retry.hidden=true;
+  status.after(retry);
+
+  function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function render(t){
+    return esc(t)
+      .replace(/\{[^{}\n]{1,40}\}/g,function(m){return '<span class="ph">'+m+'</span>';})
+      .replace(/\n/g,'<br>');
+  }
+  function text(el){return el.innerText.replace(/\u00a0/g,' ').trim();}
+  function say(t){status.textContent=t;}
+
+  var pending=new Map(), saving=false, timer;
+  function refreshReset(){
+    reset.disabled=!editables.some(function(el){return el.classList.contains('changed');});
+  }
+  function mark(el){
+    el.classList.toggle('changed',text(el)!==el.dataset.origText);
+    refreshReset();
+  }
+  function setApproveUI(key,val){
+    var btn=document.querySelector('[data-approve="'+key+'"]');
+    var meta=document.querySelector('[data-approve-status="'+key+'"]');
+    var isOk=Boolean(val && val.indexOf('approved')===0);
+    btn.classList.toggle('approved',isOk);
+    btn.textContent=isOk?'Approved ✓ (click to undo)':btn.dataset.label;
+    meta.classList.toggle('done',isOk);
+    meta.textContent=isOk?'Approved ('+val.replace(/^approved\s*/,'').trim()+')':'Awaiting approval';
+  }
+  async function flush(){
+    if(saving||!pending.size)return;
+    saving=true; retry.hidden=true; say('Saving…');
+    try{
+      while(pending.size){
+        var entry=pending.entries().next().value;
+        var key=entry[0], body=entry[1];
+        var r=await fetch(SB+'shared_page_edits_save',{method:'POST',headers:H,
+          body:JSON.stringify({p_slug:SLUG,p_item_key:key,p_body:body})});
+        if(!r.ok)throw Error('save_'+r.status);
+        if(pending.get(key)===body)pending.delete(key);
+      }
+      say('Saved for Ivan');
+    }catch(e){
+      say('Changes still pending');
+      retry.textContent='Retry save';
+      retry.onclick=flush;
+      retry.hidden=false;
+    }finally{saving=false;}
+  }
+  function save(key,body){
+    pending.set(key,body);
+    say('Saving…');
+    clearTimeout(timer);
+    timer=setTimeout(flush,350);
+  }
+  window.addEventListener('beforeunload',function(e){
+    if(pending.size){e.preventDefault();e.returnValue='';}
+  });
+
+  async function load(){
+    retry.hidden=true; say('Loading saved edits…');
+    try{
+      var r=await fetch(SB+'shared_page_edits_load',{method:'POST',headers:H,body:JSON.stringify({p_slug:SLUG})});
+      if(!r.ok)throw Error('load_'+r.status);
+      var rows=await r.json();
+      if(!Array.isArray(rows))throw Error('bad_rows');
+      var m=Object.create(null);
+      rows.forEach(function(row){m[row.item_key]=row.body;});
+      editables.forEach(function(el){
+        if(typeof m[el.dataset.id]==='string')el.innerHTML=render(m[el.dataset.id]);
+        el.dataset.orig=el.innerHTML;
+        el.dataset.origText=text(el);
+        el.contentEditable='true';
+        el.addEventListener('input',function(){mark(el);save(el.dataset.id,text(el));});
+      });
+      notes.forEach(function(ta){
+        ta.value=m[ta.dataset.note]||'';
+        ta.addEventListener('input',function(){save(ta.dataset.note,ta.value);});
+      });
+      approveBtns.forEach(function(btn){
+        var k=btn.dataset.approve;
+        setApproveUI(k,m[k]||'');
+        btn.disabled=false;
+        btn.addEventListener('click',function(){
+          var next=btn.classList.contains('approved')?'':'approved '+new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'});
+          setApproveUI(k,next);
+          save(k,next);
+        });
+      });
+      say('Changes save automatically');
+    }catch(e){
+      say('Couldn’t load saved edits');
+      retry.textContent='Retry load';
+      retry.onclick=load;
+      retry.hidden=false;
+    }
+  }
+  load();
+
+  reset.addEventListener('click',function(){
+    editables.forEach(function(el){
+      if(!el.classList.contains('changed'))return;
+      el.innerHTML=el.dataset.orig;
+      mark(el);
+      save(el.dataset.id,el.dataset.origText);
+    });
+  });
+})();
+</script>
+</body>
+</html>
