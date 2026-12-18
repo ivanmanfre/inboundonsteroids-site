@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Concept: the first release of noew&#x27;s energy-forecast app</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&amp;family=Rubik:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3FAFF;--ink:#05092F;--paper:#FFFFFF;--paper2:#E9F5FF;--mid:#515471;--line:rgba(5,9,47,.16);--accent:#053FE8;--accent-ink:#FFFFFF;--accent-line:#053FE8;--dark:#05092F;--dark-ink:#FFFFFF;--accent-a:rgba(5,63,232,.38);--accent-b:rgba(5,63,232,.16);--grid:rgba(255,255,255,.07);--chip-line:rgba(255,255,255,.4);--f-body:Rubik, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;--f-display:Poppins, Rubik, system-ui, sans-serif;--dw:600;--ls:-0.02em;--radius:16px;--chip-r:999px;--shadow:0 24px 60px rgba(0,0,0,.14)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--f-display);font-weight:var(--dw);margin:0;letter-spacing:var(--ls)}
+.eyebrow{font-size:18px;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:12px;margin:0 0 18px}
+.eyebrow:before{content:"";width:12px;height:12px;background:var(--accent);flex:none}
+/* top bar */
+.top{position:absolute;z-index:5;left:0;right:0;top:0;padding:22px 0;color:var(--dark-ink)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.mark{font:var(--dw) 30px/1 var(--f-display);letter-spacing:var(--ls)}
+.mark i{font-style:normal;color:var(--accent)}
+.prep{text-align:right;font-size:18px;line-height:1.3;opacity:.9}
+.prep b{display:block;font-weight:600}
+/* hero */
+.hero{position:relative;background:var(--dark);color:var(--dark-ink);min-height:min(100vh,860px);display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;overflow:hidden;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:-20%;z-index:-2;background:radial-gradient(60% 50% at 78% 30%,var(--accent-a) 0,transparent 70%),radial-gradient(50% 50% at 10% 90%,var(--accent-b) 0,transparent 70%);animation:drift 18s ease-in-out infinite alternate}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent,#000 40%,#000 70%,transparent);animation:grid 30s linear infinite}
+@keyframes drift{to{transform:translate3d(-4%,3%,0) scale(1.08)}}
+@keyframes grid{to{background-position:64px 64px,64px 64px}}
+.hero .wrap{padding-top:104px;padding-bottom:48px;width:100%;min-width:0;position:relative}
+.hero h1{font-size:clamp(38px,4.8vw,62px);line-height:1.02;max-width:980px}
+.hero .txt{position:relative;z-index:2}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln span{display:block;transform:translateY(105%);animation:up .9s cubic-bezier(.2,.7,.1,1) forwards}
+.hero h1 em{font-style:normal;color:var(--accent)}
+@keyframes up{to{transform:none}}
+.lede{max-width:720px;margin:20px 0 0;font-size:19px;opacity:0;animation:fade 1s .7s forwards}
+@keyframes fade{to{opacity:.92}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;max-width:980px}
+.chips button{font:500 18px/1.2 var(--f-body);color:inherit;background:transparent;cursor:pointer;border:1px solid var(--chip-line);padding:6px 12px 6px 14px;border-radius:var(--chip-r);opacity:.5;transition:all .35s;display:inline-flex;gap:8px;align-items:center}
+.chips button:after{content:"\2192";opacity:.6}
+.chips button.lit{opacity:1;background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.chips button:hover,.chips button:focus-visible,.chips button.hot{opacity:1;background:var(--accent);color:var(--accent-ink);border-color:var(--accent);transform:translateY(-2px)}
+.chips button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.chipcap{margin:14px 0 0;font-size:18px;opacity:.8}
+.concept{position:absolute;right:24px;bottom:18px;z-index:3;font-size:18px;background:rgba(0,0,0,.45);padding:6px 12px;color:#fff;backdrop-filter:blur(4px)}
+/* hero route map */
+.hmap{position:absolute;right:24px;top:92px;width:min(44vw,600px);z-index:1}
+.hmap svg{display:block;width:100%;height:auto;overflow:visible}
+.hmap .arc{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:var(--len) var(--len);stroke-dashoffset:var(--len);opacity:.8}
+.hmap .arc.on{stroke-dashoffset:0;transition:stroke-dashoffset 1.3s cubic-bezier(.4,.1,.2,1)}
+.hmap .gd{fill:rgba(255,255,255,.16)}
+.hmap .pin{cursor:pointer}
+.hmap .pin circle.d{fill:var(--dark);stroke:var(--accent);stroke-width:3;transition:fill .3s,r .3s}
+.hmap .pin.lit circle.d,.hmap .pin.hot circle.d{fill:var(--accent)}
+.hmap .pin circle.pl{fill:none;stroke:var(--accent);stroke-width:2;opacity:0}
+.hmap .pin.lit circle.pl{animation:ping 2.6s ease-out infinite}
+@keyframes ping{0%{r:7;opacity:.8}100%{r:26;opacity:0}}
+.hmap .pin text{font:500 18px var(--f-body);fill:#fff;opacity:.85;paint-order:stroke;stroke:var(--dark);stroke-width:5px}
+.hmap .origin circle{fill:var(--accent)}
+.hmap .origin text{font:600 18px var(--f-body);fill:var(--accent);paint-order:stroke;stroke:var(--dark);stroke-width:5px}
+.hmap .pk{fill:#fff}
+.hmapcap{display:none}
+/* sections */
+section{padding:84px 0}
+h2{font-size:clamp(32px,4.6vw,58px);line-height:1.08;max-width:900px}
+.sub{max-width:720px;margin:18px 0 0;font-size:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;margin-top:40px;border-top:2px solid var(--ink)}
+.stat{padding:22px 22px 22px 0}
+.stat b{display:block;font:var(--dw) clamp(40px,5vw,64px)/1 var(--f-display);letter-spacing:var(--ls)}
+.stat span{display:block;margin-top:8px}
+.stat small{display:block;margin-top:6px;font-size:18px;opacity:.7}
+/* timeline */
+.tl{position:relative;margin:44px 0 0;padding-left:34px}
+.tl:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .fill{position:absolute;left:8px;top:6px;width:2px;height:0;background:var(--accent-line);transition:height 1.6s cubic-bezier(.3,.6,.2,1)}
+.ev{position:relative;padding:0 0 30px;opacity:0;transform:translateY(14px);transition:all .7s}
+.ev.in{opacity:1;transform:none}
+.ev:before{content:"";position:absolute;left:-34px;top:8px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.ev.latest:before{background:var(--accent);border-color:var(--ink)}
+.ev .d{font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.ev p{margin:4px 0 0;max-width:760px}
+.ev a{font-size:18px}
+/* stage */
+.stage{background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:flex;flex-wrap:wrap;margin:34px 0 0;border:2px solid var(--ink);background:var(--paper)}
+.steps button{flex:1 1 220px;text-align:left;font:500 18px/1.3 var(--f-body);padding:14px 18px;border:0;border-right:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;transition:background .25s,color .25s}
+.steps button:last-child{border-right:0}
+.steps button b{display:block;font-weight:600;opacity:.65;letter-spacing:.08em;text-transform:uppercase}
+.steps button.on{background:var(--ink);color:var(--bg)}
+.steps button.on b{color:var(--accent);opacity:1}
+.device{margin-top:28px;background:var(--paper);border:2px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);position:relative}
+.dbar{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:2px solid var(--ink);flex-wrap:wrap}
+.dots{display:flex;gap:7px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--ink);opacity:.2}
+.dbar .u{flex:1;min-width:160px;font-size:18px;opacity:.75}
+.dbar .lab{font-weight:600;background:var(--accent);color:var(--accent-ink);padding:2px 12px}
+.screen{display:none;padding:30px 26px 34px}
+.screen.on{display:block;animation:in .5s}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.screen h3{font-size:clamp(28px,3.4vw,42px);line-height:1.1}
+.screen .cap{margin:10px 0 22px;max-width:760px}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.col{display:flex;flex-direction:column;gap:20px;min-width:0}
+.lbl{font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw button,.pk button{font:500 18px/1.2 var(--f-body);padding:9px 16px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:var(--chip-r);cursor:pointer;transition:all .2s}
+.sw button:hover,.pk button:hover{transform:translateY(-2px)}
+.sw button.on,.pk button.on{background:var(--ink);color:var(--bg)}
+.sw button.on{box-shadow:0 0 0 3px var(--accent)}
+.pk button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--ink)}
+.pk{display:flex;flex-wrap:wrap;gap:8px}
+.card{border:2px solid var(--ink);padding:20px 22px;background:var(--paper);border-radius:var(--radius)}
+.card.accent{background:var(--accent);color:var(--accent-ink)}
+.card .k{font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px}
+.card h4{font:var(--dw) 28px/1.15 var(--f-display);margin:0 0 8px;letter-spacing:var(--ls)}
+.card p{margin:0 0 8px}
+.kv{display:grid;grid-template-columns:minmax(120px,.8fr) 1.4fr;gap:0;margin-top:10px}
+.kv div{padding:9px 0;border-top:1px solid currentColor;border-color:rgba(127,127,127,.4)}
+.kv div:nth-child(odd){font-weight:600}
+.shop{border:2px solid var(--ink);background:var(--paper);border-radius:var(--radius);overflow:hidden;display:grid;grid-template-columns:130px 1fr}
+.shop .ph{background:linear-gradient(160deg,var(--paper2),var(--line));position:relative;min-height:150px}
+.shop .ph:before{content:"Sample image";position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mid);padding:8px}
+.shop .bd{padding:16px 18px}
+.shop .bd .k{font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px}
+.shop .bd h4{font:var(--dw) 24px/1.15 var(--f-display);margin:0;letter-spacing:var(--ls)}
+.shop .bd .pr{font-weight:600;margin:4px 0 8px}
+.shop .bd ul{margin:0;padding:0;list-style:none}
+.shop .bd li{padding:6px 0;border-top:1px solid var(--line)}
+.shop .bd li b{font-weight:600}
+@media(max-width:480px){.shop{grid-template-columns:1fr}.shop .ph{min-height:110px}}
+.flash{animation:flash .9s}
+@keyframes flash{0%{background:var(--accent);color:var(--accent-ink)}100%{background:transparent}}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:10px 12px 10px 0;border-bottom:2px solid var(--ink)}
+.tbl td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr{animation:in .45s both}
+.twrap{overflow-x:auto}
+.chain{display:flex;align-items:stretch;gap:0;position:relative;flex-wrap:wrap}
+.node{flex:1 1 118px;border:2px solid var(--ink);background:var(--paper);padding:14px 16px;position:relative;margin-right:-2px;transition:background .3s,color .3s}
+.node b{display:block;font-weight:600}
+.node.hot{background:var(--accent);color:var(--accent-ink)}
+.node small{display:block;font-size:18px;opacity:.8}
+.pkt{position:absolute;left:0;top:-10px;width:18px;height:18px;border-radius:50%;background:var(--accent);border:2px solid var(--ink);z-index:2;pointer-events:none;opacity:0}
+.checks label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);cursor:pointer}
+.checks input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--ink);flex:none}
+.prog{height:10px;background:var(--line);margin:8px 0 0;border-radius:var(--chip-r);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--accent-line);transition:width .6s}
+.cta{font:600 18px/1 var(--f-body);padding:16px 26px;background:var(--ink);color:var(--bg);border:2px solid var(--ink);border-radius:var(--chip-r);cursor:pointer;transition:transform .2s,box-shadow .2s;align-self:flex-start}
+.cta:hover{transform:translateY(-2px);box-shadow:4px 4px 0 var(--accent)}
+.result{display:none}
+.result.on{display:block;animation:in .6s}
+.tick{display:inline-block;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--accent-ink);text-align:center;line-height:34px;font-weight:700;margin-right:10px;animation:pop .5s}
+@keyframes pop{from{transform:scale(0)}60%{transform:scale(1.25)}}
+.cursor{position:absolute;z-index:10;width:26px;height:26px;pointer-events:none;opacity:0;transition:left .8s cubic-bezier(.4,.1,.2,1),top .8s cubic-bezier(.4,.1,.2,1),opacity .3s}
+.cursor svg{width:26px;height:26px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.hint{margin:16px 0 0;font-size:18px;opacity:.75}
+/* close */
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:36px}
+.pt{border-top:2px solid var(--ink);padding-top:16px}
+.pt h4{font:var(--dw) 26px/1.15 var(--f-display);margin:0 0 8px;letter-spacing:var(--ls)}
+.pt p{margin:0}
+footer{background:var(--dark);color:var(--dark-ink);padding:54px 0}
+footer h5{margin:0 0 10px;font:600 18px var(--f-body);letter-spacing:.1em;text-transform:uppercase}
+footer ol{margin:0;padding-left:26px}
+footer li{margin:0 0 8px}
+footer a{color:var(--accent);overflow-wrap:anywhere}
+footer .fine{margin:26px 0 0;opacity:.85;max-width:820px}
+.reveal{opacity:0;transform:translateY(18px);transition:all .8s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:600px){.tbl thead{display:none}.tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}.tbl tr{padding:12px 0;border-bottom:1px solid var(--line)}.tbl td{border:0;padding:3px 0}.tbl td:before{content:attr(data-l);display:block;font-weight:600;letter-spacing:.06em;text-transform:uppercase}.prep{display:none}section{padding:60px 0}.concept{position:static;align-self:flex-start;margin:0 24px 18px}.hero .wrap{padding-top:96px;padding-bottom:22px}.hmap{position:relative;right:auto;top:auto;width:100%;max-width:420px;margin:18px auto 0}.hmap .pin text{display:none}.screen{padding:22px 16px 26px}}
+@media(min-width:601px) and (max-width:1000px){.hmap{position:relative;right:auto;top:auto;width:min(70%,460px);margin:16px 0 0}}
+@media(min-width:1001px){.hero .txt{max-width:50%}.hero h1{max-width:100%}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}.hero h1 .ln span{transform:none}.lede{opacity:.92}.ev,.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="mark" id="mark"></div><div class="prep" id="prep"></div></div></header>
+<main>
+<div class="hero"><div class="wrap">
+ <div class="txt"><p class="eyebrow" id="h-eyebrow"></p>
+ <h1 id="h-title"></h1></div>
+ <div class="hmap" id="h-map" aria-hidden="true"></div>
+ <div class="txt"><p class="lede" id="h-lede"></p>
+ <div class="chips" id="h-chips" role="group" aria-label="Markets"></div><p class="chipcap" id="h-chipcap"></p></div>
+</div><div class="concept" id="h-concept"></div></div>
+
+<section id="facts"><div class="wrap">
+ <p class="eyebrow" id="f-eyebrow"></p><h2 id="f-title"></h2><p class="sub" id="f-sub"></p>
+ <div class="stats" id="f-stats"></div>
+ <div class="tl" id="f-tl"><div class="fill"></div></div>
+</div></section>
+
+<section class="stage" id="demo"><div class="wrap">
+ <p class="eyebrow" id="d-eyebrow"></p><h2 id="d-title"></h2><p class="sub" id="d-sub"></p>
+ <div class="steps" id="steps"></div>
+ <div class="device" id="device"><div class="dbar"><div class="dots"><i></i><i></i><i></i></div><div class="u" id="d-url"></div><div class="lab" id="d-lab"></div></div><div id="screens"></div>
+ <div class="cursor" id="cursor"><svg viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/></svg></div></div>
+ <p class="hint" id="d-hint"></p>
+</div></section>
+
+<section id="close"><div class="wrap">
+ <p class="eyebrow" id="c-eyebrow"></p><h2 id="c-title"></h2><p class="sub" id="c-body"></p>
+ <div class="pts" id="c-pts"></div>
+</div></section>
+</main>
+<footer><div class="wrap"><h5 id="s-h"></h5><ol id="s-list"></ol><p class="fine" id="s-fine"></p></div></footer>
+
+<script id="data" type="application/json">{"content": {"meta": {"lang": "en", "title": "Concept: the first release of noew's energy-forecast app", "prepared_for_label": "Concept for the", "prepared_for": "noew founding team", "concept_label": "Concept · not commissioned by noew", "footer": "Concept for INNONEERS, drawn in INNONEERS' visual style as an example of a pitch to a live project. It was not made by INNONEERS, and it was not requested by or sent to noew. Facts about noew come from the funding coverage listed above. Figures marked sample data are invented for the demo and are not noew's."}, "hero": {"eyebrow": "Concept for INNONEERS · noew's app launch", "title_lines": ["Your watch knows the night.", "Your calendar knows the day.", "**One app turns both into the next 12 hours.**"], "lede": "On 11 December 2026 Amsterdam's noew announced a €400,000 pre-seed to prepare its app and supplements for commercial launch. The app reads Apple Watch sleep, heart rate variability and activity, adds calendar and location, and forecasts energy up to 12 hours ahead. This is how INNONEERS could shape the first release.", "chips": ["Short night", "Stressful workday", "Social event", "Hard training"], "chips_caption": "Four sachet formulas, one for each situation in the announcement. Tap one to open it in the demo."}, "facts": {"eyebrow": "Where the project stands", "title": "Founded in September. Funded in December. Launch next.", "sub": "Every fact below comes from the funding coverage of 11 December 2026.", "stats": [{"value": "€400k", "label": "pre-seed round", "note": "backed by 12 angel investors"}, {"value": "4,000", "label": "people on the waitlist ahead of launch", "note": "from 43 countries"}, {"value": "12 h", "label": "how far ahead the app forecasts energy"}, {"value": "4", "label": "supplement formulas in sachet format, one per situation"}], "timeline": [{"date": "September 2026", "text": "noew is founded in Amsterdam.", "src": "vb"}, {"date": "11 December 2026", "text": "noew announces a €400,000 pre-seed backed by 12 angel investors, with 4,000 people from 43 countries on its waitlist.", "src": "vb"}, {"date": "Next", "text": "The money goes to the predictive technology, to preparing the app and supplements for commercial launch, and to international expansion. Health-conscious Apple Watch users come first; other wearables are planned.", "src": "rx"}]}, "demo": {"eyebrow": "Try it", "title": "The first release, seen from the user's side.", "sub": "Three screens, all clickable. Pick a situation, follow the data, then choose what ships first.", "url_label": "Concept · first-release view, not the noew app", "label": "Concept", "hint": "Concept only. Where a figure says sample data, it is invented for the demo.", "autoplay": ["work", "social", "sleep"], "screens": [{"tab": "The first user journey", "title": "One morning, four possible days.", "caption": "Pick a situation. The table shows what the announcement confirms and what the first release would still have to answer. The answers are questions, not findings.", "left": [{"type": "switch", "key": "sit", "label": "Situation", "default": "sleep", "options": [{"id": "sleep", "label": "Short night", "vals": {"sit_name": "Short night", "sit_text": "insufficient sleep", "watch": "Sleep 5 h 10 min, heart rate variability below the user's usual, sample data", "cal": "09:00 stand-up, 14:00 client call, sample data", "forecast": "Energy dip expected around 15:00, sample data", "q": "Does the user want the reason behind the dip, or only what to do about it?"}}, {"id": "work", "label": "Stressful workday", "vals": {"sit_name": "Stressful workday", "sit_text": "stressful workdays", "watch": "Sleep 7 h, heart rate variability lower than last week, sample data", "cal": "Back-to-back meetings 10:00 to 17:00, sample data", "forecast": "Steady until 13:00, then a long slide, sample data", "q": "Should the advice arrive before the first meeting, or in the gap the calendar shows at 12:30?"}}, {"id": "social", "label": "Social event", "vals": {"sit_name": "Social event", "sit_text": "social events", "watch": "Sleep 7 h 40 min, normal recovery, sample data", "cal": "20:00 dinner and drinks, sample data", "forecast": "Fine through the day, a late evening ahead, sample data", "q": "Is the useful moment the afternoon before the event, or the morning after it?"}}, {"id": "training", "label": "Hard training", "vals": {"sit_name": "Hard training", "sit_text": "intense physical activity", "watch": "Sleep 7 h 20 min, high activity yesterday, sample data", "cal": "18:30 interval session, sample data", "forecast": "Peak needed at 18:30, recovery from 20:00, sample data", "q": "Does the app read the session from the calendar, or wait for the watch to see it?"}}]}, {"type": "table", "cols": ["Layer", "The announcement says", "In the first release"], "rows": [["Watch", "Apple Watch sleep, heart rate variability and physical activity", "{watch}"], ["Calendar", "Calendar information feeds the forecast", "{cal}"], ["Location", "Location information feeds the forecast", "What does location change in the forecast for a day like this?"], ["Forecast", "Energy levels up to 12 hours ahead", "{forecast}"], ["Advice", "Nutrition advice, and when a supplement may be useful", "{q}"]]}], "right": [{"type": "card", "eyebrow": "Situation", "title": "{sit_name}", "body": "One of the four situations the sachet formulas are designed for: {sit_text}.", "tone": "accent"}, {"type": "shop", "eyebrow": "What the user sees, sample screen", "title": "Sachet for {sit_name}", "price": "Sample screen", "rows": ["Forecast: {forecast}", "Suggested time to take it: 13:30, sample data", "One tap to reorder, sample flow"]}, {"type": "stats", "items": [{"label": "Forecast window", "value": "Up to 12 hours"}, {"label": "Wearable first", "value": "Apple Watch"}, {"label": "Sachet formulas", "value": "4"}, {"label": "Waitlist", "value": "4,000 in 43 countries"}]}, {"type": "card", "eyebrow": "Questions for the first release", "body": "Where should the app show delivery dates? What should someone see if delivery is not available in their country?"}]}, {"tab": "Where systems connect", "title": "From the wrist to the sachet.", "caption": "The user sees one forecast and one suggestion. Behind it sit four joins: the watch, the calendar, the forecast and the order. Each one has to work on the first open.", "left": [{"type": "chain", "nodes": [{"label": "Apple Watch", "sub": "Sleep, HRV, activity"}, {"label": "Calendar, location", "sub": "The plans for the day"}, {"label": "Energy forecast", "sub": "Up to 12 hours ahead"}, {"label": "Advice", "sub": "Food, and when a sachet helps"}], "caption": "How could the app connect these steps?"}, {"type": "table", "cols": ["Join", "What has to work", "Sample data"], "rows": [["Watch to app", "Permission to read sleep, heart rate variability and activity on first open", "3 of 3 granted"], ["Calendar", "Read-only access to the day's events", "6 events today"], ["Forecast", "A curve for the next 12 hours, redrawn when the plans change", "Redrawn every 2 hours"], ["Order", "From the suggestion to payment and delivery of the sachets", "Delivered in 2 days"]]}], "right": [{"type": "card", "tone": "accent", "eyebrow": "Where Qyral comes in", "title": "Advice the user can act on.", "body": "INNONEERS helped build the e-commerce web platform for Qyral's personalised products and integrated its payment system with the delivery process. Here the same join sits between the advice and the sachet."}, {"type": "checklist", "id": "audit", "title": "Launch readiness, sample result", "items": [{"text": "Watch permissions explained before they are asked", "on": true}, {"text": "Forecast readable in five seconds", "on": true}, {"text": "Suggestion links to the matching sachet"}, {"text": "Reorder in one tap, payment and delivery joined"}]}, {"type": "card", "body": "Ready: {audit_done} of {audit_total}. Sample data, tick the boxes to see it move."}]}, {"tab": "Scope of the first release", "title": "Choose what ships to the waitlist first.", "caption": "4,000 people are waiting. A tight first release gets the forecast into their hands sooner. Pick the features and the plan updates.", "left": [{"type": "picker", "key": "scope", "label": "First release", "min": 1, "default": ["watch", "calendar", "forecast", "advice"], "items": [{"id": "watch", "label": "Apple Watch sync"}, {"id": "calendar", "label": "Calendar read"}, {"id": "location", "label": "Location signal"}, {"id": "forecast", "label": "12-hour forecast"}, {"id": "advice", "label": "Nutrition advice"}, {"id": "order", "label": "Sachet ordering"}, {"id": "reminders", "label": "Timed reminders"}, {"id": "wearables", "label": "Other wearables"}]}, {"type": "card", "eyebrow": "First release", "title": "{scope_count} of 8 features", "body": "{scope_list}. The other {scope_rest} wait for the first read from the waitlist.", "rows": [{"k": "Weeks 1 to 2", "v": "Discovery with the founders, map every data permission"}, {"k": "Weeks 3 to 8", "v": "Build the first release, test it with a sample group of 200 from the waitlist"}, {"k": "Weeks 9 to 12", "v": "Open to more of the waitlist, read what people use, plan the next release"}]}], "right": [{"type": "checklist", "id": "plan", "title": "What the first release would measure", "items": [{"text": "Forecast against how the user said the day felt", "on": true}, {"text": "Share of suggestions opened, by situation", "on": true}, {"text": "Sachet reorders after the first box"}, {"text": "Which of the four situations comes up most"}]}, {"type": "cta", "label": "Lock the scope", "result_eyebrow": "Scope locked, sample", "result_title": "Release 1: {scope_count} features", "result_body": "{scope_list}. Reviews at week 8 and week 12, covering {plan_done} of {plan_total} measures. Sample plan, built for this concept."}]}]}, "close": {"eyebrow": "How it could work", "title": "One team from forecast to sachet.", "body": "INNONEERS is a software engineering team in Lviv that turns ideas into market-ready products, from concept refinement to launch, across web, mobile and AI. The concept above is how the first release of noew's app could take shape.", "points": [{"title": "Concept to launch", "text": "Refine the first release with the founders, then build it, with no handover between teams."}, {"title": "Payment joined to delivery", "text": "The same kind of join INNONEERS integrated for Qyral, from the suggestion to the sachet at the door."}, {"title": "Scale on demand", "text": "Grow or shrink the team as the waitlist turns into users."}]}, "sources_title": "Sources", "sources": [{"id": "vb", "title": "Vestbee, Dutch noew lands €400k to personalise supplement recommendations using wearable data", "date": "11 Dec 2026", "url": "https://www.vestbee.com/insights/articles/noew-lands-400k"}, {"id": "rx", "title": "RecodeX Pro, Noew Raises €400K Pre-Seed to Tailor Supplements to Wearable Data", "date": "11 Dec 2026", "url": "https://recodex.pro/noew-raises-400k-pre-seed-to-tailor-supplements-to-wearable/"}, {"id": "iq", "title": "INNONEERS, Qyral case study: Scaling a Personalized Skincare Platform", "date": "read 12 Dec 2026", "url": "https://innoneers.com/cases/qyral/"}, {"id": "ih", "title": "INNONEERS, services: Startup Studio, web, mobile and AI", "date": "read 12 Dec 2026", "url": "https://innoneers.com/"}]}, "brand": {"wordmark": "INNONEERS", "wordmark_dot": ".", "style": "soft", "colors": {"bg": "#F3FAFF", "ink": "#05092F", "paper": "#FFFFFF", "paper2": "#E9F5FF", "mid": "#515471", "line": "rgba(5,9,47,.16)", "accent": "#053FE8", "accent_ink": "#FFFFFF", "accent_line": "#053FE8", "dark": "#05092F", "dark_ink": "#FFFFFF"}, "fonts": {"body": "Rubik, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif", "display": "Poppins, Rubik, system-ui, sans-serif", "display_weight": 600, "display_tracking": "-0.02em", "google_url": "https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Rubik:wght@400;500;600&display=swap"}}}</script>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('data').textContent),C=D.content,B=D.brand;
+var $=function(i){return document.getElementById(i)};
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- static parts ---------- */
+$('mark').innerHTML=esc(B.wordmark)+'<i>'+esc(B.wordmark_dot||'')+'</i>';
+$('prep').innerHTML=esc(C.meta.prepared_for_label)+'<b>'+esc(C.meta.prepared_for)+'</b>';
+$('h-eyebrow').textContent=C.hero.eyebrow;
+$('h-title').innerHTML=C.hero.title_lines.map(function(l,i){return '<span class="ln"><span style="animation-delay:'+(i*.12+.1)+'s">'+l.replace(/\*\*(.+?)\*\*/g,'<em>$1</em>')+'</span></span>'}).join('');
+$('h-lede').textContent=C.hero.lede;
+$('h-concept').textContent=C.meta.concept_label;
+var chips=C.hero.chips||[];$('h-chips').innerHTML=chips.map(function(c){return '<button type="button" data-m="'+esc(c)+'" title="Open '+esc(c)+' in the demo">'+esc(c)+'</button>'}).join('');$('h-chipcap').textContent=C.hero.chips_caption||'';
+var chipEls=[].slice.call($('h-chips').children),pinEls={};
+(function(){var M=C.hero.map;if(!M)return;var NS='http://www.w3.org/2000/svg',W=640,H=560;function X(lo){return (lo+12)*14.55}function Y(la){return (62-la)*20.7}
+ var svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 '+W+' '+H);var h='';
+ for(var la=36;la<=62;la+=2.5)for(var lo=-12;lo<=32;lo+=2.5)h+='<circle class="gd" cx="'+X(lo).toFixed(1)+'" cy="'+Y(la).toFixed(1)+'" r="1.6"/>';
+ var ox=X(M.origin.lon),oy=Y(M.origin.lat);
+ M.points.forEach(function(p,i){var x=X(p.lon),y=Y(p.lat),mx=(ox+x)/2,my=Math.min(oy,y)-Math.hypot(x-ox,y-oy)*.22,d='M'+ox.toFixed(1)+' '+oy.toFixed(1)+' Q'+mx.toFixed(1)+' '+my.toFixed(1)+' '+x.toFixed(1)+' '+y.toFixed(1);
+  h+='<path class="arc" id="arc'+i+'" d="'+d+'" style="--len:900"/>'});
+ M.points.forEach(function(p,i){var x=X(p.lon),y=Y(p.lat),lr=x>ox?1:-1;h+='<g class="pin" data-m="'+esc(p.label)+'" tabindex="0" role="button" aria-label="Open '+esc(p.label)+' in the demo"><circle class="pl" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="7"/><circle class="d" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="7"/><text x="'+(x+(p.dx!=null?p.dx:(lr>0?14:-14))).toFixed(1)+'" y="'+(y+(p.dy||6)).toFixed(1)+'" text-anchor="'+(p.anchor||(lr>0?'start':'end'))+'">'+esc(p.label)+'</text></g>'});
+ h+='<g class="origin"><circle cx="'+ox.toFixed(1)+'" cy="'+oy.toFixed(1)+'" r="9"/><text x="'+(ox-16).toFixed(1)+'" y="'+(oy+34).toFixed(1)+'" text-anchor="end">'+esc(M.origin.label)+'</text></g>';
+ h+=M.points.map(function(p,i){return '<circle class="pk" r="4" opacity="0"><animateMotion dur="3.2s" begin="'+(1.2+i*.4).toFixed(1)+'s" repeatCount="indefinite"><mpath href="#arc'+i+'"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="3.2s" begin="'+(1.2+i*.4).toFixed(1)+'s" repeatCount="indefinite"/></circle>'}).join('');
+ svg.innerHTML=h;$('h-map').appendChild(svg);
+ [].forEach.call(svg.querySelectorAll('.pin'),function(g){pinEls[g.getAttribute('data-m')]=g;g.addEventListener('click',function(){openMarket(g.getAttribute('data-m'))});g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openMarket(g.getAttribute('data-m'))}})});
+ window.__arcs=function(n){var a=svg.querySelectorAll('.arc');for(var i=0;i<a.length;i++){var L=a[i].getTotalLength();a[i].style.setProperty('--len',L);if(i<n)a[i].classList.add('on')}}})();
+setTimeout(function(){window.__arcs&&window.__arcs(0);for(var i=0;i<chipEls.length;i++){(function(n){setTimeout(function(){chipEls[n].classList.add('lit');var pg=pinEls[chipEls[n].getAttribute('data-m')];if(pg)pg.classList.add('lit');var a=document.getElementById('arc'+n);if(a)a.classList.add('on')},reduce?0:700+n*170)})(i)}},50);
+chipEls.forEach(function(b){var m=b.getAttribute('data-m');b.addEventListener('click',function(){openMarket(m)});b.addEventListener('mouseenter',function(){if(pinEls[m])pinEls[m].classList.add('hot')});b.addEventListener('mouseleave',function(){if(pinEls[m])pinEls[m].classList.remove('hot')})});
+$('f-eyebrow').textContent=C.facts.eyebrow;$('f-title').textContent=C.facts.title;$('f-sub').textContent=C.facts.sub||'';
+$('f-stats').innerHTML=C.facts.stats.map(function(s){return '<div class="stat"><b data-n="'+esc(s.value)+'">'+esc(s.value)+'</b><span>'+esc(s.label)+'</span>'+(s.note?'<small>'+esc(s.note)+'</small>':'')+'</div>'}).join('');
+var srcs=C.sources;function srcLink(id){var i=srcs.findIndex(function(s){return s.id===id});return i<0?'':' <a href="'+esc(srcs[i].url)+'" rel="noopener" target="_blank" aria-label="source '+(i+1)+'"><sup style="font-size:18px">'+(i+1)+'</sup></a>'}
+var tl=$('f-tl');C.facts.timeline.forEach(function(e,i,a){var d=el('div','ev'+(i===a.length-1?' latest':''));d.innerHTML='<div class="d">'+esc(e.date)+'</div><p>'+esc(e.text)+(e.src?srcLink(e.src):'')+'</p>';tl.appendChild(d)});
+$('d-eyebrow').textContent=C.demo.eyebrow;$('d-title').textContent=C.demo.title;$('d-sub').textContent=C.demo.sub||'';
+$('d-url').textContent=C.demo.url_label;$('d-lab').textContent=C.demo.label;$('d-hint').textContent=C.demo.hint||'';
+$('c-eyebrow').textContent=C.close.eyebrow;$('c-title').textContent=C.close.title;$('c-body').textContent=C.close.body;
+$('c-pts').innerHTML=C.close.points.map(function(p){return '<div class="pt reveal"><h4>'+esc(p.title)+'</h4><p>'+esc(p.text)+'</p></div>'}).join('');
+$('s-h').textContent=C.sources_title||'Sources';
+$('s-list').innerHTML=srcs.map(function(s){return '<li>'+esc(s.title)+', '+esc(s.date)+'. <a href="'+esc(s.url)+'" rel="noopener" target="_blank">'+esc(s.url.replace(/^https?:\/\//,'').slice(0,70))+'</a></li>'}).join('');
+$('s-fine').textContent=C.meta.footer;
+/* ---------- demo engine ---------- */
+var S={vals:{},checks:{},picks:{}};
+var screens=C.demo.screens,stepsEl=$('steps'),screensEl=$('screens'),cur=0,dyn=[];
+function fill(t){return String(t).replace(/\{(\w+)\}/g,function(m,k){return S.vals[k]!=null?S.vals[k]:m})}
+function applySwitch(c,id){var o=c.options.find(function(x){return x.id===id})||c.options[0];S.vals[c.key]=o.id;S.vals[c.key+'_label']=o.label;for(var k in (o.vals||{}))S.vals[k]=o.vals[k];dyn.forEach(function(f){f()})}
+function pickCount(c){var ids=S.picks[c.key];S.vals[c.key+'_count']=ids.length;S.vals[c.key+'_rest']=c.items.length-ids.length;S.vals[c.key+'_list']=c.items.filter(function(i){return ids.indexOf(i.id)>-1}).map(function(i){return i.label}).join(', ')||'none yet'}
+function bindText(node,tpl){var f=function(){var n=fill(tpl);if(node.textContent!==n){node.textContent=n;if(node.dataset.live){node.classList.remove('flash');void node.offsetWidth;node.classList.add('flash')}}};node.dataset.live='';f();node.dataset.live='1';dyn.push(f);return node}
+function T(tag,cls,tpl){var e=el(tag,cls);bindText(e,tpl);return e}
+var builders={
+ switch:function(c){var w=el('div');w.appendChild(el('p','lbl',esc(c.label)));var sw=el('div','sw');c.options.forEach(function(o){var b=el('button',null,esc(o.label));b.dataset.id=o.id;b.onclick=function(){setSwitch(c,o.id)};sw.appendChild(b)});w.appendChild(sw);c._sw=sw;applySwitch(c,c.default||c.options[0].id);dyn.push(function(){[].forEach.call(sw.children,function(b){b.classList.toggle('on',b.dataset.id===S.vals[c.key])})});return w},
+ stats:function(c){var g=el('div','kv');c.items.forEach(function(i){g.appendChild(T('div',null,i.label));g.appendChild(T('div',null,i.value))});return g},
+ card:function(c){var d=el('div','card'+(c.tone==='accent'?' accent':''));if(c.eyebrow)d.appendChild(T('p','k',c.eyebrow));if(c.title)d.appendChild(T('h4',null,c.title));if(c.body)d.appendChild(T('p',null,c.body));if(c.rows){var g=el('div','kv');c.rows.forEach(function(r){g.appendChild(T('div',null,r.k));g.appendChild(T('div',null,r.v))});d.appendChild(g)}return d},
+ table:function(c){var w=el('div','twrap'),t=el('table','tbl');w.appendChild(t);var last='';function draw(){var rows=c.rows_by?(c.rows_by[S.vals[c.bind]]||c.rows_by[Object.keys(c.rows_by)[0]]):c.rows;var h='<thead><tr>'+c.cols.map(function(x){return '<th>'+esc(x)+'</th>'}).join('')+'</tr></thead><tbody>'+rows.map(function(r,i){return '<tr style="animation-delay:'+i*.07+'s">'+r.map(function(x,j){return '<td data-l="'+esc(c.cols[j]||'')+'">'+esc(fill(x))+'</td>'}).join('')+'</tr>'}).join('')+'</tbody>';if(h!==last){last=h;t.innerHTML=h}}draw();dyn.push(draw);return w},
+ chain:function(c){var w=el('div'),ch=el('div','chain'),nodes=[];c.nodes.forEach(function(n){var d=el('div','node');d.appendChild(T('b',null,n.label));if(n.sub)d.appendChild(T('small',null,n.sub));ch.appendChild(d);nodes.push(d)});var p=el('div','pkt');ch.appendChild(p);w.appendChild(ch);if(c.caption)w.appendChild(T('p','hint',c.caption));
+  var run=function(){if(!ch.offsetWidth||reduce)return;var i=0;nodes.forEach(function(n){n.classList.remove('hot')});(function step(){if(i>=nodes.length){setTimeout(function(){nodes.forEach(function(n){n.classList.remove('hot')})},900);return}var n=nodes[i];n.classList.add('hot');p.style.opacity=1;p.style.transition='left .6s ease,top .6s ease';p.style.left=(n.offsetLeft+n.offsetWidth/2-9)+'px';p.style.top=(n.offsetTop-10)+'px';i++;setTimeout(step,650)})()};
+  c._run=run;dyn.push(function(){});return w},
+ checklist:function(c){var w=el('div','checks');if(c.title)w.appendChild(el('p','lbl',esc(c.title)));S.checks[c.id]=S.checks[c.id]||c.items.map(function(i){return !!i.on});var pr=el('div','prog'),bar=el('i');pr.appendChild(bar);var sync=function(){var n=S.checks[c.id].filter(Boolean).length;S.vals[c.id+'_done']=n;S.vals[c.id+'_total']=c.items.length;bar.style.width=(100*n/c.items.length)+'%'};
+  c.items.forEach(function(it,i){var l=el('label'),cb=el('input');cb.type='checkbox';cb.checked=S.checks[c.id][i];cb.onchange=function(){S.checks[c.id][i]=cb.checked;sync();dyn.forEach(function(f){f()})};l.appendChild(cb);l.appendChild(el('span',null,esc(it.text)+(it.src?srcLink(it.src):'')));w.appendChild(l)});w.appendChild(pr);sync();return w},
+ picker:function(c){var w=el('div');w.appendChild(el('p','lbl',esc(c.label)));var pk=el('div','pk');S.picks[c.key]=(c.default||[]).slice();pickCount(c);c.items.forEach(function(it){var b=el('button',null,esc(it.label));b.dataset.id=it.id;b.onclick=function(){var a=S.picks[c.key],i=a.indexOf(it.id);if(i>-1){if(a.length<=(c.min||0))return;a.splice(i,1)}else a.push(it.id);pickCount(c);dyn.forEach(function(f){f()})};pk.appendChild(b)});w.appendChild(pk);dyn.push(function(){[].forEach.call(pk.children,function(b){b.classList.toggle('on',S.picks[c.key].indexOf(b.dataset.id)>-1)})});return w},
+ shop:function(c){var d=el('div','shop');d.appendChild(el('div','ph'));var b=el('div','bd');b.appendChild(T('p','k',c.eyebrow||''));b.appendChild(T('h4',null,c.title));b.appendChild(T('p','pr',c.price));var u=el('ul');c.rows.forEach(function(r){var li=el('li');li.appendChild(T('span',null,r));u.appendChild(li)});b.appendChild(u);d.appendChild(b);return d},
+ cta:function(c){var w=el('div','col'),b=el('button','cta',esc(c.label)),r=el('div','card accent result');r.appendChild(el('p','k','<span class="tick">&#10003;</span>'+esc(c.result_eyebrow||'Done')));r.appendChild(T('h4',null,c.result_title));r.appendChild(T('p',null,c.result_body));b.onclick=function(){r.classList.remove('on');void r.offsetWidth;r.classList.add('on')};w.appendChild(b);w.appendChild(r);return w}
+};
+function setSwitch(c,id){applySwitch(c,id)}
+screens.forEach(function(sc,i){
+ var b=el('button',i===0?'on':'','<b>Step '+(i+1)+'</b>'+esc(sc.tab));b.onclick=function(){go(i)};stepsEl.appendChild(b);
+ var s=el('div','screen'+(i===0?' on':''));s.appendChild(el('h3',null,esc(sc.title)));s.appendChild(el('p','cap',esc(sc.caption)));
+ var g=el('div','grid'),l=el('div','col'),r=el('div','col');(sc.left||[]).forEach(function(c){l.appendChild(builders[c.type](c))});(sc.right||[]).forEach(function(c){r.appendChild(builders[c.type](c))});g.appendChild(l);g.appendChild(r);s.appendChild(g);screensEl.appendChild(s);sc._el=s;sc._comps=(sc.left||[]).concat(sc.right||[])});
+dyn.forEach(function(f){f()});
+function go(i){cur=i;[].forEach.call(stepsEl.children,function(b,n){b.classList.toggle('on',n===i)});screens.forEach(function(s,n){s._el.classList.toggle('on',n===i)});dyn.forEach(function(f){f()});screens[i]._comps.forEach(function(c){if(c._run)setTimeout(c._run,250)})}
+function openMarket(label){var sw=screens[0]._comps.find(function(c){return c.type==='switch'});if(!sw)return;var o=sw.options.find(function(x){return x.label===label});if(!o)return;userTouched=true;$('cursor').style.opacity=0;setSwitch(sw,o.id);go(0);var d=$('device');d.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
+/* ---------- hero moment: a cursor drives the first screen once ---------- */
+var played=false;
+function autoplay(){if(played||reduce)return;played=true;var cu=$('cursor'),dev=$('device'),sc=screens[0],sw=sc._comps.find(function(c){return c.type==='switch'});if(!sw||!C.demo.autoplay)return;var ids=C.demo.autoplay;
+ var btns=function(id){return sw._sw.querySelector('[data-id="'+id+'"]')};var i=0;
+ (function step(){if(i>=ids.length){cu.style.opacity=0;return}var b=btns(ids[i]);if(!b){return}var r=b.getBoundingClientRect(),d=dev.getBoundingClientRect();cu.style.opacity=1;cu.style.left=(r.left-d.left+r.width/2-4)+'px';cu.style.top=(r.top-d.top+r.height/2-4)+'px';
+ setTimeout(function(){if(userTouched)return;setSwitch(sw,ids[i]);i++;setTimeout(step,1300)},900)})()}
+var userTouched=false;$('device').addEventListener('pointerdown',function(){userTouched=true;$('cursor').style.opacity=0});
+/* ---------- scroll reveals ---------- */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;if(t.classList.contains('ev')){t.classList.add('in');var evs=[].slice.call(document.querySelectorAll('.ev'));var last=evs.filter(function(x){return x.classList.contains('in')}).length;$('f-tl').querySelector('.fill').style.height=(100*last/evs.length)+'%'}else if(t.classList.contains('reveal')){t.classList.add('in')}else if(t.id==='device'){setTimeout(autoplay,500);go(cur)}else if(t.classList.contains('stat')){}io.unobserve(t)})},{threshold:.25});
+[].forEach.call(document.querySelectorAll('.ev,.reveal'),function(n,i){n.style.transitionDelay=(n.classList.contains('ev')?0:(i%3)*.1)+'s';io.observe(n)});io.observe($('device'));
+if(reduce){[].forEach.call(document.querySelectorAll('.ev,.reveal'),function(n){n.classList.add('in')});$('f-tl').querySelector('.fill').style.height='100%'}
+window.__ready=true;
+})();
+</script>
+<script>(function(){try{var L=localStorage,S=sessionStorage;if(/[?&]me=1/.test(location.search))L.setItem('ios_me','1');if(L.getItem('ios_me')||S.getItem('ios_po'))return;S.setItem('ios_po','1');var v=L.getItem('ios_v');if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);L.setItem('ios_v',v)}fetch('https://n8n.ivanmanfredi.com/webhook/page-open?p=innoneers-39c56bf997c5&v='+v+'&r='+encodeURIComponent(document.referrer||''),{mode:'no-cors',keepalive:true})}catch(e){}})();</script>
+</body>
+</html>
