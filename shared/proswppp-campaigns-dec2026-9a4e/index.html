@@ -159,14 +159,14 @@ button.ghost{
 <main class="wrap" tabindex="0" aria-label="Campaign drafts for approval">
   <header style="display:flex;flex-direction:column;gap:10px">
     <h1>Pro SWPPP · December Campaigns</h1>
-    <p class="tip">Tap any subject or email to edit wording directly. Everything saves automatically for Ivan. Approving here never sends an email on its own.</p>
+    <p class="tip">Tap the renewal subject or email to edit the wording directly. Everything saves automatically for Ivan. Approving here never sends an email on its own.</p>
   </header>
 
   <section class="card" aria-labelledby="c1">
     <div class="card-head">
       <h2 id="c1">1. TXR050000 Industrial Permit Renewal</h2>
       <ul class="chips">
-        <li>Brevo + .co mailboxes</li>
+        <li>Goes out from the .co mailboxes</li>
         <li class="ok">No discount · Reply-only</li>
         <li>Feb 9, 2027 TCEQ deadline</li>
       </ul>
@@ -180,12 +180,13 @@ button.ghost{
         <div class="mail-body editable" contenteditable="false" data-id="TXR050000 body"><span class="ph">{first name}</span>,<br><br>It's just Derek with Pro SWPPP.<br><br>TCEQ extended the Texas industrial stormwater permit (TXR050000) renewal deadline to February 9, 2027 since a lot of companies ran into issues renewing while TCEQ was down.<br><br>Did <span class="ph">{operator}</span> already get <span class="ph">{permit}</span> renewed, or do you still need help getting it done before the deadline?<br><br>We can handle the whole renewal start to finish... the updated SWPPP, the filings, all of it.<br><br>Want us to take it from here? Just reply and we'll get started.<br><br>We appreciate your business.<br><br>Regards,<br>Derek E. Chinners - Founder<br>Pro SWPPP, LLC</div>
       </div>
       <div class="mail-foot">
-        Pro SWPPP, LLC · 17904 W Lake Houston Pkwy, STE 303, Atascocita, TX 77346 · Unsubscribe<br>
-        On the .co mailboxes this uses each mailbox's sender name &amp; signature.
+        Pro SWPPP, LLC · 17904 W Lake Houston Pkwy, STE 303, Atascocita, TX 77346<br>
+        If you'd rather not hear from us about this, just reply "no thanks".<br><br>
+        <em>These two lines go at the bottom of the email. Each .co mailbox uses its own sender name &amp; signature.</em>
       </div>
     </div>
     <div class="card-foot">
-      <p class="note-line">Already-renewed permits and No Exposure (TXRNE) accounts are filtered out before anything sends, and Brevo + .co are deduped so nobody gets hit twice.</p>
+      <p class="note-line">Already-renewed permits and No Exposure (TXRNE) accounts are filtered out before anything sends, and nobody gets this email twice.</p>
       <textarea class="notes-input" data-note="__notes_txr05" placeholder="Optional note for Ivan on this email…"></textarea>
       <div class="approve-row">
         <span class="approve-meta" data-approve-status="__approve_txr05">Awaiting approval</span>
@@ -199,17 +200,18 @@ button.ghost{
       <h2 id="c2">2. Christmas Email (Existing Customers)</h2>
       <ul class="chips">
         <li>Brevo · Existing customers</li>
+        <li class="ok">Sent December 21</li>
         <li class="ok">$100 referral bonus</li>
         <li>Jan 5 Q1 check-in already queued</li>
       </ul>
       <div class="subj-wrap">
         <span class="subj-label">Subject</span>
-        <div class="subj-edit editable" contenteditable="false" data-id="Christmas subject">Merry Christmas from Pro SWPPP!</div>
+        <div class="subj-edit">Merry Christmas from Pro SWPPP!</div>
       </div>
     </div>
     <div class="stage">
       <div class="mail-shell">
-        <div class="mail-body editable" contenteditable="false" data-id="Christmas body"><span class="ph">{first name}</span>,<br><br>It's just Derek with Pro SWPPP.<br><br>We just want to thank you for being a loyal customer of Pro SWPPP and wish you a Merry Christmas and Happy New Year!<br><br>And... Who else do you know that needs a SWPPP heading into 2027? Take advantage of our $100 referral bonus... and that includes additional PM's in your own company that haven't heard of us.<br><br>We appreciate your business.<br><br>Regards,<br>Derek E. Chinners - Founder<br>Pro SWPPP, LLC</div>
+        <div class="mail-body"><span class="ph">{first name}</span>,<br><br>It's just Derek with Pro SWPPP.<br><br>We just want to thank you for being a loyal customer of Pro SWPPP and wish you a Merry Christmas and Happy New Year!<br><br>And... Who else do you know that needs a SWPPP heading into 2027? Take advantage of our $100 referral bonus... and that includes additional PM's in your own company that haven't heard of us.<br><br>We appreciate your business.<br><br>Regards,<br>Derek E. Chinners - Founder<br>Pro SWPPP, LLC</div>
       </div>
       <div class="mail-foot">
         Pro SWPPP, LLC - 17904 W Lake Houston Pkwy, STE 303, Atascocita, TX 77346 · Unsubscribe
@@ -219,8 +221,7 @@ button.ghost{
       <p class="note-line">Matches the Easter &amp; July 4th customer Brevo emails. The Q1 2027 customer check-in is already queued in Brevo for January 5.</p>
       <textarea class="notes-input" data-note="__notes_christmas" placeholder="Optional note for Ivan on this email…"></textarea>
       <div class="approve-row">
-        <span class="approve-meta" data-approve-status="__approve_christmas">Awaiting approval</span>
-        <button type="button" disabled data-approve="__approve_christmas" data-label="Approve Christmas Email">Approve Christmas Email</button>
+        <span class="approve-meta done">Already sent, nothing to approve</span>
       </div>
     </div>
   </section>
