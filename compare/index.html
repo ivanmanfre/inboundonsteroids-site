@@ -1,138 +1,19 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Pricing | InboundOnSteroids</title>
-  <meta name="description" content="Full service from $3k a month, plus $1k a month per extra team account.">
-  <link rel="icon" type="image/png" href="/assets/favicon.png">
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
-  <style>
-    /* /compare tier comparison, reuses the Black Box tokens + the-box grammar */
-    .cmp-head { margin-bottom: clamp(30px, 4.5vw, 52px); }
-    .cmp-head .h1 { margin-bottom: 10px; }
-
-    .cmp-grid { display: flex; gap: clamp(18px, 2.6vw, 30px); align-items: stretch; }
-    .cmp-box {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      padding: clamp(28px, 3vw, 40px) clamp(24px, 2.6vw, 36px) clamp(26px, 2.8vw, 34px);
-    }
-
-    .cmp-priceline { display: flex; align-items: baseline; gap: 10px; margin: 18px 0 24px; }
-    .cmp-price {
-      font-family: var(--sans); font-weight: 800; letter-spacing: -0.035em;
-      font-size: clamp(50px, 6vw, 68px); line-height: 0.9; color: var(--ink);
-    }
-    .cmp-per { font-family: var(--sans); font-weight: 700; font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
-
-    /* includes: NO divider lines, generous air */
-    .cmp-inc { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 15px; }
-    .cmp-inc li {
-      position: relative; padding-left: 26px;
-      font-family: var(--sans); font-weight: 500; font-size: 16.5px; line-height: 1.4; color: var(--ink);
-    }
-    .cmp-inc li::before { content: ''; position: absolute; left: 0; top: 8px; width: 9px; height: 9px; background: var(--ink); }
-    .cmp-inc li.cmp-inc--all { font-weight: 700; }
-    .cmp-inc li.cmp-inc--new::before { background: var(--red); }
-
-    .cmp-spacer { flex: 1; min-height: 30px; }
-
-    /* estimate: the NUMBER is the hero, math is a quiet caption */
-    .cmp-est { border-top: 2px solid var(--ink); padding-top: 18px; }
-    .cmp-est-label {
-      font-family: var(--sans); font-weight: 700; font-size: 12px; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--muted); margin-bottom: 14px;
-    }
-
-    /* Config A: three ramp numbers, clean, no boxes */
-    .cmp-ramp { display: flex; gap: clamp(18px, 3vw, 36px); }
-    .cmp-ramp-cell { display: flex; flex-direction: column; }
-    .cmp-ramp-val { font-family: var(--sans); font-weight: 800; letter-spacing: -0.02em; font-size: clamp(30px, 3.4vw, 40px); line-height: 1; color: var(--ink); }
-    .cmp-ramp-mo { font-family: var(--sans); font-weight: 700; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 7px; }
-    .cmp-ramp--red .cmp-ramp-val { color: var(--red); }
-
-    /* Config B: one big number + one-line math */
-    .cmp-big { font-family: var(--sans); font-weight: 800; letter-spacing: -0.03em; font-size: clamp(44px, 5vw, 60px); line-height: 0.9; color: var(--red); }
-    .cmp-big .u { font-size: 16px; font-weight: 700; letter-spacing: 0; color: var(--muted); }
-    .cmp-mathline { font-family: var(--serif); font-style: italic; font-size: 15px; line-height: 1.5; color: var(--muted); margin-top: 14px; }
-    .cmp-mathline b { font-style: normal; font-weight: 700; color: var(--ink); }
-
-    .cmp-note { font-family: var(--serif); font-style: italic; font-size: 14px; line-height: 1.5; color: var(--muted); margin-top: 14px; }
-    .cmp-note b { font-style: normal; font-weight: 700; color: var(--ink); }
-    .cmp-combined { font-family: var(--sans); font-weight: 700; font-size: 15px; line-height: 1.4; color: var(--ink); margin-top: 14px; }
-
-    .cmp-foot { margin-top: clamp(28px, 3.6vw, 44px); font-family: var(--serif); font-size: 14.5px; line-height: 1.55; color: var(--muted); max-width: 780px; }
-    .cmp-foot b { font-weight: 700; color: var(--ink); font-style: normal; }
-
-    @media (max-width: 860px) { .cmp-grid { flex-direction: column; } }
-  </style>
+  <title>LinkedIn outreach pricing | InboundOnSteroids</title>
+  <meta name="description" content="LinkedIn outreach starting from $2,500 a month.">
+  <link rel="canonical" href="https://inboundonsteroids.com/#offer">
+  <meta http-equiv="refresh" content="0; url=/#offer">
 </head>
 <body>
-
-  <header class="nav-wrap">
-    <nav class="nav" aria-label="Primary">
-      <span class="wordmark"><span class="wm-a">INBOUND</span><span class="wm-on">ON</span><span class="wm-b">STEROIDS</span></span>
-    </nav>
-  </header>
-
   <main>
-    <section class="section" aria-label="Pricing">
-      <div class="cmp-head">
-        <div class="sec-label">PRICING</div>
-        <h1 class="h1">One service. Add accounts as you grow.</h1>
-        <p class="sec-strap">Content, outreach and conversations run through to the booked call. Extra team accounts widen the reach.</p>
-      </div>
-
-      <div class="cmp-grid">
-
-        <!-- FULL SERVICE -->
-        <div class="the-box cmp-box">
-          <div class="warn-row">
-            <span class="warn-sq" aria-hidden="true"></span>
-            <span class="warn-head">FULL SERVICE</span>
-          </div>
-          <div class="cmp-priceline">
-            <span class="cmp-price">$3,000</span>
-            <span class="cmp-per">/ mo</span>
-          </div>
-          <ul class="cmp-inc">
-            <li>Daily content in your voice</li>
-            <li>Lead magnets that capture leads</li>
-            <li>Warm outreach to people engaging with you</li>
-            <li>Prospecting beyond your audience, with a personalised resource or insight</li>
-            <li>Every conversation run to a booked call</li>
-            <li>Shared Slack and a monthly review</li>
-          </ul>
-        </div>
-        <!-- EXTRA TEAM ACCOUNT -->
-        <div class="the-box cmp-box">
-          <div class="warn-row">
-            <span class="warn-sq" aria-hidden="true"></span>
-            <span class="warn-head">EXTRA TEAM ACCOUNT</span>
-          </div>
-          <div class="cmp-priceline">
-            <span class="cmp-price">+$1,000</span>
-            <span class="cmp-per">/ mo each</span>
-          </div>
-          <ul class="cmp-inc">
-            <li class="cmp-inc--new">Outreach from a co-founder's or sales rep's profile</li>
-            <li class="cmp-inc--new">A wider pool of buyers for each account</li>
-            <li>Replies handled through to booking</li>
-            <li>Accounts belong to real people on your team</li>
-          </ul>
-        </div>
-      </div>
-
-      <p class="cmp-foot"><b>Outreach starts in the first weeks.</b> Inbound builds as the right buyers connect with you and see your content. On smaller accounts we plan for 4-8 weeks of audience building, based on your account's real starting point.</p>
-    </section>
+    <h1>LinkedIn outreach</h1>
+    <p>Starting from $2,500 a month.</p>
+    <a href="/#offer">See how InboundOnSteroids works</a>
   </main>
-
 </body>
 </html>
